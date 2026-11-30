@@ -2,6 +2,87 @@
 
 Releases are calendar-versioned, YYYY.MM.N, and tagged vYYYY.MM.N. Each entry lists what changed in the data since the previous tag.
 
+## 2026.11.0 (November 2026)
+
+886 papers (833 in v2026.10.0). 26 new, 29 historical, 5 preprints replaced by their published version, 0 renamed, 108 corrected, 1 removed, 16657 candidates screened.
+
+**New papers**
+
+- Spivak et al. (2026). A Double-Blind, Sham-Controlled Multi-Site Pilot Randomized Trial of Amygdala tFUS in Treatment-Resistant Generalized Anxiety Disorder. https://doi.org/10.64898/2026.11.24.26368811
+- Fisicaro et al. (2026). Decapulse transcranial ultrasound stimulation (TUS) over the motor cortex induces widespread bidirectional modulation of gamma oscillations regularity, Brain Stimulation. https://doi.org/10.1016/j.brs.2026.103203
+- Zhao et al. (2026). Effects of Transcranial Ultrasound Stimulation on Neural Electrical Activity in the Paraventricular Thalamus of Rats Under Etomidate Anesthesia, Journal of Integrative Neuroscience. https://doi.org/10.31083/jin49895
+- Zadeh et al. (2026). Effects of transcranial ultrasound stimulation of primary somatosensory cortex and ventral posterolateral nucleus of the thalamus on acute pain perception, Pain. https://doi.org/10.1097/j.pain.0000000000003980
+- Mori et al. (2026). Exploratory evaluation of transcranial ultrasound stimulation in patients with neuropathic pain, Brain Stimulation. https://doi.org/10.1016/j.brs.2026.103086
+- Park et al. (2026). Feasibility and safety of repeated low-intensity ultrasound in amyloid PET-positive early Alzheimer's disease: A prospective pilot study, Journal of Alzheimer’s Disease. https://doi.org/10.1177/13872877261493067
+- Yan et al. (2026). Feasibility, Safety, and Exploratory fNIRS and Behavioral Outcomes of Transcranial-Focused Ultrasound in Children with Autism Spectrum Disorders: A Pilot Study, Life. https://doi.org/10.3390/life16111782
+- Krisst et al. (2026). Focused Ultrasound Neuromodulation: Disentangling Neural Signals from Mechanical Artifacts. https://doi.org/10.64898/2026.11.26.769554
+- Parameshwarappa et al. (2026). High-Frequency Focused Ultrasound Directly Activates the Auditory Midbrain and Protects Against Noise-Induced Hearing Loss in Guinea Pigs. https://doi.org/10.64898/2026.09.09.750439
+- Qiang et al. (2026). Low-Intensity Focused Ultrasound Attenuates Neonatal Hypoxic-Ischemic Brain Injury and Modulates Microglial Responses, Molecular Neurobiology. https://doi.org/10.1007/s12035-026-06366-x
+- Hu et al. (2026). Low-Intensity Focused Ultrasound Modulation of Stellate Ganglion Attenuates Post-STEMI Ventricular Arrhythmias, JACC: Asia. https://doi.org/10.1016/j.jacasi.2026.08.033
+- Subramaniam et al. (2026). Low-intensity focused ultrasound targeting striatal circuits in schizophrenia: feasibility, safety, and effects on hallucinations and striatal-temporal functional connectivity, Brain Stimulation. https://doi.org/10.1016/j.brs.2026.103084
+- Kolac et al. (2026). Low-intensity pulsed ultrasound restores mitochondrial dynamics and function in lipopolysaccharide-stimulated astrocytes, Upsala Journal of Medical Sciences. https://doi.org/10.48101/ujms.v131.13678
+- Nankoo et al. (2026). Low‐intensity cerebellar transcranial ultrasound stimulation modulates motor cortex excitability, The Journal of Physiology. https://doi.org/10.1113/jp291425
+- Batterton et al. (2026). Neural State Geometry: Unifying Amplitude Landscapes, Coherency Geometry and Information Geometry for EEG State Estimation, Bioengineering. https://doi.org/10.3390/bioengineering13111275
+- Oktay et al. (2026). Neuroprotective effect of low-intensity ultrasound against diabetic neuropathy, Irish Journal of Medical Science (1971 -). https://doi.org/10.1007/s11845-025-04213-x
+- Hehir et al. (2026). Non-invasive Topographic Sculpting of the Mammalian Auditory Cortex with Low-intensity Focused Ultrasound: A Platform for Personalized Editing of Sensory Representations. https://doi.org/10.64898/2026.11.25.769300
+- Hazama et al. (2026). Repeated transcranial ultrasound is associated with altered temporal organization of spontaneous wheel activity during sleep disruption in mice. https://doi.org/10.64898/2026.11.25.769357
+- Lee et al. (2026). Selective ultrasonic suppression of pathological brain hyperactivity via an endogenous CAV3–NCX1 axis. https://doi.org/10.64898/2026.11.11.765847
+- Asadian et al. (2026). Target-dependent modulation of finely tuned gamma by transcranial ultrasound in Parkinson's disease. https://doi.org/10.64898/2026.11.26.769557
+- Qu et al. (2026). Transcranial ultrasound stimulation reshapes inhibitory network dynamics in the hippocampus of Alzheimer's disease mice, International Journal of Neural Systems. https://doi.org/10.1142/s0129065727500407
+- Zou et al. (2025). A wearable spatiotemporal controllable ultrasonic device with amyloid-β disaggregation for continuous Alzheimer’s disease therapy, Science Advances. https://doi.org/10.1126/sciadv.adw1732
+- Bendig et al. (2025). High-Resolution Focused Ultrasound Neuromodulation of the Mouse Cortex Induces Lateralized Motor Responses in Awake Mice. https://doi.org/10.2139/ssrn.5166235
+- Hsiau et al. (2025). Low‐Intensity Pulsed Ultrasound Attenuates Neuroinflammation and Preserves Synaptic Integrity by Modulating Microglial Polarization Through the MAPK – NF ‐ κB Pathway After Traumatic Brain Injury, The FASEB Journal. https://doi.org/10.1096/fj.202502379r
+- Lee et al. (2025). Peripheral Nerve Focused Ultrasound Produces Analgesia in Humans with Neuropathic Pain. https://doi.org/10.2139/ssrn.5227921
+- Bahr-Hosseini et al. (2025). Transcranial ultrasonic stimulation of cerebellar fastigial nucleus: First-in-Human feasibility study, Brain Stimulation. https://doi.org/10.1016/j.brs.2025.08.020
+
+**Historical papers added**
+
+- Wulff et al. (1951). Effects of Ultrasonic Vibrations on Nerve Tissues., Experimental Biology and Medicine. https://doi.org/10.3181/00379727-76-18490
+- Takagi et al. (1960). THE ACTIONS OF ULTRASOUND ON THE MYELINATED NERVE, THE SPINAL CORD AND THE BRAIN, The Japanese Journal of Physiology. https://doi.org/10.2170/jjphysiol.10.183
+- Young & Henneman (1961). Functional Effects of Focused Ultrasound on Mammalian Nerves, Science. https://doi.org/10.1126/science.134.3489.1521
+- Lele (1963). Effects of focused ultrasonic radiation on peripheral nerve, with observations on local heating, Experimental Neurology. https://doi.org/10.1016/0014-4886(63)90008-6
+- Koroleva et al. (1986). Cortical and subcortical spreading depression in rats produced by focused ultrasound, Neurophysiology. https://doi.org/10.1007/bf01052490
+- Nacitarhan et al. (2005). The effects of therapeutic ultrasound on heart rate variability: A placebo controlled trial, Ultrasound in Medicine & Biology. https://doi.org/10.1016/j.ultrasmedbio.2005.01.010
+- Wahab et al. (2012). Mechanical bioeffects of pulsed high intensity focused ultrasound on a simple neural model, Medical Physics. https://doi.org/10.1118/1.4729712
+- Monti et al. (2016). Non-Invasive Ultrasonic Thalamic Stimulation in Disorders of Consciousness after Severe Brain Injury: A First-in-Man Report, Brain Stimulation. https://doi.org/10.1016/j.brs.2016.07.008
+- Iversen et al. (2017). Low-intensity ultrasound activates vestibular otolith organs through acoustic radiation force, The Journal of the Acoustical Society of America. https://doi.org/10.1121/1.4984287
+- Su et al. (2017). Low-intensity pulsed ultrasound improves behavioral and histological outcomes after experimental traumatic brain injury, Scientific Reports. https://doi.org/10.1038/s41598-017-15916-2
+- Hada et al. (2018). Low-Intensity Ultrasound Decreases Ischemia-Induced Edema by Inhibiting N -Methyl- d -Aspartic Acid Receptors, Canadian Journal of Neurological Sciences / Journal Canadien des Sciences Neurologiques. https://doi.org/10.1017/cjn.2018.331
+- Olmstead et al. (2018). Transcranial and pulsed focused ultrasound that activates brain can accelerate remyelination in a mouse model of multiple sclerosis, Journal of Therapeutic Ultrasound. https://doi.org/10.1186/s40349-018-0119-1
+- Zhou et al. (2018). Low-Intensity Pulsed Ultrasound Protects Retinal Ganglion Cell From Optic Nerve Injury Induced Apoptosis via Yes Associated Protein, Frontiers in Cellular Neuroscience. https://doi.org/10.3389/fncel.2018.00160
+- Chen et al. (2019). Low-Intensity Pulsed Ultrasound Attenuates LPS-Induced Neuroinflammation and Memory Impairment by Modulation of TLR4/NF-κB Signaling and CREB/BDNF Expression, Cerebral Cortex. https://doi.org/10.1093/cercor/bhy039
+- Nicodemus et al. (2019). Expression of Concern: Focused transcranial ultrasound for treatment of neurodegenerative dementia, Alzheimer's & Dementia: Translational Research & Clinical Interventions. https://doi.org/10.1016/j.trci.2019.06.007
+- Wu et al. (2019). Low Intensity Pulsed Ultrasound Prevents Recurrent Ischemic Stroke in a Cerebral Ischemia/Reperfusion Injury Mouse Model via Brain-derived Neurotrophic Factor Induction, International Journal of Molecular Sciences. https://doi.org/10.3390/ijms20205169
+- Fini & Tyler (2020). Transcranial Focused Ultrasound Alters Conflict and Emotional Processing, Physiology, and Performance II: Right Anterior Insula/Frontal Operculum Targeting. https://doi.org/10.31234/osf.io/qgx5d
+- Lin et al. (2020). Low-Intensity Ultrasonic Neuromodulation Enhances Cell-Type-Specific Functional Encoding in Rat Anteroventral Cochlear Nucleus. https://doi.org/10.2139/ssrn.3575128
+- Reznik et al. (2020). A double-blind pilot study of transcranial ultrasound (TUS) as a five-day intervention: TUS mitigates worry among depressed participants, Neurology, Psychiatry and Brain Research. https://doi.org/10.1016/j.npbr.2020.06.004
+- Zheng et al. (2020). Effect of Low Intensity Transcranial Ultrasound (LITUS) on Post-traumatic Brain Edema in Rats: Evaluation by Isotropic 3-Dimensional T2 and Multi-TE T2 Weighted MRI, Frontiers in Neurology. https://doi.org/10.3389/fneur.2020.578638
+- Ichijo et al. (2021). Low-intensity pulsed ultrasound therapy promotes recovery from stroke by enhancing angio-neurogenesis in mice in vivo, Scientific Reports. https://doi.org/10.1038/s41598-021-84473-6
+- Yao et al. (2022). Study of the mechanism by which MSCs combined with LITUS treatment improve cognitive dysfunction caused by traumatic brain injury, Neuroscience Letters. https://doi.org/10.1016/j.neulet.2022.136825
+- Hsu et al. (2023). Ultrasound reduces inflammation by modulating M1 / M2 polarization of microglia through STAT1 / STAT6 / PPARγ signaling pathways, CNS Neuroscience & Therapeutics. https://doi.org/10.1111/cns.14333
+- Long et al. (2023). Ultrasound-driven exercise training ameliorates degeneration of ultrasonic responses in Caenorhabditis elegans, Neuroscience Research. https://doi.org/10.1016/j.neures.2023.01.013
+- Herlihy et al. (2024). Investigation of non-invasive focused ultrasound efficacy on depressive-like behavior in hemiparkinsonian rats, Experimental Brain Research. https://doi.org/10.1007/s00221-023-06750-2
+- Hu et al. (2024). Clinical efficacy of low-intensity pulsed ultrasound in Parkinson’s disease with cognitive impairment, Journal of Neurophysiology. https://doi.org/10.1152/jn.00323.2024
+- Lea-Banks et al. (2024). Investigating the hypotensive effect of focused ultrasound neuromodulation and barbiturate-loaded nanodroplets in healthy and hypertensive rats, Brain Stimulation. https://doi.org/10.1016/j.brs.2024.12.002
+- Lee et al. (2024). A shape-morphing cortex-adhesive sensor for closed-loop transcranial ultrasound neurostimulation, Nature Electronics. https://doi.org/10.1038/s41928-024-01240-x
+- Yoon et al. (2024). Low-intensity focused ultrasound (LIFU) for the treatment of post-traumatic headache (PTH) in veterans: A feasibility study, Brain Stimulation. https://doi.org/10.1016/j.brs.2024.11.007
+
+**Preprints replaced by their published version**
+
+- Webb et al. (2021). Remus: System for Remote Deep Brain Interventions. https://doi.org/10.1101/2021.05.05.442844; now held as 2022webb (https://doi.org/10.1016/j.isci.2022.105251)
+- Ramachandran et al. (2022). Ultrasound Neuromodulation and Correlation Change in the Rat Somatosensory Cortex. https://doi.org/10.1101/2022.03.18.484914; now held as 2022ramachandrana (https://doi.org/10.1088/1741-2552/ac889f)
+- Atkinson-Clement et al. (2025). Disrupting action control with transcranial ultrasound neuromodulation: a step forward for Tourette syndrome. https://doi.org/10.1101/2025.10.29.685348; now held as 2026atkinsonclementa (https://doi.org/10.1016/j.brs.2026.103192)
+- Hopkins et al. (2025). Behavioral effects of targeting the central thalamus and pulvinar with transcranial ultrasound stimulation in healthy volunteers. https://doi.org/10.1101/2025.02.27.640692; now held as 2026hopkins (https://doi.org/10.1038/s42003-026-10637-7)
+- Pan et al. (2025). Causal necessity of hippocampus for structure-based inference in learning. https://doi.org/10.21203/rs.3.rs-7320179/v1; now held as 2026pan (https://doi.org/10.1038/s41562-026-02627-w)
+
+**Removed after a scope ruling**
+
+- Pervak (2026). FEATURES OF THE POST-SEIZURE DEPRESSION PERIOD IN KINDLED RATS UNDER TRANSCRANIAL APPLICATION OF LOW-INTENSITY PULSED ULTRASOUND, Clinical anatomy and operative surgery. https://doi.org/10.24061/1727-0847.25.1.2026.05
+
+**Corrected records:** 2013deffieux, 2013mcclintic, 2013tych, 2014mueller, 2017wattiez, 2018dallapiazza, 2018lee, 2018legonb, 2018li, 2018mourad, 2018prabhala, 2018youn, 2019darrow, 2019huanga, 2019huangb, 2019wanga, 2019yoon, 2019zhoub, 2020hellman, 2020jiang, 2020khalighinejad, 2020legon, 2020lia, 2020pouget, 2021folloni, 2021hellman, 2021hellmana, 2021huang, 2021kima, 2021kimb, 2021kimc, 2021lee, 2021pang, 2021suarezcastellanos, 2021tseng, 2021yua, 2021zhou, 2022bao, 2022butler, 2022cheng, 2022ji, 2022lee, 2022li, 2022liss, 2022mohammadjavadi, 2022nguyen, 2022niu, 2022ramachandrana, 2022yao, 2022yi, 2023cao, 2023fine, 2023hesselink, 2023kubanek, 2023lia, 2023wangb, 2023wangd, 2023webb, 2023xu, 2023zhanga, 2024hou, 2024kimc, 2024kosnoff, 2024lub, 2024murphy, 2024wangd, 2024wilson, 2024yu, 2025bortz, 2025chou, 2025curtin, 2025gaob, 2025jo, 2025keeser, 2025kohler, 2025labree, 2025martin, 2025nguyena, 2025olaitan, 2025olaitana, 2025ramachandran, 2025yaakub, 2026chou, 2026eraifej, 2026falconcaroa, 2026griffiths, 2026hinton, 2026huangb, 2026jung, 2026kanga, 2026kangb, 2026kop, 2026kosnoffa, 2026laugesen, 2026leabanks, 2026lescrauwaet, 2026li, 2026lina, 2026liua, 2026mccune, 2026meijer, 2026mirg, 2026miyamoto, 2026noureddine, 2026pyeon, 2026ramachandran, 2026tsunoda, 2026wei
+
+Released with 0 TUS-like sweep candidates not yet screened, 48 screened but undecided, 3 relevant papers not yet held, and 1 papers to fetch before they can be screened.
+
 ## 2026.10.0 (October 2026)
 
 833 papers (502 in v2026.09.0). 164 new, 179 historical, 8 preprints replaced by their published version, 1 renamed, 0 corrected, 8 removed, 2874 candidates screened.
