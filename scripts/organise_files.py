@@ -1,21 +1,14 @@
 #!/usr/bin/env python3
-"""Make the on-disk corpus browsable: name text by citekey, name out-of-scope
-PDFs by the same convention as the library, and drop redundant duplicates.
+"""Make the on-disk corpus browsable: name each text file after its PDF, name
+out-of-scope PDFs by the library convention, and delete redundant duplicates.
 
-Three jobs, all previously left half-done:
+1. Text is named exactly like its PDF, `library/2014_Legon_Transcranial....pdf`
+   and `data/text/2014_Legon_Transcranial....md`.
 
-1. **Text named exactly like its PDF.** `data/text/` was keyed by content hash,
-   then briefly by citekey — neither matched `library/`. A paper is now
-   `library/Legon_2014_Transcranial....pdf` and
-   `data/text/Legon_2014_Transcranial....md`: one name, two extensions.
+2. Out-of-scope PDFs are renamed to the same convention (`common.paper_stem`).
 
-2. **Out-of-scope PDFs keep their original filenames**, so the same paper looks
-   different depending on which folder it landed in. Renamed to the library
-   convention (`Author_Year_CompactTitle.pdf`).
-
-3. **Duplicates are byte-identical or same-DOI copies of a file we keep.**
-   Nothing is lost by deleting them; the manifest already records that they
-   existed. `_duplicates/` was a safety net for a pipeline we now trust.
+3. Byte-identical or same-DOI copies of a kept file are deleted unless
+   --keep-duplicates; the manifest records that they existed.
 
   uv run scripts/organise_files.py            # dry run
   uv run scripts/organise_files.py --apply
@@ -36,6 +29,7 @@ from common import (
     CANDIDATES, DATA, DOI_RE, LIBRARY, TEXT, TEXT_SUFFIX, text_path, clean_doi,
     paper_stem, read_json, write_json,
 )
+from common import INGEST
 
 DUPES = LIBRARY / "_duplicates"
 OUT_OF_SCOPE = LIBRARY / "_out_of_scope"
@@ -45,7 +39,7 @@ def first_family(rec: dict, cache: dict | None = None) -> str | None:
     """The first author's surname, from wherever it can be found.
 
     The exclusion ledger stores no author list, so fall back to the Crossref
-    cache by DOI — otherwise every out-of-scope paper is named "Unknown_".
+    cache by DOI, or every out-of-scope paper is named "Unknown_".
 
     Returns None rather than "Unknown" when nothing is found, so the caller can
     tell "no author" apart from an author literally called Unknown, and so
@@ -116,7 +110,7 @@ def main() -> int:
 
     man = read_json(DATA / "manifest.json", {}) or {}
     papers = man.get("papers", {})
-    ingest = (read_json(DATA / "ingest.json", {}) or {}).get("records", {})
+    ingest = (read_json(INGEST, {}) or {}).get("records", {})
     cache = read_json(DATA / "crossref-cache.json", {}) or {}
     excluded = {p["doi"]: p for p in
                 (read_json(DATA / "excluded.json", {}) or {}).get("papers", [])
@@ -124,14 +118,7 @@ def main() -> int:
     by_doi_rec = {r["doi"]: r for r in ingest.values() if r.get("doi")}
 
     # ---- 1. text named after the PDF ----------------------------------------
-    # Key documents are not manifest records, but their PDFs live in library/
-    # and their text should stay readable and greppable -- they are the reading
-    # list. Without this they look like orphans and get deleted.
-    key_docs = (read_json(DATA / "key-documents.json", {}) or {}).get("documents", {})
     entries = dict(papers)
-    for doi, kd in key_docs.items():
-        ck = kd.get("citekey") or doi.replace("/", "_")
-        entries.setdefault(ck, {"doi": doi, "files": {}})
 
     text_map, missing_text = {}, []
     for ck, p in entries.items():
@@ -144,7 +131,7 @@ def main() -> int:
         # Same stem as the PDF, so data/text/ and library/ line up 1:1.
         pdfname = (p.get("files") or {}).get("pdf")
         if not pdfname:
-            # A key document has no manifest files block; locate its PDF.
+            # No files block in the manifest entry; locate the PDF by its ingest record.
             pdfname = (rec or {}).get("file") or f"{ck}.pdf"
             if not (LIBRARY / pdfname).exists():
                 hit = [f for f in LIBRARY.glob("*.pdf")
@@ -154,11 +141,9 @@ def main() -> int:
         text_map[ck] = (src, text_path(pathlib.Path(pdfname).stem))
 
     # Supplementary files are held and extracted like any other PDF, but they are
-    # not manifest records, so nothing above mirrors their text. When the naming
-    # convention changed, four supplements' PDFs were renamed and their markdown
-    # was left behind under the old stem -- which the sweep then classed as an
-    # orphan. Mirror them by matching the stem directly: a supplement's text is
-    # named after the supplement, and its PDF is sitting right there.
+    # not manifest records, so nothing above mirrors their text. Mirror them by
+    # matching the stem directly: a supplement's text is named after the
+    # supplement.
     for supp in LIBRARY.glob("*_supp.pdf"):
         dst = text_path(supp.stem)
         if dst.exists():
@@ -207,8 +192,8 @@ def main() -> int:
     # A merged preprint's DOI is no longer a manifest key, but its PDF belongs in
     # library/ under the name files.alternates gives it. A copy parked here is
     # redundant only once that file exists; until then it IS that file, and is
-    # filed rather than deleted. Deleting it on the DOI alone lost five preprints
-    # on 2026-10-27.
+    # filed rather than deleted. Deleting it on the DOI alone would lose the
+    # preprint.
     alternate_of = {p["preprint"]["doi"]: p["preprint"].get("pdf") for p in papers.values()
                     if (p.get("preprint") or {}).get("doi")}
     alternate_of |= {o["doi"]: o.get("pdf") for p in papers.values()
@@ -249,10 +234,7 @@ def main() -> int:
         return 0
 
     # ---- execute ------------------------------------------------------------
-    # MOVE, not copy. Copying left both a hash-named cache file and a
-    # citekey-named duplicate, doubling the directory and making it unclear
-    # which is authoritative. The hash is only needed before a paper has a
-    # citekey; once filed, the citekey IS the name.
+    # Move, not copy, so each paper has one text file.
     n_text = 0
     for ck, (src, dst) in text_map.items():
         # A paper's existing text is never replaced: the source is an ingest record picked by DOI,
@@ -263,30 +245,20 @@ def main() -> int:
         shutil.move(str(src), str(dst))
         n_text += 1
 
-    # The invariant is simply: one text file per PDF we hold, same stem.
-    # Deriving the keep-list from the manifest instead kept deleting the key
-    # documents' text, because they are deliberately not manifest records.
+    # One text file per held PDF, same stem. The keep-list comes from the PDFs in
+    # library/, so a PDF without a manifest entry keeps its text.
     live = {dst.name for _, dst in text_map.values()}
     live |= {f"{f.stem}{TEXT_SUFFIX}" for f in LIBRARY.glob("*.pdf")}
-    # A pending candidate's extraction is not an orphan -- it is work not yet
-    # filed. Without this line, running --apply while candidates are waiting
-    # deletes every one of their markdown files: measured at 76, several hours
-    # of MinerU output, gone silently because the loop reports nothing. The
-    # keep-list has to describe every PDF we hold, not only the filed ones.
+    # A pending candidate's extraction is not an orphan. Without this, --apply
+    # deletes the text of every candidate not yet filed. The keep-list has to
+    # describe every held PDF, not only the filed ones.
     live |= {f"{f.stem}{TEXT_SUFFIX}" for f in CANDIDATES.glob("*.pdf")}
     # Any extension: this also sweeps up .txt left by the pdftotext era.
     orphans = [f for f in TEXT.glob("*.*")
                 if f.name not in live and f.is_file()
                 and not f.name.startswith(".")]
-    # Deleted, and named while deleting. An orphan is text whose PDF we no longer
-    # hold, which after a clean run means it is debris -- 31 of them were, all
-    # left behind when a bug named papers "1950_Anon_..." and they were
-    # re-extracted correctly afterwards.
-    #
-    # A quarantine directory was the wrong answer to the right worry. The worry
-    # was a bug that deleted 76 pending candidates' markdown; the fix for that is
-    # the keep-list above describing every PDF we hold, plus this brake. A folder
-    # of files nobody ever revisits is just a slower deletion.
+    # Orphans (text whose PDF is no longer held) are deleted and each is named.
+    # The keep-list above is the safeguard, not a quarantine folder.
     if orphans and len(orphans) > max(20, len(live) // 5) and not args.force:
         print(f"REFUSING to delete {len(orphans)} text files -- that is more than "
               f"a fifth of the corpus and is what a keep-list bug looks like, not "
@@ -307,14 +279,6 @@ def main() -> int:
         for p in dup_delete:
             p.unlink()
             n_del += 1
-
-    # data/text-index-citekey.json used to be written here. It was written and
-    # never read -- grep across scripts/, docs/ and the markdown found exactly one
-    # reference, this one. It had gone fully stale without anyone noticing: 362
-    # entries, every one naming a .txt file that the MinerU migration had
-    # replaced. An index nothing consults cannot be trusted and does not need to
-    # exist; the corpus repo's text-index.json already records extraction state, and the
-    # PDF-stem naming means the mapping is the filename itself.
 
     print(f"\nrenamed {n_text} text files to <citekey>{TEXT_SUFFIX}; removed {len(orphans)} orphaned files")
     print(f"renamed {len(oos_renames)} out-of-scope PDFs to the library convention")

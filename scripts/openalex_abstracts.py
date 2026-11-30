@@ -1,23 +1,16 @@
 #!/usr/bin/env python3
 """Recover missing abstracts from OpenAlex, 50 DOIs per request.
 
-2,339 sweep candidates have no abstract and so cannot be screened -- the bar
-forbids screening on a title alone, and rightly: Sorum 2024 is titled "Tension
-activation of ..." and applies 3.5 MHz ultrasound. Europe PMC had abstracts for 4
-of them. Crossref had them for 0 of 40 sampled. OpenAlex has them, but OpenAlex is
-metered and a per-DOI loop would cost 2,339 requests -- weeks of daily budget.
+Candidates without an abstract cannot be screened, because the bar forbids
+screening on a title alone. OpenAlex holds abstracts that Europe PMC and Crossref
+lack, but it is metered, and the `filter=doi:a|b|c` form takes 50 DOIs per
+request where a per-DOI loop would exhaust the daily budget.
 
-The `filter=doi:a|b|c` form takes 50 DOIs in one request, which turns the whole
-job into ~47. That is the difference between "not worth the budget" and "done
-this afternoon".
+DOIs whose title already looks like TUS work go first, so if the budget runs out
+part-way the papers most likely to matter are already fetched.
 
-Highest-value DOIs go first: a candidate whose TITLE already looks like TUS work
-is far more likely to be worth screening than one that does not, so if the budget
-dies part-way the papers most likely to matter are the ones already fetched.
-
-Resumable and honest about stopping. A quota failure is detected explicitly and
-reported as a quota failure -- it must never look like "no more abstracts", which
-is the mistake that once hid citation chaining entirely.
+Resumable. A quota failure is reported as a quota failure, never as "no more
+abstracts".
 
   uv run scripts/openalex_abstracts.py             # dry run: what it would do
   uv run scripts/openalex_abstracts.py --apply

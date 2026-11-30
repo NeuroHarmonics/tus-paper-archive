@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2021kima",
  "doi": "10.1016/j.brs.2021.01.002",
  "model_system": [
@@ -224,6 +224,102 @@
     },
     "pulse_duration_implied_ms": 1.0
    }
+  },
+  {
+   "label": "Substantia nigra off-target stimulation (dual-crossed transducer) (active control)",
+   "target": {
+    "terms": [
+     "substantia_nigra"
+    ],
+    "label": "substantia nigra"
+   },
+   "device": {
+    "family": "other_manufacturer",
+    "manufacturer": "Hagisonic Inc.",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 5000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": 0.13,
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": 1,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "not_reported",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 500,
+    "duty_cycle_pct": 50,
+    "sonication_duration_s": 0.4,
+    "protocol_description": "DT stimulation of a random off-target region (substantia nigra, ML: 1.1, AP: 2.9, DV: 4.7) as a c-Fos control for habenula stimulation; stimulation parameters for the off-target region are not separately stated."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "in_situ.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "unspecified_domain.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "pulse_duration_implied_ms": 1.0
+   }
   }
  ],
  "provenance": {
@@ -249,7 +345,15 @@
    "exposures[0].timing.duty_cycle_pct": "The stimulation parameters were center frequency of 5 MHz, duration of 0.4 s, pulse repetition frequency (PRF) of 500 Hz, duty cycle of 50%, and intensity of 1 W/ cm2 (~130 mW/cm2 accounting for skull attenuation effects) (Supplementary Fig. S3B) [31].",
    "exposures[1].timing.duty_cycle_pct": "The stimulation parameters were center frequency of 5 MHz, duration of 0.4 s, pulse repetition frequency (PRF) of 500 Hz, duty cycle of 50%, and intensity of 1 W/ cm2 (~130 mW/cm2 accounting for skull attenuation effects) (Supplementary Fig. S3B) [31].",
    "exposures[0].timing.sonication_duration_s": "The stimulation parameters were center frequency of 5 MHz, duration of 0.4 s, pulse repetition frequency (PRF) of 500 Hz, duty cycle of 50%, and intensity of 1 W/ cm2 (~130 mW/cm2 accounting for skull attenuation effects) (Supplementary Fig. S3B) [31].",
-   "exposures[1].timing.sonication_duration_s": "The stimulation parameters were center frequency of 5 MHz, duration of 0.4 s, pulse repetition frequency (PRF) of 500 Hz, duty cycle of 50%, and intensity of 1 W/ cm2 (~130 mW/cm2 accounting for skull attenuation effects) (Supplementary Fig. S3B) [31]."
+   "exposures[1].timing.sonication_duration_s": "The stimulation parameters were center frequency of 5 MHz, duration of 0.4 s, pulse repetition frequency (PRF) of 500 Hz, duty cycle of 50%, and intensity of 1 W/ cm2 (~130 mW/cm2 accounting for skull attenuation effects) (Supplementary Fig. S3B) [31].",
+   "exposures[2].device.manufacturer": "The dual-crossed transducer system consisted of two commercially available transducers (5 MHz, diameter 19.05 mm, focal length (F) 38.1 mm, Hagisonic Inc., Korea) and a custom-designed fixture that held the two transducers in place at a fixed angle (Supplementary Fig. S3A).",
+   "exposures[2].target.label": "DT stimulation of the habenula significantly increased the number of c-Fos positive cells compared to DT stimulation of a random off-target region (substantia nigra, ML: 1.1, AP: 2.9, DV: 4.7) and no stimulation (Fig. 4B and C",
+   "exposures[2].fundamental_frequency_khz": "The stimulation parameters were center frequency of 5 MHz, duration of 0.4 s, pulse repetition frequency (PRF) of 500 Hz, duty cycle of 50%, and intensity of 1 W/ cm<sup>2</sup> (\\~130 mW/cm<sup>2</sup> accounting for skull attenuation effects) (Supplementary Fig. S3B) [31].",
+   "exposures[2].in_situ.isppa_w_cm2": "The stimulation parameters were center frequency of 5 MHz, duration of 0.4 s, pulse repetition frequency (PRF) of 500 Hz, duty cycle of 50%, and intensity of 1 W/ cm<sup>2</sup> (\\~130 mW/cm<sup>2</sup> accounting for skull attenuation effects) (Supplementary Fig. S3B) [31].",
+   "exposures[2].unspecified_domain.isppa_w_cm2": "The stimulation parameters were center frequency of 5 MHz, duration of 0.4 s, pulse repetition frequency (PRF) of 500 Hz, duty cycle of 50%, and intensity of 1 W/ cm<sup>2</sup> (\\~130 mW/cm<sup>2</sup> accounting for skull attenuation effects) (Supplementary Fig. S3B) [31].",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "The stimulation parameters were center frequency of 5 MHz, duration of 0.4 s, pulse repetition frequency (PRF) of 500 Hz, duty cycle of 50%, and intensity of 1 W/ cm<sup>2</sup> (\\~130 mW/cm<sup>2</sup> accounting for skull attenuation effects) (Supplementary Fig. S3B) [31].",
+   "exposures[2].timing.duty_cycle_pct": "The stimulation parameters were center frequency of 5 MHz, duration of 0.4 s, pulse repetition frequency (PRF) of 500 Hz, duty cycle of 50%, and intensity of 1 W/ cm<sup>2</sup> (\\~130 mW/cm<sup>2</sup> accounting for skull attenuation effects) (Supplementary Fig. S3B) [31].",
+   "exposures[2].timing.sonication_duration_s": "The stimulation parameters were center frequency of 5 MHz, duration of 0.4 s, pulse repetition frequency (PRF) of 500 Hz, duty cycle of 50%, and intensity of 1 W/ cm<sup>2</sup> (\\~130 mW/cm<sup>2</sup> accounting for skull attenuation effects) (Supplementary Fig. S3B) [31]."
   },
   "flags": [
    {
@@ -263,6 +367,14 @@
    {
     "field": "timing.pulse_duration_ms",
     "reason": "Only PRF (500 Hz) and duty cycle (50%) are given; pulse duration would require arithmetic and is not stated directly, so left not_reported."
+   },
+   {
+    "field": "exposures[2]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[2].timing",
+    "reason": "Parameters for the off-target site are not stated separately; left not_reported."
    }
   ],
   "human_edited": false,
@@ -297,13 +409,33 @@
    "exposures[1].timing.pulse_duration_ms": "agree",
    "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[1].timing.duty_cycle_pct": "agree",
-   "exposures[1].timing.sonication_duration_s": "agree"
+   "exposures[1].timing.sonication_duration_s": "agree",
+   "exposures[2].fundamental_frequency_khz": "disagree",
+   "exposures[2].free_field.pressure_kpa": "agree",
+   "exposures[2].free_field.isppa_w_cm2": "agree",
+   "exposures[2].free_field.ispta_w_cm2": "agree",
+   "exposures[2].in_situ.pressure_kpa": "agree",
+   "exposures[2].in_situ.isppa_w_cm2": "disagree",
+   "exposures[2].in_situ.ispta_w_cm2": "agree",
+   "exposures[2].unspecified_domain.pressure_kpa": "agree",
+   "exposures[2].unspecified_domain.isppa_w_cm2": "disagree",
+   "exposures[2].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[2].timing.pulse_duration_ms": "agree",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "disagree",
+   "exposures[2].timing.duty_cycle_pct": "disagree",
+   "exposures[2].timing.sonication_duration_s": "disagree"
   },
   "tiebreak": {
    "exposures[0].free_field.isppa_w_cm2": "first",
    "exposures[0].in_situ.isppa_w_cm2": "first",
    "exposures[1].free_field.isppa_w_cm2": "first",
-   "exposures[1].in_situ.isppa_w_cm2": "first"
+   "exposures[1].in_situ.isppa_w_cm2": "first",
+   "exposures[2].fundamental_frequency_khz": "second",
+   "exposures[2].in_situ.isppa_w_cm2": "second",
+   "exposures[2].unspecified_domain.isppa_w_cm2": "second",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "second",
+   "exposures[2].timing.duty_cycle_pct": "second",
+   "exposures[2].timing.sonication_duration_s": "second"
   }
  }
 }

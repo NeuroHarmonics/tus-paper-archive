@@ -6,8 +6,8 @@ this archive is for, not a fact about the papers, so it has to be reversible
 without a new sweep. Every E9 verdict carries `parked_class`, and this writes
 them out grouped by that class.
 
-To reverse a ruling: re-screen the parked DOIs, restore the worked
-example in INCLUSION.md, and re-screen the DOIs listed here.
+To reverse a ruling: restore the worked example in INCLUSION.md and re-screen
+the DOIs listed here.
 
   uv run scripts/build_parked.py
 """
@@ -30,8 +30,7 @@ def main() -> int:
             (read_json(DATA / "excluded.json", {}) or {}).get("papers", []) if p.get("doi")}
     # A parked paper may be one we hold, one the sweep found, or one already in
     # the exclusion ledger. Only the manifest knows the first, and without it a
-    # held paper renders as "(title not held locally)" -- unreadable for exactly
-    # the papers most worth reviewing.
+    # held paper renders as "(title not held locally)".
     held = {p.get("doi"): p for p in
             (read_json(DATA / "manifest.json", {}) or {}).get("papers", {}).values()
             if p.get("doi")}

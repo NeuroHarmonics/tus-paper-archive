@@ -1,0 +1,233 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2026hazama",
+ "doi": "10.64898/2026.11.25.769357",
+ "model_system": [
+  "rodent"
+ ],
+ "species": "mouse (C3H/HeNSlc)",
+ "conditions": [
+  "other"
+ ],
+ "condition_other": "sleep disruption (wheel-confinement housing)",
+ "n_subjects": [
+  9,
+  9,
+  7,
+  9
+ ],
+ "subject_unit": "animal",
+ "n_sessions_per_subject": 5,
+ "randomised": "not_reported",
+ "blinding": "single",
+ "sham_type": [
+  "other"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "behaviour",
+  "eeg_meg"
+ ],
+ "readout_other": "Wheel-running activity (transition probabilities, inactivity bouts); novel object recognition; open-field test; EEG/EMG in an untreated cohort only",
+ "readout_timing": "offline",
+ "anaesthesia": "anaesthetised",
+ "direction_of_effect": "mixed_or_unclear",
+ "direction_notes": "During sleep disruption, tUS mice had lower activity-resumption probability and longer inactivity bouts than sham and spent longer in the open-field centre; rotation totals, running intensity and novel-object discrimination did not differ after correction.",
+ "adverse_events": "not_reported",
+ "safety_notes": "Simulated peak brain temperature rise averaged about 0.38 C across skull models; no histology reported.",
+ "exposures": [
+  {
+   "label": "Bilateral motor-cortex-targeted tUS",
+   "target": {
+    "terms": [
+     "motor_cortex"
+    ],
+    "label": "motor cortex (AP +1.5 mm, ML ±1.5 mm relative to bregma)"
+   },
+   "device": {
+    "family": "other_manufacturer",
+    "manufacturer": "Honda Electronics",
+    "model": "20-mm planar piezoelectric transducer with resin collimator (2-mm outlet)"
+   },
+   "fundamental_frequency_khz": 1078,
+   "free_field": {
+    "pressure_kpa": 300,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": 1.194
+   },
+   "in_situ": {
+    "method": "simulation",
+    "reported_as": "mean_or_range_across_subjects",
+    "pressure_kpa": 226.1,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": 0.8116
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 12.5,
+    "pulse_repetition_frequency_hz": 40,
+    "duty_cycle_pct": 50,
+    "sonication_duration_s": 300,
+    "protocol_description": "1.078 MHz, 40-Hz pulse repetition and 50% duty cycle (12.5 ms ON/OFF), in six alternating 5-min left/right blocks totalling 30 min (15 min per hemisphere, 15 min of emission), daily on Days 13-17 at ZT2-4; no concurrent recording during sonication."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "in_situ.isppa_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "free_field.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "in_situ.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     }
+    },
+    "duty_cycle_computed_pct": 50.0,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-30"
+  },
+  "source_quotes": {
+   "n_subjects": "The three independent cohorts comprised untreated EEG/EMG mice (Ctrl, n = 4; SD, n = 7), wheel-activity95   \nmice (n = 36; 9 per Ctrl/Sham, Ctrl/tUS, SD/Sham, and SD/tUS group), and NORT/OFT mice (n = 32; 7 per96   \nCtrl group and 9 per SD group).",
+   "n_sessions_per_subject": "(Melquest) through Day 17, with daily tUS or sham on Days 13–17 at ZT2–4. Wheel recording spanned Days102   ",
+   "exposures[0].fundamental_frequency_khz": "Ultrasound was delivered at 1.078 MHz, with 40-Hz pulse repetition and a 50% duty cycle (12.5 ms110   ",
+   "exposures[0].timing.pulse_duration_ms": "Ultrasound was delivered at 1.078 MHz, with 40-Hz pulse repetition and a 50% duty cycle (12.5 ms110   ",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "Ultrasound was delivered at 1.078 MHz, with 40-Hz pulse repetition and a 50% duty cycle (12.5 ms110   ",
+   "exposures[0].timing.duty_cycle_pct": "Ultrasound was delivered at 1.078 MHz, with 40-Hz pulse repetition and a 50% duty cycle (12.5 ms110   ",
+   "exposures[0].timing.sonication_duration_s": "ON/OFF), in six alternating 5-min left/right blocks.",
+   "exposures[0].free_field.pressure_kpa": "Within the measured water XY plane, the maximum peak negative pressure was 0.300 MPa, and the172   ",
+   "exposures[0].free_field.ispta_w_cm2": "Within the measured water XY plane, the maximum peak negative pressure was 0.300 MPa, and the172   ",
+   "exposures[0].in_situ.pressure_kpa": "\fAcross ten skulls, the predicted spatial peak of the intracranial pressure amplitude, averaged across sides176 within each skull, was177 $0 . 2 2 6 1 \\pm 0 . 0 0 6 4 \\mathrm { M P a }$ . The predicted peak temporal-average intensity was $0 . 8 1 1 6 \\pm$ 178 $0 . 0 5 3 5 \\mathrm { W } / \\mathrm { c m } ^ { 2 }$ , or $6 8 . 0 0 \\pm 4 . 4 8 \\%$ of the measured water-XY maximum $( \\mathrm { m e a n } \\pm \\mathrm { S D } ;$ Figure 2F, left).",
+   "exposures[0].in_situ.ispta_w_cm2": "\fAcross ten skulls, the predicted spatial peak of the intracranial pressure amplitude, averaged across sides176 within each skull, was177 $0 . 2 2 6 1 \\pm 0 . 0 0 6 4 \\mathrm { M P a }$ . The predicted peak temporal-average intensity was $0 . 8 1 1 6 \\pm$ 178 $0 . 0 5 3 5 \\mathrm { W } / \\mathrm { c m } ^ { 2 }$ , or $6 8 . 0 0 \\pm 4 . 4 8 \\%$ of the measured water-XY maximum $( \\mathrm { m e a n } \\pm \\mathrm { S D } ;$ Figure 2F, left)."
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "Group sizes of the two treated cohorts (wheel cohort 36, NORT/OFT cohort 32), each including sham groups; an untreated EEG/EMG cohort (n = 11) was not sonicated. Number actually sonicated not stated as a total."
+   },
+   {
+    "field": "exposures[0].free_field.pressure_kpa",
+    "reason": "0.300 MPa is the maximum peak negative pressure in water, recorded as 300 kPa."
+   },
+   {
+    "field": "exposures[0].in_situ.pressure_kpa",
+    "reason": "0.2261 MPa is the predicted spatial peak intracranial pressure amplitude from simulation, mean across ten skull models; recorded as 226.1 kPa."
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "'12.5 ms ON/OFF' read as pulse duration; consistent with 50% duty at 40 Hz."
+   },
+   {
+    "field": "exposures[0].timing.sonication_duration_s",
+    "reason": "One 5-min block per hemisphere at a time; blocks alternate left and right."
+   },
+   {
+    "field": "exposures[0].target.terms",
+    "reason": "Predicted exposure was 73.4% primary plus secondary motor areas and also overlapped the caudoputamen."
+   },
+   {
+    "field": "sham_type",
+    "reason": "Sham mice had matched isoflurane but were placed in a separate box with no head fixation, transducer, gel or ultrasound; fits no listed term exactly."
+   },
+   {
+    "field": "blinding",
+    "reason": "Behavioural tests scored blind to group; blinding of treatment not stated."
+   },
+   {
+    "field": "randomised",
+    "reason": "Mice assigned by the experimenter to balance group sizes, not stated as random."
+   },
+   {
+    "field": "n_sessions_per_subject",
+    "reason": "Five sessions inferred from 'daily ... Days 13-17'."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "disagree",
+   "n_sessions_per_subject": "disagree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "n_subjects": "second",
+   "n_sessions_per_subject": "first"
+  }
+ }
+}

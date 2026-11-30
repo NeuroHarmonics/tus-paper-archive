@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn screened sweep candidates into PDFs we hold, plus a want-list for a person with library access.
+"""Turn screened sweep candidates into held PDFs, plus a want-list for a person with library access.
 
 Splits in-scope papers into:
   * open access  -> fetched automatically into candidates/, no human effort;
@@ -7,7 +7,7 @@ Splits in-scope papers into:
 
 This script NEVER attempts to bypass a paywall. It downloads only from an
 open-access location reported by OpenAlex or Unpaywall. A paper without one is
-listed and left alone -- that is the end of the automated path for it.
+listed and left alone.
 
   uv run scripts/acquire.py                 # plan + write wanted.csv
   uv run scripts/acquire.py --fetch         # also download OA PDFs
@@ -32,8 +32,9 @@ import httpx
 from common import (
     load_screening,
     CANDIDATES, DATA, MAILTO, PREPRINT_DOI, compact_title, is_conference, normalise_title, read_json,
-    surname_slug, write_json,
+    TRANSLATED_TITLE, surname_slug, write_json,
 )
+from common import FETCHED_FILES, FETCH_ATTEMPTS, INGEST
 from prescreen import JOVE_DOI, OSF_PROJECT_DOI
 
 UNPAYWALL = "https://api.unpaywall.org/v2/{doi}"
@@ -41,16 +42,15 @@ BATCH = 100  # want-list is worked in batches of this size
 
 
 def unpaywall_pdf(client: httpx.Client, doi: str) -> tuple[str | None, str | None]:
-    """Best open-access PDF URL for a DOI, and its licence, or (None, None)."""
-    try:
-        r = client.get(UNPAYWALL.format(doi=doi), params={"email": MAILTO})
-        if r.status_code != 200:
-            return None, None
-        j = r.json()
-        loc = j.get("best_oa_location") or {}
-        return loc.get("url_for_pdf"), loc.get("license")
-    except Exception:
+    """Best open-access PDF URL for a DOI, and its licence, or (None, None) when Unpaywall
+    answers that it holds no open-access copy (or does not know the DOI, 404). Any other
+    failure raises: a refused or failed lookup must not read as "not open access"."""
+    r = client.get(UNPAYWALL.format(doi=doi), params={"email": MAILTO})
+    if r.status_code == 404:
         return None, None
+    r.raise_for_status()
+    loc = r.json().get("best_oa_location") or {}
+    return loc.get("url_for_pdf"), loc.get("license")
 
 
 ACCESS_LABEL = {
@@ -269,9 +269,9 @@ CLASS_FAILS_BAR = {
 # Wiley publishes a cover-feature record beside the real article: same authors,
 # and a title of the form "<Cover topic>: <the real title>". Its DOI carries a 7
 # where the article's carries a 0 -- adbi.2018|7|0071 against adbi.2018|0|0041 --
-# and it has no page range. Six sit in the sweep, one of them plainly titled
-# "Front Cover:". The PDF behind such a DOI is the cover image, so a request to
-# fetch one can never be satisfied; it must not reach the want-list at all.
+# and it has no page range. The PDF behind such a DOI is the cover image, so a
+# request to fetch one can never be satisfied; it must not reach the want-list at
+# all.
 WILEY_COVER_DOI = re.compile(r"^10\.1002/[a-z]+\.\d{4}7\d{4}$")
 
 
@@ -291,21 +291,16 @@ TITLE_STOPWORDS = {
 
 
 def pdf_is_the_paper(pdf: Path, title: str) -> tuple[bool, str]:
-    """Does the fetched PDF actually contain the paper we asked for?
+    """Does the fetched PDF contain the paper we asked for?
 
-    Content-type said application/pdf and the bytes parsed as one, yet an OA
-    link for a middle-cerebral-artery-occlusion paper served a Bio-Rad
-    instrument manual. Every check up to that point passed, so without this the
-    manual would have been filed under the paper's title. Compare the first two
-    pages against the title we expect.
+    An open-access link can serve a valid PDF that is something else; one
+    served a Bio-Rad instrument manual for a stroke paper. Compares pages 1 to 5
+    against the expected title. Five pages, not one, because a cover page with
+    a few characters reads as an image-only scan and would pass.
 
-    Reads five pages, not one. The manual's cover page carried 65 characters,
-    so a page-1 check read it as "an image-only scan, cannot judge" and passed
-    it. By page 5 there were 3,632 characters, none of them the paper's title.
-
-    Deliberately one-sided: it only rejects when there is enough text to judge.
-    A genuine image-only scan has no text layer at all, and discarding those
-    would throw away exactly the old papers hardest to replace.
+    Deliberately one-sided: it rejects only when there is enough text to judge.
+    A genuine image-only scan has no text layer, and discarding those would
+    throw away the old papers hardest to replace.
     """
     want = {w for w in re.findall(r"[a-z]{4,}", (title or "").lower())
             if w not in TITLE_STOPWORDS}
@@ -352,17 +347,14 @@ def main() -> int:
              (read_json(DATA / "manifest.json", {}) or {}).get("papers", {}).values()
              for o in [p.get("preprint") or {}] + (p.get("other_preprints") or []) if o.get("doi")}
     in_hand = {(r.get("doi") or "").lower()
-               for name, r in ((read_json(DATA / "ingest.json", {}) or {}).get("records") or {}).items()
+               for name, r in ((read_json(INGEST, {}) or {}).get("records") or {}).items()
                if r.get("doi") and (CANDIDATES / name).exists()}
     held |= in_hand
     if in_hand:
         print(f"skipping {len(in_hand)} already in candidates/, waiting to be screened and filed")
 
-    # Also exclude by TITLE. DOI dedup alone leaves a preprint, a versioned
-    # record or a re-deposit on the want-list even though we hold the paper --
-    # 17 such entries were found by hand, including bioRxiv versions of Nature
-    # papers already in the library. Asking a person to fetch a paper already held is the
-    # most annoying failure this list can have.
+    # Also exclude by title. DOI dedup alone leaves a preprint, a versioned
+    # record or a re-deposit of a held paper on the want-list.
     held_titles = {
         normalise_title(p.get("title")): p.get("doi")
         for p in (read_json(DATA / "manifest.json", {}) or {}).get("papers", {}).values()
@@ -415,6 +407,9 @@ def main() -> int:
             return False
         if is_conference(doi, (cands.get(doi) or {}).get("journal")):
             off_bar[doi] = ("conference output", "E8")
+            return False
+        if TRANSLATED_TITLE.match((cands.get(doi) or {}).get("title") or ""):
+            off_bar[doi] = ("not in English (bracketed PubMed title)", "E10")
             return False
         return True
 
@@ -497,13 +492,24 @@ def main() -> int:
         headers={"User-Agent": f"tus-paper-archive/0.1 (mailto:{MAILTO})"},
     )
 
+    if not MAILTO:
+        sys.exit("TUS_MAILTO is not set: Unpaywall refuses lookups without an email, and every "
+                 "paper would be listed as needing a login. Set it in the shell and re-run.")
+
     open_rows, paywalled = [], []
+    lookup_failed = 0
     for doi, v in relevant.items():
         c = cands[doi]
         pdf = c.get("oa_pdf_url")
         lic = None
+        unchecked = None
         if not pdf:
-            pdf, lic = unpaywall_pdf(client, doi)
+            try:
+                pdf, lic = unpaywall_pdf(client, doi)
+            except (httpx.HTTPError, ValueError) as e:
+                lookup_failed += 1
+                code = getattr(getattr(e, "response", None), "status_code", "")
+                unchecked = f"Unpaywall lookup failed ({type(e).__name__} {code}); not checked for open access."
             time.sleep(0.08)
         row = {
             "doi": doi,
@@ -512,14 +518,17 @@ def main() -> int:
             "record_class": v.get("record_class"),
             "reason": v.get("reason"), "criterion": v.get("criterion"),
             "oa_pdf_url": pdf, "license": lic,
-            "publisher_url": c.get("publisher_url") or f"https://doi.org/{doi}",
-            "check": preprint_note.get(doi),
+            # The DOI, not the OpenAlex landing page: some of those are DOAJ records that no longer resolve.
+            "publisher_url": f"https://doi.org/{doi}",
+            "check": " ".join(x for x in (preprint_note.get(doi), unchecked) if x) or None,
         }
         (open_rows if pdf else paywalled).append(row)
+    if lookup_failed:
+        print(f"WARNING: {lookup_failed} Unpaywall lookups failed; those papers are listed for a "
+              f"person and marked 'not checked for open access'", file=sys.stderr)
 
     # Rank by citations per year since publication, so a person with limited time
-    # fetches the most-used papers first. The rank used to come from a ranking.json
-    # beside the verdict files, which went when the verdicts moved into the ledger.
+    # fetches the most-used papers first.
     this_year = time.gmtime().tm_year
     by_use = sorted(open_rows + paywalled, key=lambda r: -(r["cited_by"] or 0)
                     / max(1, this_year - (r["year"] or this_year) + 1))
@@ -533,8 +542,8 @@ def main() -> int:
     # Fetch outcomes persist across runs. Without this, a run WITHOUT --fetch
     # produces a shorter want-list than one with it, because the open-access
     # papers we already know we cannot download silently drop off the list.
-    attempts = read_json(DATA / "fetch-attempts.json", {}) or {}
-    fetched: dict[str, str] = read_json(DATA / "fetched-files.json", {}) or {}
+    attempts = read_json(FETCH_ATTEMPTS, {}) or {}
+    fetched: dict[str, str] = read_json(FETCHED_FILES, {}) or {}
     known_bad = [r for r in open_rows if attempts.get(r["doi"], {}).get("failed")]
     for r in known_bad:
         r["access"] = attempts[r["doi"]]["reason"]
@@ -548,8 +557,8 @@ def main() -> int:
         """Ranked and batched so it can be worked down 100 at a time. Nothing is
         truncated: the whole list is written, `batch` just says where to start.
 
-        Written twice: a CSV for tooling, and an HTML page for actually doing the
-        work, because clicking 177 links out of a spreadsheet is miserable.
+        Written twice: a CSV for tooling, and an HTML page with clickable links
+        for working through by hand.
         """
         rows = sorted(rows, key=lambda r: r["rank"])
         with (DATA / "wanted.csv").open("w", newline="", encoding="utf-8") as fh:
@@ -582,7 +591,7 @@ def main() -> int:
             "doi": d, "title": c.get("title") or e.get("title"),
             "year": c.get("year") or e.get("year"), "journal": c.get("journal") or e.get("journal"),
             "cited_by": None, "record_class": None, "reason": e.get("why"), "criterion": None,
-            "publisher_url": c.get("publisher_url") or f"https://doi.org/{d}",
+            "publisher_url": f"https://doi.org/{d}",
             "access": "to_screen", "rank": len(by_use) + len(to_screen) + 1,
         })
     if to_screen:
@@ -636,12 +645,9 @@ def main() -> int:
                 ok, detail = pdf_is_the_paper(dest, r.get("title") or "")
                 if ok:
                     got += 1
-                    # Record WHICH FILE this DOI became. Only failures were
-                    # recorded before, so a paper we downloaded ourselves --
-                    # whose DOI is therefore known for certain -- landed in
-                    # candidates/ with nothing linking the two, and identify.py
-                    # had to re-derive it from the PDF. An arXiv preprint carries
-                    # no DOI in its text at all, so that derivation just failed.
+                    # Record which file this DOI became, so identify.py need not
+                    # re-derive the DOI from the PDF. An arXiv preprint carries
+                    # no DOI in its text and cannot be re-derived.
                     fetched[r["doi"]] = dest.name
                 else:
                     dest.unlink()
@@ -668,9 +674,9 @@ def main() -> int:
         for r in todo:
             if r not in unfetched:
                 attempts.pop(r["doi"], None)      # succeeded: forget any old failure
-        write_json(DATA / "fetch-attempts.json", attempts)
+        write_json(FETCH_ATTEMPTS, attempts)
     if fetched:
-        write_json(DATA / "fetched-files.json", fetched)
+        write_json(FETCHED_FILES, fetched)
         print(f"adding {len(unfetched)} unfetched open-access papers to the want-list")
         write_wanted(paywalled + known_bad + unfetched + to_screen)
 

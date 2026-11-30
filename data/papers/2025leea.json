@@ -1,0 +1,418 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2025leea",
+ "doi": "10.2139/ssrn.5227921",
+ "model_system": [
+  "human_healthy",
+  "human_patient"
+ ],
+ "species": "human",
+ "conditions": [
+  "healthy",
+  "chronic_pain"
+ ],
+ "condition_other": null,
+ "n_subjects": [
+  13,
+  10
+ ],
+ "subject_unit": "participant",
+ "n_sessions_per_subject": 1,
+ "randomised": true,
+ "blinding": "double",
+ "sham_type": [
+  "undescribed",
+  "active_control_site"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "behaviour",
+  "other"
+ ],
+ "readout_other": "Wong-Baker visual analog pain ratings (0-10); ultrasound displacement imaging of nerve displacement",
+ "readout_timing": "online",
+ "anaesthesia": null,
+ "direction_of_effect": "mixed_or_unclear",
+ "direction_notes": "Healthy volunteers rated thermally evoked pain slightly lower with FUS than sham (mean 0.28 units, 7 of 13 subjects lower); in patients no significant FUS vs sham difference, but on-nerve patients had lower rating changes over the session than off-target patients.",
+ "adverse_events": "not_reported",
+ "safety_notes": "Heating assessed by k-Wave simulation (worst-case 3.05 C) and ex vivo canine liver thermocouple measurements (1.57 C single train, 1.97 C peak for 20 consecutive trains); no clinical adverse events reported.",
+ "exposures": [
+  {
+   "label": "Single 5 ms FUS pulse to the median nerve, healthy volunteers (thermal pain)",
+   "target": {
+    "terms": [
+     "median_nerve"
+    ],
+    "label": "median nerve"
+   },
+   "device": {
+    "family": "not_reported",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 1100,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "derating",
+    "reported_as": "mean_or_range_across_subjects",
+    "pressure_kpa": [
+     0,
+     7000
+    ],
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "continuous",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 0.005,
+    "protocol_description": "A single 5 ms pulse (or sham) delivered coincident with the peak of a thermal stimulus, 14 trials per subject (7 FUS, 7 sham) with 2-3 min intervals."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  },
+  {
+   "label": "FUS pulse train to the nerve, neuropathic pain patients (on-target)",
+   "target": {
+    "terms": [
+     "peripheral_nerve",
+     "sciatic_nerve",
+     "tibial_nerve",
+     "peroneal_nerve",
+     "ulnar_nerve"
+    ],
+    "label": "the appropriate nerve corresponding to the painful receptive field"
+   },
+   "device": {
+    "family": "not_reported",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 1100,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": 4800,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 5,
+    "pulse_repetition_frequency_hz": 15,
+    "duty_cycle_pct": 7.5,
+    "sonication_duration_s": 10,
+    "protocol_description": "10 s pulse trains at 15 Hz PRF and 7.5% DC applied before, during and after mechanical stimulation; 40 trials per patient with equal numbers of FUS and sham trains randomised, 10-20 s between trials."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 7.5,
+    "duty_cycle_mismatch": false
+   }
+  },
+  {
+   "label": "FUS pulse train 10 cm off the nerve, neuropathic pain patients (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "off-target (offnerve) treatment where the transducer focus was positioned 10 cm off the nerve"
+   },
+   "device": {
+    "family": "not_reported",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 1100,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": 4800,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 5,
+    "pulse_repetition_frequency_hz": 15,
+    "duty_cycle_pct": 7.5,
+    "sonication_duration_s": 10,
+    "protocol_description": "Four patients received off-target treatment with the focus 10 cm off the nerve; the paper states the same trial procedure as for on-target patients."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 7.5,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "Healthy participants. 13 healthy subjects were recruited in accordance with the Columbia University Institute Review Board (approved protocol: AAA-R4475).",
+   "n_sessions_per_subject": "Each patient only received one procedure (40 trials).",
+   "exposures[0].fundamental_frequency_khz": "The focused ultrasound system consisted of two, confocally aligned transducers. A 7.8 MHz transducer (P12-5, ATL Philips) was placed within the center of the 1.1 MHz FUS transducer.",
+   "exposures[1].fundamental_frequency_khz": "The focused ultrasound system consisted of two, confocally aligned transducers. A 7.8 MHz transducer (P12-5, ATL Philips) was placed within the center of the 1.1 MHz FUS transducer.",
+   "exposures[2].fundamental_frequency_khz": "The focused ultrasound system consisted of two, confocally aligned transducers. A 7.8 MHz transducer (P12-5, ATL Philips) was placed within the center of the 1.1 MHz FUS transducer.",
+   "exposures[0].in_situ.pressure_kpa": "For experiment 1 in healthy human subjects, the pulse scheme consisted of a single 5 ms pulse with peak positive pressures between 0 and 7 MPa derated - each subject received only one pressure level.",
+   "exposures[0].timing.sonication_duration_s": "For experiment 1 in healthy human subjects, the pulse scheme consisted of a single 5 ms pulse with peak positive pressures between 0 and 7 MPa derated - each subject received only one pressure level.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "For experiment 2 in neuropathic pain patients, the pulse scheme consisted of a 10 s pulse with a 15 Hz pulse repetition frequency (7.5% DC).",
+   "exposures[1].timing.duty_cycle_pct": "For experiment 2 in neuropathic pain patients, the pulse scheme consisted of a 10 s pulse with a 15 Hz pulse repetition frequency (7.5% DC).",
+   "exposures[1].timing.sonication_duration_s": "For experiment 2 in neuropathic pain patients, the pulse scheme consisted of a 10 s pulse with a 15 Hz pulse repetition frequency (7.5% DC).",
+   "exposures[1].unspecified_domain.pressure_kpa": "Peak positive pressure was set to 4.8 MPa, identified earlier for adequate nerve displacements above 20 µm.",
+   "exposures[1].timing.pulse_duration_ms": "20 repetitions of the FUS pulse train (1.1 MHz center frequency; 7.5% DC; 5 ms pulse duration; 4.8 MPa peak positive pressure; 10 s sonication duration) were applied with 20 seconds between each train.",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "For experiment 2 in neuropathic pain patients, the pulse scheme consisted of a 10 s pulse with a 15 Hz pulse repetition frequency (7.5% DC).",
+   "exposures[2].timing.duty_cycle_pct": "For experiment 2 in neuropathic pain patients, the pulse scheme consisted of a 10 s pulse with a 15 Hz pulse repetition frequency (7.5% DC).",
+   "exposures[2].timing.sonication_duration_s": "For experiment 2 in neuropathic pain patients, the pulse scheme consisted of a 10 s pulse with a 15 Hz pulse repetition frequency (7.5% DC).",
+   "exposures[2].unspecified_domain.pressure_kpa": "Peak positive pressure was set to 4.8 MPa, identified earlier for adequate nerve displacements above 20 µm.",
+   "exposures[2].timing.pulse_duration_ms": "20 repetitions of the FUS pulse train (1.1 MHz center frequency; 7.5% DC; 5 ms pulse duration; 4.8 MPa peak positive pressure; 10 s sonication duration) were applied with 20 seconds between each train."
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "Two studies: 13 healthy subjects and 10 neuropathic pain patients (stated separately: 'Neuropathic pain patients. 10 neuropathic pain patients were recruited'); group sizes given as a list. Quote covers the healthy cohort only."
+   },
+   {
+    "field": "exposures[0].in_situ.pressure_kpa",
+    "reason": "'peak positive pressures between 0 and 7 MPa derated' - each subject received one level; recorded as a range, peak positive (not negative) pressure, derating method not described."
+   },
+   {
+    "field": "exposures[0].timing.waveform",
+    "reason": "Single 5 ms pulse per trial recorded as an uninterrupted burst (continuous, sonication 0.005 s)."
+   },
+   {
+    "field": "exposures[1].timing.pulse_duration_ms",
+    "reason": "Pulse duration 5 ms is stated for the ex vivo replication of the clinical parameters; the clinical scheme itself is stated as a 10 s train, 15 Hz PRF, 7.5% DC (consistent with 5 ms)."
+   },
+   {
+    "field": "exposures[1].unspecified_domain.pressure_kpa",
+    "reason": "4.8 MPa peak positive pressure; domain not stated."
+   },
+   {
+    "field": "exposures[1].target.label",
+    "reason": "Targets varied by patient (sural, peroneal, ulnar, tibial, sciatic nerves per Table 2); six patients received on-nerve FUS."
+   },
+   {
+    "field": "sham_type",
+    "reason": "Sham FUS mechanism is not described; four patients received off-target (10 cm off-nerve) real FUS as active control."
+   },
+   {
+    "field": "exposures[0].device.family",
+    "reason": "FUS transducer maker not named (1.1 MHz transducer with a 7.8 MHz ATL Philips imaging probe at its centre); Verasonics is the imaging/drive system."
+   },
+   {
+    "field": "readout_timing",
+    "reason": "VAS pain ratings given after each trial; also persistent effects across the session reported."
+   },
+   {
+    "field": "exposures[2].timing.pulse_repetition_frequency_hz",
+    "reason": "Off-target group parameters assumed the same as the on-target scheme as the paper describes a single patient protocol; not separately stated."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree",
+   "exposures[2].fundamental_frequency_khz": "agree",
+   "exposures[2].free_field.pressure_kpa": "agree",
+   "exposures[2].free_field.isppa_w_cm2": "agree",
+   "exposures[2].free_field.ispta_w_cm2": "agree",
+   "exposures[2].in_situ.pressure_kpa": "agree",
+   "exposures[2].in_situ.isppa_w_cm2": "agree",
+   "exposures[2].in_situ.ispta_w_cm2": "agree",
+   "exposures[2].unspecified_domain.pressure_kpa": "agree",
+   "exposures[2].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[2].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[2].timing.pulse_duration_ms": "agree",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[2].timing.duty_cycle_pct": "agree",
+   "exposures[2].timing.sonication_duration_s": "agree"
+  }
+ }
+}

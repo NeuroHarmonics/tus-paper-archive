@@ -1,0 +1,215 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2022webb",
+ "doi": "10.1016/j.isci.2022.105251",
+ "model_system": [
+  "nonhuman_primate"
+ ],
+ "species": "rhesus macaque (Macaca mulatta)",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": 2,
+ "subject_unit": "animal",
+ "n_sessions_per_subject": 37,
+ "randomised": true,
+ "blinding": "not_reported",
+ "sham_type": [
+  "no_treatment_control"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "behaviour",
+  "other_mri"
+ ],
+ "readout_other": "Visual choice task (proportion of contralateral choices); MR thermometry for targeting",
+ "readout_timing": "online",
+ "anaesthesia": "both",
+ "direction_of_effect": "bidirectional",
+ "direction_notes": "10% duty pulsed stimuli produced an ipsilateral bias consistent with inhibition; continuous stimuli produced an initial contralateral bias consistent with excitation that faded over sessions.",
+ "adverse_events": "none_observed",
+ "safety_notes": "The awake subject showed no signs of discomfort; temperature rise during neuromodulation was estimated from MR thermometry scaling at about 0.01-0.13 C.",
+ "exposures": [
+  {
+   "label": "Left and right LGN neuromodulation (650 kHz)",
+   "target": {
+    "terms": [
+     "lateral_geniculate_nucleus"
+    ],
+    "label": "left and right LGN"
+   },
+   "device": {
+    "family": "doppler_electronic",
+    "manufacturer": "Doppler Electronic Technologies",
+    "model": "HP-500K-256-BE (custom 256-element array, driven by Verasonics Vantage 256)"
+   },
+   "fundamental_frequency_khz": 650,
+   "free_field": {
+    "pressure_kpa": 3000,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "measurement",
+    "reported_as": "single_value",
+    "pressure_kpa": [
+     1000,
+     1100
+    ],
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": [
+     "pulsed",
+     "continuous"
+    ],
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 500,
+    "duty_cycle_pct": [
+     10,
+     100
+    ],
+    "sonication_duration_s": 0.3,
+    "protocol_description": "A 300 ms stimulus (650 kHz) was delivered into the left or right LGN every 6-14 s, side randomised, 150 ms before fixation point offset, interspersed with no-ultrasound trials; 10% duty pulsed stimuli used a 500 Hz PRF and the other condition was continuous (100% duty); square envelopes."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "Two male macaque monkeys (macaca mulatta) participated in this study.",
+   "n_sessions_per_subject": "We delivered the ultrasound into the deep brain targets repeatedly, over 37 sessions.",
+   "exposures[0].fundamental_frequency_khz": "All stimuli used 650 kHz.",
+   "exposures[0].timing.duty_cycle_pct": "with 12 sessions collected for the 10% duty stimulation and 25 sessions for the 100% duty stimulation",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "The pulsed stimulus (10% duty) used a 500 Hz pulse repetition frequency.",
+   "exposures[0].timing.sonication_duration_s": "In an ultrasound trial, a 300 ms stimulus was delivered 150 ms before the fixation point offset.",
+   "exposures[0].free_field.pressure_kpa": "Using the same input voltage, the free field pressure–measured using a hydrophone–is 3 MPa at the location of the left and right LGN.",
+   "exposures[0].in_situ.pressure_kpa": "The peak focal pressure (estimated from the thermometry data) was 1.1 and 1.0 MPa in the right and left LGN respectively.",
+   "exposures[0].device.manufacturer": "Our custom, 256 element transducer (Doppler Electronic Technologies, Guangzhou, China)",
+   "exposures[0].device.model": "The transducer (HP-500K-256-BE) is available from Doppler Electronic Technologies (Guangzhou, China)."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].in_situ.pressure_kpa",
+    "reason": "Pressure at target estimated from MR thermometry with bioheat assumptions (paper notes considerable uncertainty); method labelled measurement but is a thermometry-based estimate; range given for left (1.0 MPa) and right (1.1 MPa) LGN."
+   },
+   {
+    "field": "exposures[0].free_field.pressure_kpa",
+    "reason": "Free-field pressure measured by hydrophone at the LGN location using the same input voltage, not at the stimulation voltage per se; paper also says in Fig 2A '1 MPa pressure at target'."
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "Pulse duration not stated; only duty cycle and PRF given."
+   },
+   {
+    "field": "exposures[0].timing.waveform",
+    "reason": "Two conditions in one exposure: 10% duty pulsed at 500 Hz PRF and continuous; PRF applies to the pulsed condition only."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "Two monkeys participated; the second subject took part only in MR targeting validation (LGN and amygdala sonications at high intensity for thermometry) and the behavioural study used one monkey."
+   },
+   {
+    "field": "n_sessions_per_subject",
+    "reason": "37 sessions refers to the behavioural subject (12 at 10% duty, 25 at 100% duty); the later text says analyses included 27 sessions."
+   },
+   {
+    "field": "anaesthesia",
+    "reason": "Awake during behaviour; sedated during MR thermometry."
+   }
+  ],
+  "human_edited": false,
+  "notes": "Amygdala sonication in the second NHP was for MR thermometry visualisation only and is not recorded as a separate exposure.",
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}

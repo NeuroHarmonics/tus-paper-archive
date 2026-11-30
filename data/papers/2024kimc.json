@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2024kimc",
  "doi": "10.1182/blood.2023023718",
  "model_system": [
@@ -372,6 +372,86 @@
      }
     }
    }
+  },
+  {
+   "label": "tFUS to control brain structure near the bregma (sham treatment) (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "a control brain structure near the bregma"
+   },
+   "device": {
+    "family": "sonic_concepts",
+    "manufacturer": "Sonic Concepts (custom 128-element array)",
+    "model": "H276"
+   },
+   "fundamental_frequency_khz": 1500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "not_reported",
+    "pulse_duration_ms": 0.2,
+    "pulse_repetition_frequency_hz": "not_reported",
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": "not_reported",
+    "protocol_description": "Sham-treated group: tFUS applied to a control brain structure near the bregma (steering coordinates X 0, Y -3.50, Z -0.08 mm in Table 1); the paper gives no separate frequency, timing or pressure values for the sham."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_repetition_frequency_hz",
+     "timing.duty_cycle_pct",
+     "timing.sonication_duration_s"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -413,7 +493,11 @@
    "exposures[1].device.manufacturer": "The authors also thank Kyle Morrison from Sonic Concepts, Inc for providing consultation in customizing the H276 probe.",
    "exposures[1].device.model": "The authors also thank Kyle Morrison from Sonic Concepts, Inc for providing consultation in customizing the H276 probe.",
    "exposures[2].device.manufacturer": "The authors also thank Kyle Morrison from Sonic Concepts, Inc for providing consultation in customizing the H276 probe.",
-   "exposures[2].device.model": "The authors also thank Kyle Morrison from Sonic Concepts, Inc for providing consultation in customizing the H276 probe."
+   "exposures[2].device.model": "The authors also thank Kyle Morrison from Sonic Concepts, Inc for providing consultation in customizing the H276 probe.",
+   "exposures[3].device.manufacturer": "The authors also thank Kyle Morrison from Sonic Concepts, Inc for providing consultation in customizing the H276 probe.",
+   "exposures[3].device.model": "Figure 2A illustrates the behavioral experimental setup, incorporating various types of behavioral tests, tFUS stimulation using the random array transducer (H276) with multiple control groups, and video assessment with data analysis.",
+   "exposures[3].fundamental_frequency_khz": "Targeted brain structures were subjected to tFUS with specific parameters, including a fundamental frequency of 1.5 MHz, TBD of 200 μs, PRF of 40 Hz and 3 kHz, ultrasound duration (UD) of 100 and 400 milliseconds, intersonication interval (ISoI) of 2 and 4 second, and total sonication time of 10 minutes, 20 minutes, and 1 hour.",
+   "exposures[3].timing.pulse_duration_ms": "Targeted brain structures were subjected to tFUS with specific parameters, including a fundamental frequency of 1.5 MHz, TBD of 200 μs, PRF of 40 Hz and 3 kHz, ultrasound duration (UD) of 100 and 400 milliseconds, intersonication interval (ISoI) of 2 and 4 second, and total sonication time of 10 minutes, 20 minutes, and 1 hour."
   },
   "flags": [
    {
@@ -443,6 +527,14 @@
    {
     "field": "provenance",
     "reason": "A separate 'high-dose' safety value (transcranial peak-peak pressure 2059.75 kPa; ISPTA 262.30 mW/cm2 at PRF 40 Hz and ISPPA 32.79 W/cm2 at TBD 200 microseconds) is mentioned for an extended safety window but is not clearly attributable to a single exposure/target, so it is not included in any exposure's numeric fields."
+   },
+   {
+    "field": "exposures[3]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[3]",
+    "reason": "Sham tFUS was applied to a control brain structure near the bregma; the paper states no parameters specific to the sham, so all numeric fields are not_reported rather than copied from the main targets."
    }
   ],
   "human_edited": false,
@@ -491,7 +583,21 @@
    "exposures[2].timing.pulse_duration_ms": "agree",
    "exposures[2].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[2].timing.duty_cycle_pct": "agree",
-   "exposures[2].timing.sonication_duration_s": "agree"
+   "exposures[2].timing.sonication_duration_s": "agree",
+   "exposures[3].fundamental_frequency_khz": "disagree",
+   "exposures[3].free_field.pressure_kpa": "agree",
+   "exposures[3].free_field.isppa_w_cm2": "agree",
+   "exposures[3].free_field.ispta_w_cm2": "agree",
+   "exposures[3].in_situ.pressure_kpa": "agree",
+   "exposures[3].in_situ.isppa_w_cm2": "agree",
+   "exposures[3].in_situ.ispta_w_cm2": "agree",
+   "exposures[3].unspecified_domain.pressure_kpa": "agree",
+   "exposures[3].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[3].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[3].timing.pulse_duration_ms": "disagree",
+   "exposures[3].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[3].timing.duty_cycle_pct": "agree",
+   "exposures[3].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "exposures[0].in_situ.isppa_w_cm2": "second",
@@ -501,7 +607,9 @@
    "exposures[1].in_situ.ispta_w_cm2": "neither",
    "exposures[2].in_situ.isppa_w_cm2": "second",
    "exposures[2].in_situ.ispta_w_cm2": "neither",
-   "exposures[2].timing.pulse_repetition_frequency_hz": "second"
+   "exposures[2].timing.pulse_repetition_frequency_hz": "second",
+   "exposures[3].fundamental_frequency_khz": "second",
+   "exposures[3].timing.pulse_duration_ms": "second"
   }
  }
 }

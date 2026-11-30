@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2025ramachandran",
  "doi": "10.1088/1741-2552/adbb1f",
  "model_system": [
@@ -16,7 +16,7 @@
  "randomised": true,
  "blinding": "not_reported",
  "sham_type": [
-  "active_control_site"
+  "inactive_transducer"
  ],
  "auditory_control": [
   "control_experiment"
@@ -211,6 +211,10 @@
    {
     "field": "n_sessions_per_subject",
     "reason": "Recordings occurred across multiple ages/months (PRF tests, anesthesia tests, DC tests) with 2-3 recordings per head-fixation session, but paper does not state a single total number of sessions per subject."
+   },
+   {
+    "field": "sham_type",
+    "reason": "The sham delivered the beam off target toward the front of the skull (not a brain target used as a control site), which the sham_type definition classes as aimed away, so active_control_site was removed."
    }
   ],
   "human_edited": false,

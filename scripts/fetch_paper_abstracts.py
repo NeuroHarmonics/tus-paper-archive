@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Fetch the abstract of every included paper into data/abstracts/<citekey>.json.
 
-Abstracts are published on paper pages and in the search index (decision of 2026-09-18), with the
-source recorded so a takedown is one edit. They are kept out of the bulk dataset download.
+Abstracts are published on paper pages and in the search index, with the source recorded so a
+takedown is one edit. They are kept out of the bulk dataset download.
 
 Order: Europe PMC by DOI, then the local Crossref cache, then PubMed by DOI, then DataCite
 (arXiv, Zenodo and OSF DOIs are not in Crossref). Papers with no
@@ -26,13 +26,12 @@ import xml.etree.ElementTree as ET
 
 import httpx
 
-from common import DATA, datacite, read_json
+from common import DATA, MAILTO, datacite, read_json
 
 OUT = DATA / "abstracts"
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
-MAILTO = "brad@neuroharmonics.com"
 
 
 def clean(s: str | None) -> str | None:

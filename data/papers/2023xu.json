@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2023xu",
  "doi": "10.1016/j.brs.2023.05.012",
  "model_system": [
@@ -208,6 +208,94 @@
      }
     }
    }
+  },
+  {
+   "label": "Off-target 88 kHz CW stimulus to dental cement over the cerebrum, dyskinesia test (active control)",
+   "target": {
+    "terms": [
+     "brain"
+    ],
+    "label": "dental cement mounted over the cerebrum (off-target)"
+   },
+   "device": {
+    "family": "other_manufacturer",
+    "manufacturer": "Hainertec",
+    "model": "HNN–4SS-0890"
+   },
+   "fundamental_frequency_khz": 88,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": 0.1,
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "continuous",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": 100,
+    "sonication_duration_s": 10,
+    "protocol_description": "Off-target stimulus (10 s, 0.1 W/cm^2) using the same ultrasonic pattern as in GrC stimulation was applied to dental cement mounted over the cerebrum, as a control for the on-target cerebellar hemisphere stimulus in Prrt2-mutant mice."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "disagree",
+      "tiebreak": "both_defensible",
+      "flagged": true
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -226,7 +314,13 @@
    "exposures[0].device.manufacturer": "The transducer (HNN–4SS-0890, Hainertec) used for 5–10 s stimulation was driven by electric signals from a excitation system at a fundamental frequency of 88 ± 1 kHz and coupled to targeted area with 2% agarose (UltraPure™ Agarose, Invitrogen).",
    "exposures[0].device.model": "The transducer (HNN–4SS-0890, Hainertec) used for 5–10 s stimulation was driven by electric signals from a excitation system at a fundamental frequency of 88 ± 1 kHz and coupled to targeted area with 2% agarose (UltraPure™ Agarose, Invitrogen).",
    "exposures[0].free_field.isppa_w_cm2": "We employed continuous wave (CW) ultrasonic stimuli $( 1 0 \\ s , 0 . 1 \\ \\mathrm { W / c m ^ { 2 } } )$ to the imaging field and obtained rapidly increased calcium responses",
-   "exposures[1].free_field.isppa_w_cm2": "Practically, we delivered ultrasonic pulses at durations of 80 and 500 ms and intensities of 0.14, 1.32 and $4 . 4 \\mathrm { W / c m } ^ { 2 } ;$ , with a trial duration of 20 s and a total of 14"
+   "exposures[1].free_field.isppa_w_cm2": "Practically, we delivered ultrasonic pulses at durations of 80 and 500 ms and intensities of 0.14, 1.32 and $4 . 4 \\mathrm { W / c m } ^ { 2 } ;$ , with a trial duration of 20 s and a total of 14",
+   "exposures[2].fundamental_frequency_khz": "The transducer (HNN–4SS-0890, Hainertec) used for 5–10 s stimulation was driven by electric signals from a excitation system at a fundamental frequency of 88 ± 1 kHz and coupled to targeted area with 2% agarose (UltraPure™ Agarose, Invitrogen).",
+   "exposures[2].free_field.isppa_w_cm2": "Our findings showed that the off-target stimulus (10 s, $0 . 1 \\mathrm { ~ W / c m ^ { 2 } } )$ using the same ultrasonic pattern as in GrC stimulation",
+   "exposures[2].timing.duty_cycle_pct": "We employed continuous wave (CW) ultrasonic stimuli $( 1 0 \\ s , 0 . 1 \\ \\mathrm { W / c m ^ { 2 } } )$ to the imaging field and obtained rapidly increased calcium responses, followed by persistent activation after stimulus offset (Fig. 2B–D).",
+   "exposures[2].timing.sonication_duration_s": "Our findings showed that the off-target stimulus (10 s, $0 . 1 \\mathrm { ~ W / c m ^ { 2 } } )$ using the same ultrasonic pattern as in GrC stimulation",
+   "exposures[2].device.manufacturer": "The transducer (HNN–4SS-0890, Hainertec) used for 5–10 s stimulation was driven by electric signals from a excitation system at a fundamental frequency of 88 ± 1 kHz and coupled to targeted area with 2% agarose (UltraPure™ Agarose, Invitrogen).",
+   "exposures[2].device.model": "The transducer (HNN–4SS-0890, Hainertec) used for 5–10 s stimulation was driven by electric signals from a excitation system at a fundamental frequency of 88 ± 1 kHz and coupled to targeted area with 2% agarose (UltraPure™ Agarose, Invitrogen)."
   },
   "flags": [
    {
@@ -256,6 +350,22 @@
    {
     "field": "exposures[1].timing.duty_cycle_pct",
     "reason": "Duty cycle of 100% is inferred from the single uninterrupted tone-burst-per-trial description; not independently stated as a percentage."
+   },
+   {
+    "field": "exposures[2]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[2].fundamental_frequency_khz",
+    "reason": "Frequency taken from the 88 kHz transducer used for the GrC stimulation pattern that the off-target stimulus is stated to replicate."
+   },
+   {
+    "field": "exposures[2].timing.duty_cycle_pct",
+    "reason": "100% inferred from 'same ultrasonic pattern' as the CW GrC stimulus; not stated directly for the off-target stimulus."
+   },
+   {
+    "field": "exposures[2].free_field.isppa_w_cm2",
+    "reason": "Domain of the 0.1 W/cm^2 intensity is not stated in the main text; kept in free_field consistent with exposures[0]."
    }
   ],
   "human_edited": false,
@@ -290,7 +400,21 @@
    "exposures[1].timing.pulse_duration_ms": "agree",
    "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[1].timing.duty_cycle_pct": "disagree",
-   "exposures[1].timing.sonication_duration_s": "agree"
+   "exposures[1].timing.sonication_duration_s": "agree",
+   "exposures[2].fundamental_frequency_khz": "agree",
+   "exposures[2].free_field.pressure_kpa": "agree",
+   "exposures[2].free_field.isppa_w_cm2": "agree",
+   "exposures[2].free_field.ispta_w_cm2": "agree",
+   "exposures[2].in_situ.pressure_kpa": "agree",
+   "exposures[2].in_situ.isppa_w_cm2": "agree",
+   "exposures[2].in_situ.ispta_w_cm2": "agree",
+   "exposures[2].unspecified_domain.pressure_kpa": "agree",
+   "exposures[2].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[2].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[2].timing.pulse_duration_ms": "agree",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[2].timing.duty_cycle_pct": "disagree",
+   "exposures[2].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "exposures[0].free_field.isppa_w_cm2": "second",
@@ -298,7 +422,8 @@
    "exposures[0].timing.duty_cycle_pct": "both_defensible",
    "exposures[1].free_field.isppa_w_cm2": "second",
    "exposures[1].unspecified_domain.isppa_w_cm2": "second",
-   "exposures[1].timing.duty_cycle_pct": "both_defensible"
+   "exposures[1].timing.duty_cycle_pct": "both_defensible",
+   "exposures[2].timing.duty_cycle_pct": "both_defensible"
   }
  }
 }

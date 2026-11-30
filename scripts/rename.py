@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 3: apply screening verdicts, deduplicate, assign citekeys, rename.
+"""Apply screening verdicts, deduplicate, assign citekeys, rename.
 
 Turns the flat candidates/ pile into library/ with one file per paper under a
 stable name, and records what was excluded and why.
@@ -27,6 +27,7 @@ from common import (
     CANDIDATES, DATA, LIBRARY, assign_citekeys, citekey_base, paper_stem, read_json,
     released_manifest, surname_slug, write_json,
 )
+from common import INGEST, UNIDENTIFIED
 
 DUPES = LIBRARY / "_duplicates"
 OUT_OF_SCOPE = LIBRARY / "_out_of_scope"
@@ -73,7 +74,7 @@ def main() -> int:
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
 
-    ingest = read_json(DATA / "ingest.json")
+    ingest = read_json(INGEST)
     if not ingest:
         sys.exit("Run identify.py first.")
     records = ingest["records"]
@@ -89,23 +90,13 @@ def main() -> int:
         if p.get("doi")
     }
 
-    # Key documents are NOT database records. They are a hand-curated reading
-    # list (reviews, consensus statements, reporting standards) with no
-    # parameters, kept out of every aggregate. Their PDFs stay in library/ so
-    # they remain readable and greppable, but they get no manifest entry.
-    key_docs = set((read_json(DATA / "key-documents.json", {}) or {}).get("documents", {}))
-
-    resolved = {k: v for k, v in records.items()
-                if v["status"] == "resolved" and v.get("doi") not in key_docs}
-    # Papers we could not pin to a Crossref record. rename.py used to ignore
-    # these entirely, so they sat in candidates/ forever and the folder never
-    # drained -- which is exactly how you lose track of what has been processed.
+    resolved = {k: v for k, v in records.items() if v["status"] == "resolved"}
+    # Papers with no Crossref record. They are parked below so that candidates/
+    # drains.
     unidentified = {k: v for k, v in records.items()
                     if v["status"] == "resolved_no_doi"}
     supps = {k: v for k, v in records.items() if v["status"] == "supplementary"}
 
-    if key_docs:
-        print(f"{len(key_docs)} key documents held as a reading list, not records")
 
     missing = {r["doi"] for r in resolved.values()} - set(verdicts)
     if missing:
@@ -150,9 +141,9 @@ def main() -> int:
     # --- same-paper-different-DOI check ---------------------------------------
     # DOI dedup misses a paper indexed twice under different DOIs (a preprint and
     # its published version, a paper and a conference abstract of it, an erratum).
-    # Only some of those should merge -- C16 errata and C19 conference abstracts
-    # are legitimately separate records -- so warn rather than merge, and let
-    # link_preprints.py handle the one case that is safe to collapse.
+    # Only a preprint pair should merge, and link_preprints.py handles that; an
+    # erratum or a conference abstract must not be merged into its parent, so
+    # warn rather than merge.
     seen_titles: dict[str, str] = {}
     collisions = []
     for doi, (rec, _, v) in included.items():
@@ -173,16 +164,14 @@ def main() -> int:
     # Stable and collision-free: year+surname, with a suffix letter assigned in a
     # deterministic order (by DOI) so re-runs produce identical keys. Year first
     # to match the filename convention, so a citekey and a filename sort the same
-    # way. 36 year+surname pairs in this corpus hold more than one paper, so the
-    # suffix is load-bearing, not a formality.
+    # way. Many year+surname pairs hold more than one paper.
     groups: dict[str, list[str]] = defaultdict(list)
     for doi, (rec, _, _) in included.items():
         groups[citekey_base(rec.get("year"), first_author(rec))].append(doi)
 
     # A citekey already in the manifest is never changed: it names a record in data/papers, an
-    # abstract file and a site URL. On 2026-09-21 a newcomer sharing year+surname re-lettered ten
-    # existing papers (2021cain -> 2021cainb, and 2021wangb was handed to a different paper), which
-    # orphaned their records. assign_citekeys keeps existing keys and gives a newcomer a free letter.
+    # abstract file and a site URL. Re-lettering would orphan those, so assign_citekeys keeps
+    # existing keys and gives a newcomer a free letter.
     def key_map(papers: dict) -> dict[str, str]:
         return {p["doi"].lower(): ck for ck, p in papers.items() if p.get("doi")}
     citekey = assign_citekeys(
@@ -199,8 +188,6 @@ def main() -> int:
         # filed under any convention this archive has used: the corpus's original
         # "2024 - Bancel - Supplementary.pdf", the old library convention
         # "Bancel_2024_Title_supp.pdf", and the current "2024_Bancel_Title_supp.pdf".
-        # Only the first was understood once, and four supplements whose parents
-        # sat in the same directory were reported as orphans on every run.
         yr = sur = None
         for pat, order in ((r"^(\d{4}) - ([A-Za-z'\-]+)", "ya"),
                            (r"^(\d{4})_([A-Za-z'\-]+)_", "ya"),
@@ -291,22 +278,14 @@ def main() -> int:
         if not src.exists():
             if dst.exists():
                 continue          # already applied; idempotent
-            # Filed by an earlier run, under a name this run no longer computes.
-            # Until the naming convention changed this could not happen, so the
-            # loop only ever looked in candidates/ and reported MISSING -- which
-            # meant a convention change renamed the papers being filed today and
-            # silently left 371 already-filed ones on the old scheme.
-            # Where is it now? ingest.json holds the name the file had when it
-            # was first extracted, which goes stale the moment anything renames
-            # it; the previous manifest holds where the last run actually put it.
-            # Try both, newest knowledge first, or a second convention change
-            # silently no-ops.
+            # Filed by an earlier run under a name this run no longer computes.
+            # ingest.json holds the name the file had when first extracted, which
+            # goes stale when anything renames it; the previous manifest holds
+            # where the last run put it. Try both, newest first.
             #
-            # ONLY for kind == "paper". prev_filed maps a DOI to the PRIMARY file
-            # the last run kept, so consulting it for a "duplicate" entry -- whose
-            # destination is _duplicates/ -- finds the primary and files the paper
-            # itself as its own duplicate. organise_files.py then deletes it as
-            # redundant. That destroyed three PDFs before this guard existed.
+            # Only for kind == "paper": prev_filed maps a DOI to the primary file,
+            # so consulting it for a duplicate entry would file the paper as its
+            # own duplicate, and organise_files.py would then delete it.
             candidates_ = [LIBRARY / p["src"]]
             if p.get("kind") == "paper" and prev_filed.get(p["doi"]):
                 candidates_.insert(0, LIBRARY / prev_filed[p["doi"]])
@@ -416,7 +395,7 @@ def main() -> int:
             shutil.move(str(src), str(UNIDENTIFIED / name))
             n_unid += 1
     if n_unid:
-        write_json(DATA / "unidentified.json", {
+        write_json(UNIDENTIFIED, {
             "note": "Papers whose bibliographic identity could not be resolved. "
                     "PDFs in library/_unidentified/. Not in the database until "
                     "identified; re-run identify.py + the paper-identifier agent.",

@@ -1,0 +1,181 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2005nacitarhan",
+ "doi": "10.1016/j.ultrasmedbio.2005.01.010",
+ "model_system": [
+  "human_healthy"
+ ],
+ "species": "human",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": 12,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": 1,
+ "randomised": "not_reported",
+ "blinding": "single",
+ "sham_type": [
+  "inactive_transducer"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "autonomic_physiology"
+ ],
+ "readout_other": "Heart rate variability from 5 min ECG RR intervals (HR, LF power %, HF power %, LF/HF)",
+ "readout_timing": "offline",
+ "anaesthesia": null,
+ "direction_of_effect": "inhibitory",
+ "direction_notes": "After active US over the right stellate ganglion, HR decreased in supine and sitting positions, HF power decreased in supine and LF/HF decreased in sitting; no change after sham. Authors interpret this as decreased sympathetic activity.",
+ "adverse_events": "not_reported",
+ "safety_notes": null,
+ "exposures": [
+  {
+   "label": "Therapeutic US over right stellate ganglion",
+   "target": {
+    "terms": [
+     "superior_cervical_ganglion"
+    ],
+    "label": "right-side stellate ganglion"
+   },
+   "device": {
+    "family": "other_manufacturer",
+    "manufacturer": "Enraf-Nonius B.V.",
+    "model": "Sonoplus 992"
+   },
+   "fundamental_frequency_khz": 1000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": 1,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "continuous",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 300,
+    "protocol_description": "1 MHz continuous, 1 W/cm2, 5 cm2 radiation area, 5 min per subject, sound head applied with circular movements through the right supraclavicular region; ECG recorded 5 min before and after in supine and sitting positions; sham one week later with apparatus switched off."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "This study was performed on 12 healthy volunteer subjects (four female, eight male, age range 23 to 28 y, mean 24.9).",
+   "n_sessions_per_subject": "All procedures were repeated in all participants with sham US one week later.",
+   "exposures[0].fundamental_frequency_khz": "The ultrasound frequency was 1 MHz continuous and the intensity was 1 $\\mathrm { W } / \\mathrm { c m } ^ { 2 }$ .",
+   "exposures[0].timing.sonication_duration_s": "The radiation area was $5 \\mathrm { c m } ^ { 2 }$ and the application time was 5 min per subject.",
+   "exposures[0].device.manufacturer": "Then the US apparatus (Sonoplus 992, Enraf-Nonius B.V., The Netherlands) was switched on in US group.",
+   "exposures[0].device.model": "Then the US apparatus (Sonoplus 992, Enraf-Nonius B.V., The Netherlands) was switched on in US group.",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "The ultrasound frequency was 1 MHz continuous and the intensity was 1 $\\mathrm { W } / \\mathrm { c m } ^ { 2 }$ ."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].free_field",
+    "reason": "Paper states an intensity of 1 W/cm2 but does not say whether it is spatial-peak, temporal-average or in which domain, nor whether it is Isppa or Ispta; not entered in any intensity field."
+   },
+   {
+    "field": "exposures[0].timing.waveform",
+    "reason": "Continuous wave stated; duty cycle not stated so left null."
+   },
+   {
+    "field": "n_sessions_per_subject",
+    "reason": "Same 12 subjects had active session and a sham session one week later; recorded as 2 sessions."
+   },
+   {
+    "field": "target",
+    "reason": "Therapeutic physiotherapy ultrasound to a peripheral ganglion, not transcranial."
+   },
+   {
+    "field": "blinding",
+    "reason": "Subjects unaware, operator aware; fixed order (US then sham a week later), randomisation not stated."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "disagree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "disagree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "n_sessions_per_subject": "second",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "second"
+  }
+ }
+}

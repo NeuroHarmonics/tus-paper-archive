@@ -1,0 +1,206 @@
+{
+ "model_system": [
+  "human_patient"
+ ],
+ "species": "human",
+ "conditions": [
+  "alzheimers_disease"
+ ],
+ "condition_other": null,
+ "n_subjects": 20,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": false,
+ "blinding": "not_reported",
+ "sham_type": [
+  "none"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "clinical_scale",
+  "behaviour",
+  "fmri",
+  "other_mri"
+ ],
+ "readout_other": "TMT-B&W A and B; AQS; KQoL; MMSE; NPI; safety MRI (T1, T2, SWI); resting-state fMRI in a subset of 10",
+ "readout_timing": "offline",
+ "anaesthesia": null,
+ "direction_of_effect": "not_assessed",
+ "direction_notes": "Single-arm pilot; exploratory decreases in TMT-B&W completion times and NPI scores after 4 weeks, no change in KQoL, AQS or MMSE; causal inference precluded.",
+ "adverse_events": "observed",
+ "safety_notes": "No severe adverse events; one patient had a mild headache during the first treatment that resolved after adjusting the head belt; post-treatment MRI showed no haemorrhage, microbleeding or edema.",
+ "schema_version": "1.1",
+ "citekey": "2026park",
+ "doi": "10.1177/13872877261493067",
+ "exposures": [
+  {
+   "label": "LIUS to bilateral frontal and temporal regions",
+   "target": {
+    "terms": [
+     "frontal_lobe",
+     "temporal_lobe"
+    ],
+    "label": "bilateral frontal and temporal regions"
+   },
+   "device": {
+    "family": "other_manufacturer",
+    "manufacturer": "Deepson Bio",
+    "model": "Neuclare"
+   },
+   "fundamental_frequency_khz": 250,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": 5,
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "simulation",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 100,
+    "pulse_repetition_frequency_hz": 1,
+    "duty_cycle_pct": 10,
+    "sonication_duration_s": 1800,
+    "protocol_description": "Four transducers (two frontal, two temporal) sonicated sequentially from the left temporal area, burst duration 100 ms, burst interval 1 s, duty cycle 10%, 30 min per session, three times a week for four weeks."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 10.0,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-30"
+  },
+  "source_quotes": {
+   "n_subjects": "A total of 20 individuals were enrolled at the Hallym University Dongtan Sacred Heart Hospital, Korea and Seoul National University Bundang Hospital, Korea from September 2022 to December 2023, 8 male(s) and 12 female(s), with a mean age of 69.3 years (Table 2).",
+   "exposures[0].fundamental_frequency_khz": "The sonication parameters were set as follows: fundamental frequency at 250 kHz, burst duration of 100 ms, burst interval of 1 s, and duty cycle of 10%.",
+   "exposures[0].free_field.isppa_w_cm2": "The measured spatial-peak pulse average $\\mathrm { ( I _ { s p p a } ) }$ in free water was 5 W/cm<sup>2</sup>.",
+   "exposures[0].timing.pulse_duration_ms": "The sonication parameters were set as follows: fundamental frequency at 250 kHz, burst duration of 100 ms, burst interval of 1 s, and duty cycle of 10%.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "The sonication parameters were set as follows: fundamental frequency at 250 kHz, burst duration of 100 ms, burst interval of 1 s, and duty cycle of 10%.",
+   "exposures[0].timing.duty_cycle_pct": "The sonication parameters were set as follows: fundamental frequency at 250 kHz, burst duration of 100 ms, burst interval of 1 s, and duty cycle of 10%.",
+   "exposures[0].timing.sonication_duration_s": "Each session consisted of a 30-min sonication duration.",
+   "exposures[0].device.model": "We used low-intensity ultrasound device consisting of 4 individual transducers with a fundamental frequency of 250 kHz (Neuclare; Deepson Bio).",
+   "exposures[0].device.manufacturer": "We used low-intensity ultrasound device consisting of 4 individual transducers with a fundamental frequency of 250 kHz (Neuclare; Deepson Bio)."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "'Burst' resolved as the pulse because 100 ms / 1 s interval matches the 10% duty cycle."
+   },
+   {
+    "field": "exposures[0].timing.pulse_repetition_frequency_hz",
+    "reason": "Burst interval of 1 s converted to 1 Hz."
+   },
+   {
+    "field": "exposures[0].in_situ",
+    "reason": "Acoustic simulation (k-Wave) of pressure, intensity and temperature rise reported only in Supplemental Table 2, not in the text."
+   },
+   {
+    "field": "exposures[0].target",
+    "reason": "Frontal and temporal regions, bilateral, four transducers sharing the same parameters; kept as one exposure."
+   },
+   {
+    "field": "exposures[0].free_field.pressure_kpa",
+    "reason": "Only Isppa is reported in free water; no pressure given."
+   },
+   {
+    "field": "randomised",
+    "reason": "Single-arm study, so no randomisation; blinding not stated."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.1",
+ "citekey": "1961younga",
+ "doi": "10.1126/science.134.3489.1521",
+ "model_system": [
+  "large_animal"
+ ],
+ "species": "cat",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": "not_reported",
+ "subject_unit": "animal",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": "not_reported",
+ "blinding": "not_reported",
+ "sham_type": [
+  "none"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "invasive_electrophysiology"
+ ],
+ "readout_other": "compound action potentials (alpha, delta, C fibre deflections) of the saphenous nerve",
+ "readout_timing": "both",
+ "anaesthesia": "anaesthetised",
+ "direction_of_effect": "inhibitory",
+ "direction_notes": "Graded irradiation blocked conduction differentially: C fibres first, then delta, alpha fibres most resistant; low doses were reversible, intense or prolonged doses irreversible.",
+ "adverse_events": "not_reported",
+ "safety_notes": "Intense or prolonged irradiation abolished conduction completely and irreversibly; fully reversible effects only with graded lower doses.",
+ "exposures": [
+  {
+   "label": "Focused 1 MHz ultrasound on cat saphenous nerve",
+   "target": {
+    "terms": [
+     "saphenous_nerve"
+    ],
+    "label": "saphenous nerve of the cat"
+   },
+   "device": {
+    "family": "not_reported",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 1000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": [
+     400,
+     900
+    ],
+    "pulse_repetition_frequency_hz": "not_reported",
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": "not_reported",
+    "protocol_description": "Pulses of 0.4 to 0.9 s with an interval between pulses (garbled in text), in trains such as 20 pulses of 0.5 s at plate voltage 700; intensity, duration, pulse interval and train length were varied. Intensity expressed only as generator plate voltage."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_repetition_frequency_hz",
+     "timing.duty_cycle_pct",
+     "timing.sonication_duration_s"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "exposures[0].fundamental_frequency_khz": "The uLltrasound (1.0 Mcy sec) was generated piezoelectrically by excitation of a quartz crystal and focused with a polystyrene lens.",
+   "exposures[0].timing.pulse_duration_ms": "The ultrasound was administered in pulses of 0.4- to 0.9-second duration with a 2- to 3-D second interval between pulses."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "Interval between pulses is garbled by OCR ('2- to 3-D second'); recorded only in the description. Page text is interleaved with margin text."
+   },
+   {
+    "field": "exposures[0].free_field.pressure_kpa",
+    "reason": "Dose given only as generator plate voltage (700, 800) and pulse counts; no pressure or intensity stated."
+   },
+   {
+    "field": "exposures[0].fundamental_frequency_khz",
+    "reason": "Frequency given as '1.0 Mcy sec' in a footnote (1 MHz)."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "Number of cats not stated."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}

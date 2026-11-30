@@ -1,15 +1,10 @@
 #!/usr/bin/env python3
 """PDF -> markdown. The archive's text extractor, built on MinerU.
 
-Why not pdftotext. It ran the corpus for months and reported 375/375 clean,
-because the only check was ">500 characters". Measured against the PDFs it had
-in fact scrambled 54 of the 85 papers with numbered methods sections into the
-wrong reading order -- in Xie 2023, "2.4 Ultrasound stimulation parameters", the
-section Stage 5 exists to read, arrived before 2.3. It also flattened every
-table into a column of orphaned cell values and left 6,260 soft hyphens across
-75 files. MinerU is layout-aware: on the six worst papers it fixed every
-reading-order inversion (5, 5, 4, 2 -> 0), every soft hyphen, and recovered the
-tables as HTML. See docs/text-extraction.md for the measurements.
+MinerU is layout-aware. pdftotext scrambled the reading order of numbered
+methods sections, flattened tables into columns of cell values and left soft
+hyphens through the text; MinerU keeps the order, removes the soft hyphens and
+returns tables as HTML. docs/text-extraction.md has the measurements.
 
 Reusable two ways:
 
@@ -20,7 +15,7 @@ Reusable two ways:
     uv run scripts/pdf_markdown.py paper.pdf -o paper.md
 
 The markdown is assembled here from MinerU's `_content_list.json`, not taken
-from the `.md` it writes, because we need three things that file does not give:
+from the `.md` it writes, because that file does not give three things needed here:
 page boundaries, no images, and control over page furniture. Everything else
 MinerU produces -- rendered images, layout PDFs, model dumps -- is deleted.
 """
@@ -141,8 +136,7 @@ class MinerU:
 
     The service exists purely to amortise model loading. Converting one paper
     through a fresh `mineru` process takes ~50s, of which ~20s is loading the
-    models; against a warm service the same paper takes ~29s. Over a 375-paper
-    pass that difference is about two hours.
+    models; against a warm service the same paper takes ~29s.
 
     It also sidesteps a real bug: passing several PDFs to one `mineru`
     invocation failed 2 of 6 on the bench set with an empty error message, and
@@ -263,8 +257,8 @@ class MinerU:
         # TemporaryDirectory takes the images, layout PDFs and model dumps with it.
 
     def _prune_server_scratch(self) -> None:
-        """Empty the service's own output tree. Per paper, not per run: over a
-        375-paper pass it would otherwise reach several GB."""
+        """Empty the service's own output tree. Per paper, not per run: at ~10 MB
+        a paper a full pass would otherwise reach several GB."""
         if not self.workdir:
             return
         shutil.rmtree(Path(self.workdir) / "output", ignore_errors=True)
@@ -287,11 +281,9 @@ def _captions(block: dict, *names: str) -> list[str]:
 def render(blocks: list[dict]) -> str:
     """Assemble markdown from MinerU's block list, one page at a time.
 
-    Pages are separated by a form feed. That is not decorative: identify.py
-    reads DOIs from "the first three pages", which it gets by splitting on the
-    form feeds pdftotext used to emit. Keeping the separator means the whole
-    identification stage carries over unchanged. Form feeds are invisible to
-    grep and to every markdown renderer.
+    Pages are separated by a form feed, because identify.py reads DOIs from the
+    first three pages by splitting on it. Form feeds are invisible to grep and
+    to markdown renderers.
     """
     pages: dict[int, list[str]] = {}
     for b in blocks:
@@ -420,9 +412,8 @@ UNIT = re.compile(r"\b(W/cm|MHz|kHz|MPa|Mpa|mm|ms|Hz|%)\b")
 def assess(md: str) -> list[str]:
     """Warnings about an extraction. Empty list means it looks sound.
 
-    The old gate was `len(text) > 500`, which is why a corpus of scrambled text
-    reported itself clean for months. These checks look at whether the document
-    holds together, not whether bytes arrived.
+    These checks look at whether the document holds together, not only whether
+    text arrived.
     """
     warnings = []
     pages = md.split("\f")
@@ -448,8 +439,7 @@ def assess(md: str) -> list[str]:
 
     if not re.search(r"^#{1,6}\s", body, re.M):
         # A supplement that is nothing but tables genuinely has no headings, and
-        # flagging it trains the reader to ignore this gate -- which is how the
-        # old >500-character check managed to certify a scrambled corpus.
+        # flagging it trains the reader to ignore this gate.
         tabular_supplement = body.count("<table") >= 1 and len(body) < 8000
         if not tabular_supplement:
             warnings.append("no headings detected - structure may be lost")

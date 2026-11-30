@@ -1,0 +1,190 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2025bahrhosseini",
+ "doi": "10.1016/j.brs.2025.08.020",
+ "model_system": [
+  "human_healthy"
+ ],
+ "species": "human",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": 10,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": 2,
+ "randomised": "not_reported",
+ "blinding": "not_reported",
+ "sham_type": [
+  "none"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "cerebral_haemodynamics",
+  "autonomic_physiology"
+ ],
+ "readout_other": "transcranial Doppler (pulsatility index, resistive index, index of cerebral blood flow, MCA velocities); blood pressure and pulse rate",
+ "readout_timing": "both",
+ "anaesthesia": null,
+ "direction_of_effect": "mixed_or_unclear",
+ "direction_notes": "Modest increases in systolic blood pressure and pulse rate (mild fastigial pressor response) and increased index of cerebral blood flow with reduced pulsatility and resistive indices and velocities post-sonication; no sham, so attribution to stimulation is limited.",
+ "adverse_events": "not_reported",
+ "safety_notes": "Described as well-tolerated; no systematic adverse event reporting in the main text.",
+ "exposures": [
+  {
+   "label": "Transoccipital TUS of the left fastigial nucleus (two paradigms, 100 Hz PRF / 5 % DC and 1000 Hz PRF / 70 % DC)",
+   "target": {
+    "terms": [
+     "deep_cerebellar_nuclei"
+    ],
+    "label": "cerebellar fastigial nucleus"
+   },
+   "device": {
+    "family": "brainsonix",
+    "manufacturer": "BrainSonix",
+    "model": "BrainSonix TUS Device"
+   },
+   "fundamental_frequency_khz": "not_reported",
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": [
+     100,
+     1000
+    ],
+    "duty_cycle_pct": [
+     5,
+     70
+    ],
+    "sonication_duration_s": 600,
+    "protocol_description": "Two neuronavigated transoccipital sonication sessions at least 24 hours apart, each 10 min; the first paradigm 100 Hz PRF and 5 % duty cycle, the second 1000 Hz PRF and 70 % duty cycle."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "fundamental_frequency_khz",
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "A total of 10 healthy participants were recruited from March-2020 to Dec-2022.",
+   "n_sessions_per_subject": "Each participant received two neuronavigated transoccipital sonication sessions using BrainSonix® TUS Device minimum 24 hours apart, each for 10-min.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "The first paradigm had a pulse repetition frequency (PRF) of 100Hz and 5 % duty cycle (DC) and the second paradigm consisted of 1000Hz PRF, 70 % DC (Sonication paradigms in Supplemental-Methods).",
+   "exposures[0].timing.duty_cycle_pct": "The first paradigm had a pulse repetition frequency (PRF) of 100Hz and 5 % duty cycle (DC) and the second paradigm consisted of 1000Hz PRF, 70 % DC (Sonication paradigms in Supplemental-Methods).",
+   "exposures[0].timing.sonication_duration_s": "Each participant received two neuronavigated transoccipital sonication sessions using BrainSonix® TUS Device minimum 24 hours apart, each for 10-min.",
+   "exposures[0].device.manufacturer": "Each participant received two neuronavigated transoccipital sonication sessions using BrainSonix® TUS Device minimum 24 hours apart, each for 10-min.",
+   "exposures[0].device.model": "Each participant received two neuronavigated transoccipital sonication sessions using BrainSonix® TUS Device minimum 24 hours apart, each for 10-min."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].timing.sonication_duration_s",
+    "reason": "'each for 10-min' is read as the continuous sonication length per session; the text does not say whether the 10 min was one uninterrupted train or included any off-periods. Recorded as 600 s."
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "Pulse duration not stated in the main text (paradigms are in the Supplemental Methods); not computed from PRF and duty cycle."
+   },
+   {
+    "field": "exposures[0].fundamental_frequency_khz",
+    "reason": "Frequency and acoustic output are not stated in the main text; Supplemental Methods not available."
+   },
+   {
+    "field": "exposures[0].timing.pulse_repetition_frequency_hz",
+    "reason": "Two sessions used different paradigms (100 Hz / 5 % and 1000 Hz / 70 %); recorded as lists at one target. Pairing of values is by order in the sentence."
+   },
+   {
+    "field": "exposures[0].device.family",
+    "reason": "Second transducer was designed by Brainsight (acknowledgements); family set from the BrainSonix TUS Device named in the methods."
+   },
+   {
+    "field": "direction_of_effect",
+    "reason": "Single-arm study without sham; hemodynamic markers (modest fastigial pressor response, vasodilation) are not a direct excitation or inhibition readout."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}

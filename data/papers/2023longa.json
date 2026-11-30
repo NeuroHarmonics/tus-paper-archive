@@ -1,0 +1,194 @@
+{
+ "model_system": [
+  "invertebrate"
+ ],
+ "species": "Caenorhabditis elegans (N2 wild type; mec-4 (e1611) and mec-3 (e1338) mutants)",
+ "conditions": [
+  "other"
+ ],
+ "condition_other": "age-related decline of ultrasonic responses (ageing)",
+ "n_subjects": "not_reported",
+ "subject_unit": "animal",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": "not_reported",
+ "blinding": "not_reported",
+ "sham_type": [
+  "inactive_transducer"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "behaviour"
+ ],
+ "readout_other": "response probability, acceleration, turning rate and crawling path length from video tracking; survival rate",
+ "readout_timing": "both",
+ "anaesthesia": "not_reported",
+ "direction_of_effect": "excitatory",
+ "direction_notes": "Ultrasound elicited acceleration and turning responses; long-term training at 1.1 MPa but not 0.5 MPa kept response probability higher than in untrained worms. No effect on lifespan.",
+ "adverse_events": "not_reported",
+ "safety_notes": "Agar temperature was monitored; training did not significantly change survival (log-rank p > 0.05).",
+ "exposures": [
+  {
+   "label": "Surface acoustic wave stimulation of C. elegans (0.5 and 1.1 MPa)",
+   "target": {
+    "terms": [
+     "c_elegans_neurons"
+    ],
+    "label": "nematodes crawling on agar slice"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "in-house interdigital transducer on lithium niobate",
+    "model": "SAW device (IDT on 128 deg Y-X LiNbO3), driven by Keysight 33622A and E&I 325LA amplifier"
+   },
+   "fundamental_frequency_khz": 8800,
+   "free_field": {
+    "pressure_kpa": [
+     500,
+     1100
+    ],
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": null,
+    "reported_as": null,
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": 50,
+    "sonication_duration_s": 0.2,
+    "protocol_description": "Each exposure lasted 200 ms; 10 exposures per test separated by an inter-stimulus interval of 10, 30 or 60 s (30 s used for training). Training: four sessions per day (9:00, 13:00, 17:00, 21:00) for 5 or 7 days from young adulthood."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "pulse_duration_implied_ms": 0.5
+   }
+  }
+ ],
+ "schema_version": "1.1",
+ "citekey": "2023longa",
+ "doi": "10.1016/j.neures.2023.01.013",
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-30"
+  },
+  "source_quotes": {
+   "exposures[0].fundamental_frequency_khz": "A LabVIEW (National Instruments, Texas, TX, USA) script was used to control a function generator (33622A, Keysight, CA, USA) to output specified pulsed electrical signals with the following parameters fixed throughout the operation: frequency f= 8.8 MHz, pulse repetition frequency $\\mathrm { P R F } { = } 1 . 0$ kHz, duty cycle DC= 50%.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "A LabVIEW (National Instruments, Texas, TX, USA) script was used to control a function generator (33622A, Keysight, CA, USA) to output specified pulsed electrical signals with the following parameters fixed throughout the operation: frequency f= 8.8 MHz, pulse repetition frequency $\\mathrm { P R F } { = } 1 . 0$ kHz, duty cycle DC= 50%.",
+   "exposures[0].timing.duty_cycle_pct": "A LabVIEW (National Instruments, Texas, TX, USA) script was used to control a function generator (33622A, Keysight, CA, USA) to output specified pulsed electrical signals with the following parameters fixed throughout the operation: frequency f= 8.8 MHz, pulse repetition frequency $\\mathrm { P R F } { = } 1 . 0$ kHz, duty cycle DC= 50%.",
+   "exposures[0].timing.sonication_duration_s": "In all training sessions and testing experiments in this study, each ultrasonic exposure lasted 200 ms, and 10 exposures were applied, with every two adjacent exposures separated by an ISI.",
+   "exposures[0].device.manufacturer": "The device substrate was a 128◦ Y-X lithium niobate $\\mathrm { ( L i N b O _ { 3 } ) }$ disk (thickness: 500 µm, diameter: 4 in.).",
+   "exposures[0].device.model": "The device substrate was a 128◦ Y-X lithium niobate $\\mathrm { ( L i N b O _ { 3 } ) }$ disk (thickness: 500 µm, diameter: 4 in.).",
+   "exposures[0].free_field.pressure_kpa": "Accordingly, the effective acoustic pressure (p<sub>e</sub>) in the agar slice (and NGM plate) was estimated to be $0 . 5 \\pm 0 . 1$ and 1.1"
+  },
+  "flags": [
+   {
+    "field": "exposures[0].unspecified_domain.pressure_kpa",
+    "reason": "Effective acoustic pressure in agar (0.5 and 1.1 MPa) estimated from laser-vibrometer displacement with water properties; the paper calls it a rough estimation. Recorded as unspecified domain, in kPa as a range of the two levels tested."
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "Not stated; PRF and duty cycle are given but pulse duration is not computed."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "Group sizes (about 10 worms per group, varying by figure) only; no total."
+   },
+   {
+    "field": "exposures[0].timing.sonication_duration_s",
+    "reason": "Each 200 ms exposure within a train of 10 separated by ISI; 200 ms recorded as the sonication."
+   },
+   {
+    "field": "exposures[0].device.family",
+    "reason": "Transducer is an in-house fabricated interdigital transducer; recorded as custom_built."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "disagree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "disagree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "exposures[0].free_field.pressure_kpa": "second",
+   "exposures[0].unspecified_domain.pressure_kpa": "second"
+  }
+ }
+}

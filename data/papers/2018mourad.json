@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2018mourad",
  "doi": "10.1093/pm/pnx188",
  "model_system": [
@@ -36,7 +36,7 @@
  "safety_notes": "Two out of 11 study participants reported only mild and transient pain created by iFU stimulation.",
  "exposures": [
   {
-   "label": "Image-guided iFU to transected nerve ending (and proximal nerve, control tissue, contralateral nerve)",
+   "label": "Image-guided iFU to transected nerve ending (and proximal nerve)",
    "target": {
     "terms": [
      "nerve_injury_site"
@@ -108,6 +108,136 @@
      }
     }
    }
+  },
+  {
+   "label": "Control tissue centimeters away from the nerve ending (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "control tissue centimeters away from the nerve ending"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "five 2.0 MHz iFU transducers with foci at 0.4, 1.3, 2.45, 2.75 and 3.0 cm"
+   },
+   "fundamental_frequency_khz": 2000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "continuous",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 0.1,
+    "protocol_description": "iFU applied to control tissue near the transected nerve ending (within a centimeter of it, between the iFU source and the target, or centimeters away) at the same intensity as that which elicited sensation at the nerve ending, as individual 0.1-second bursts."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  },
+  {
+   "label": "Intact nerve in the contralateral limb (active control)",
+   "target": {
+    "terms": [
+     "peripheral_nerve"
+    ],
+    "label": "the intact nerve on the contralateral limb"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "five 2.0 MHz iFU transducers with foci at 0.4, 1.3, 2.45, 2.75 and 3.0 cm"
+   },
+   "fundamental_frequency_khz": 2000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "continuous",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 0.1,
+    "protocol_description": "iFU threshold determination repeated for the corresponding nerve in the intact contralateral limb; tested up to the device maximum of 1,032 W/cm2 in some participants, with 0.1-second bursts."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -120,7 +250,11 @@
    "n_subjects": "Two out of 11 study participants reported only mild and transient pain created by iFU stimulation.",
    "exposures[0].fundamental_frequency_khz": "We created five 2.0 MHz iFU transducers, each with its focus at a different depth relative to the skin surface",
    "exposures[0].timing.sonication_duration_s": "we used one transducer to deliver individual single bursts of ultrasound lasting 0.1 seconds",
-   "exposures[0].unspecified_domain.ispta_w_cm2": "iFU spatial and temporal average intensity values between 16 W/cm<sup>2</sup> and 433 W/cm<sup>2</sup> that were applied to the transected nerve ending and proximal nerve elicited sensations"
+   "exposures[0].unspecified_domain.ispta_w_cm2": "iFU spatial and temporal average intensity values between 16 W/cm<sup>2</sup> and 433 W/cm<sup>2</sup> that were applied to the transected nerve ending and proximal nerve elicited sensations",
+   "exposures[1].fundamental_frequency_khz": "We created five 2.0 MHz iFU transducers, each with its focus at a different depth relative to the skin surface",
+   "exposures[1].timing.sonication_duration_s": "we used one transducer to deliver individual single bursts of ultrasound lasting 0.1 seconds",
+   "exposures[2].fundamental_frequency_khz": "We created five 2.0 MHz iFU transducers, each with its focus at a different depth relative to the skin surface",
+   "exposures[2].timing.sonication_duration_s": "we used one transducer to deliver individual single bursts of ultrasound lasting 0.1 seconds"
   },
   "flags": [
    {
@@ -142,6 +276,18 @@
    {
     "field": "exposures[0].timing.waveform",
     "reason": "Single 0.1 s burst per application, no internal gating described; recorded as continuous."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[2]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].unspecified_domain.ispta_w_cm2",
+    "reason": "The 16-433 W/cm2 range is the nerve-ending threshold range; the abstract says the same intensity was applied to control tissue and the contralateral nerve, which did not elicit sensations; contralateral nerves were tested up to 1,032 W/cm2 in some participants."
    }
   ],
   "human_edited": false,
@@ -162,10 +308,40 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "disagree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree",
+   "exposures[2].fundamental_frequency_khz": "agree",
+   "exposures[2].free_field.pressure_kpa": "agree",
+   "exposures[2].free_field.isppa_w_cm2": "agree",
+   "exposures[2].free_field.ispta_w_cm2": "agree",
+   "exposures[2].in_situ.pressure_kpa": "agree",
+   "exposures[2].in_situ.isppa_w_cm2": "agree",
+   "exposures[2].in_situ.ispta_w_cm2": "agree",
+   "exposures[2].unspecified_domain.pressure_kpa": "agree",
+   "exposures[2].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[2].unspecified_domain.ispta_w_cm2": "disagree",
+   "exposures[2].timing.pulse_duration_ms": "agree",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[2].timing.duty_cycle_pct": "agree",
+   "exposures[2].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
-   "exposures[0].unspecified_domain.ispta_w_cm2": "both_defensible"
+   "exposures[0].unspecified_domain.ispta_w_cm2": "both_defensible",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "second",
+   "exposures[2].unspecified_domain.ispta_w_cm2": "second"
   }
  }
 }

@@ -1,0 +1,211 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2026spivaka",
+ "doi": "10.64898/2026.11.24.26368811",
+ "model_system": [
+  "human_patient"
+ ],
+ "species": "human",
+ "conditions": [
+  "anxiety"
+ ],
+ "condition_other": null,
+ "n_subjects": 31,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": 4,
+ "randomised": true,
+ "blinding": "double",
+ "sham_type": [
+  "inactive_transducer"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "clinical_scale",
+  "fmri",
+  "other_mri"
+ ],
+ "readout_other": "HAM-A (primary); HAM-D; GAD-7; PHQ-9; CGI-S; simultaneous BOLD and perfusion MRI; resting-state functional connectivity; BabelBrain acoustic modeling (4 active UCLA participants)",
+ "readout_timing": "both",
+ "anaesthesia": null,
+ "direction_of_effect": "no_effect",
+ "direction_notes": "HAM-A fell in both arms (10.33 points active, 8.81 sham) with no significant between-group difference; no differential imaging effects.",
+ "adverse_events": "not_reported",
+ "safety_notes": "Abstract states tFUS was well tolerated with no worsening of anxiety; no structured adverse-event data are given in the text.",
+ "exposures": [
+  {
+   "label": "Right amygdala tFUS (active arm)",
+   "target": {
+    "terms": [
+     "amygdala"
+    ],
+    "label": "right amygdala"
+   },
+   "device": {
+    "family": "brainsonix",
+    "manufacturer": "BrainSonix Corp.",
+    "model": "BX Pulsar 1002 with 65 mm focal depth transducer"
+   },
+   "fundamental_frequency_khz": "not_reported",
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "simulation",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": 14.4,
+    "ispta_w_cm2": 0.72
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 5,
+    "pulse_repetition_frequency_hz": 10,
+    "duty_cycle_pct": 5,
+    "sonication_duration_s": 30,
+    "protocol_description": "10 min of stimulation delivered as ten 30-s trains with a 30-s intertrain interval; two sonication blocks per visit; four visits (two in the MRI scanner, two with neuronavigation)."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "fundamental_frequency_khz",
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa"
+    ],
+    "field_status": {
+     "in_situ.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "in_situ.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 5.0,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "In this multisite, double-blind, sham-controlled pilot trial, 31 adults with treatment-resistant GAD were randomized 1:1 to active or sham right-amygdala tFUS.",
+   "n_sessions_per_subject": "The intervention consisted of four sessions of tFUS or sham stimulation targeting the right amygdala, administered on visits 1 through 4.",
+   "exposures[0].timing.pulse_duration_ms": "Sonication was delivered at an $\\operatorname { I s p p } _ { \\mathrm { A } . 3 }$ of $1 4 . 4 ~ \\mathrm { W / c m ^ { 2 } }$ , a pulse repetition frequency of 10 Hz, a 5 ms pulse width, and a 5% duty cycle, resulting in an $\\mathrm { I } _ { \\mathrm { S P T A } . 3 }$ of $7 2 0 \\mathrm { m W / c m ^ { 2 } } .$ , and a mechanical index of 0.74 for 10 minutes of stimulation, delivered as 10 30-second trains with a 30 second intertrain interval.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "Sonication was delivered at an $\\operatorname { I s p p } _ { \\mathrm { A } . 3 }$ of $1 4 . 4 ~ \\mathrm { W / c m ^ { 2 } }$ , a pulse repetition frequency of 10 Hz, a 5 ms pulse width, and a 5% duty cycle, resulting in an $\\mathrm { I } _ { \\mathrm { S P T A } . 3 }$ of $7 2 0 \\mathrm { m W / c m ^ { 2 } } .$ , and a mechanical index of 0.74 for 10 minutes of stimulation, delivered as 10 30-second trains with a 30 second intertrain interval.",
+   "exposures[0].timing.duty_cycle_pct": "Sonication was delivered at an $\\operatorname { I s p p } _ { \\mathrm { A } . 3 }$ of $1 4 . 4 ~ \\mathrm { W / c m ^ { 2 } }$ , a pulse repetition frequency of 10 Hz, a 5 ms pulse width, and a 5% duty cycle, resulting in an $\\mathrm { I } _ { \\mathrm { S P T A } . 3 }$ of $7 2 0 \\mathrm { m W / c m ^ { 2 } } .$ , and a mechanical index of 0.74 for 10 minutes of stimulation, delivered as 10 30-second trains with a 30 second intertrain interval.",
+   "exposures[0].timing.sonication_duration_s": "Sonication was delivered at an $\\operatorname { I s p p } _ { \\mathrm { A } . 3 }$ of $1 4 . 4 ~ \\mathrm { W / c m ^ { 2 } }$ , a pulse repetition frequency of 10 Hz, a 5 ms pulse width, and a 5% duty cycle, resulting in an $\\mathrm { I } _ { \\mathrm { S P T A } . 3 }$ of $7 2 0 \\mathrm { m W / c m ^ { 2 } } .$ , and a mechanical index of 0.74 for 10 minutes of stimulation, delivered as 10 30-second trains with a 30 second intertrain interval.",
+   "exposures[0].device.manufacturer": "tFUS was delivered using a BrainSonix BX Pulsar 1002, using a 65mm focal depth transducer targeting the right amygdala<sup>16</sup>.",
+   "exposures[0].device.model": "tFUS was delivered using a BrainSonix BX Pulsar 1002, using a 65mm focal depth transducer targeting the right amygdala<sup>16</sup>.",
+   "exposures[0].in_situ.isppa_w_cm2": "Sonication was delivered at an $\\operatorname { I s p p } _ { \\mathrm { A } . 3 }$ of $1 4 . 4 ~ \\mathrm { W / c m ^ { 2 } }$ , a pulse repetition frequency of 10 Hz, a 5 ms pulse width, and a 5% duty cycle, resulting in an $\\mathrm { I } _ { \\mathrm { S P T A } . 3 }$ of $7 2 0 \\mathrm { m W / c m ^ { 2 } } .$ , and a mechanical index of 0.74 for 10 minutes of stimulation, delivered as 10 30-second trains with a 30 second intertrain interval.",
+   "exposures[0].in_situ.ispta_w_cm2": "Sonication was delivered at an $\\operatorname { I s p p } _ { \\mathrm { A } . 3 }$ of $1 4 . 4 ~ \\mathrm { W / c m ^ { 2 } }$ , a pulse repetition frequency of 10 Hz, a 5 ms pulse width, and a 5% duty cycle, resulting in an $\\mathrm { I } _ { \\mathrm { S P T A } . 3 }$ of $7 2 0 \\mathrm { m W / c m ^ { 2 } } .$ , and a mechanical index of 0.74 for 10 minutes of stimulation, delivered as 10 30-second trains with a 30 second intertrain interval."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].fundamental_frequency_khz",
+    "reason": "Carrier frequency is not stated in the text."
+   },
+   {
+    "field": "exposures[0].unspecified_domain.isppa_w_cm2",
+    "reason": "Reported as ISPPA.3 (subscript .3 suggests a 0.3 dB/cm/MHz derating) but the paper does not say what medium it applies to; placed in unspecified_domain."
+   },
+   {
+    "field": "exposures[0].unspecified_domain.ispta_w_cm2",
+    "reason": "Paper gives ISPTA.3 = 720 mW/cm2; recorded as 0.72 W/cm2 (unit conversion); domain not stated."
+   },
+   {
+    "field": "exposures[0].timing.sonication_duration_s",
+    "reason": "Taken as the 30-s train; 10 trains per 10-min block."
+   },
+   {
+    "field": "sham_type",
+    "reason": "Sham pad that attenuates >99% of ultrasound energy, classified as inactive_transducer (damped); it is a coupling pad rather than a powered-off device."
+   },
+   {
+    "field": "exposures[0].in_situ.method",
+    "reason": "BabelBrain simulation was run for 4 UCLA participants but no pressure or intensity values are reported in the text."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "disagree",
+   "exposures[0].in_situ.ispta_w_cm2": "disagree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "disagree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "disagree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "exposures[0].in_situ.isppa_w_cm2": "second",
+   "exposures[0].in_situ.ispta_w_cm2": "second",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "second",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "second"
+  }
+ }
+}

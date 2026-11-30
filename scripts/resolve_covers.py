@@ -8,10 +8,7 @@ article's carries a 0 --
     cover   10.1002/advs.2022 7 0218
     article 10.1002/advs.2022 0 2345
 
-The PDF behind a cover DOI is the cover image, so asking anyone to fetch one is
-asking for something that does not exist. The want-list handed out the same cover DOI
-repeatedly, each time sending someone to look for a paper that was, in one case, already
-downloaded.
+The PDF behind a cover DOI is the cover image, so it must not reach the want-list.
 
 Dropping them is not enough: 10.1002/advs.202270218 fronts a real in-scope TUS
 paper, so a rule that only deleted covers would have silently lost it. Resolve
@@ -30,10 +27,9 @@ import time
 
 import httpx
 
-from common import DATA, normalise_title, read_json, write_json
+from common import DATA, MAILTO, normalise_title, read_json, write_json
 
 COVER_DOI = re.compile(r"^10\.1002/([a-z]+)\.(\d{4})7\d{4}$")
-MAILTO = "brad@neuroharmonics.com"
 
 
 # A cover record's title is the article's, wrapped: an optional "<Cover topic>: "

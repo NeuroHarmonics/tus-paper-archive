@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2026miyamoto",
  "doi": "10.1038/s41562-026-02473-w",
  "model_system": [
@@ -288,6 +288,132 @@
     "duty_cycle_computed_pct": 30.0,
     "duty_cycle_mismatch": false
    }
+  },
+  {
+   "label": "TUS of macaque parietal opercular cortex, POp (bilateral) (active control)",
+   "target": {
+    "terms": [
+     "parietal_lobe"
+    ],
+    "label": "parietal opercular cortex (POp)"
+   },
+   "device": {
+    "family": "neurofus",
+    "manufacturer": "Sonic Concepts (sold by Brainbox)",
+    "model": "NeuroFUS CTX-250 four-element annular array, driven by TPO-105"
+   },
+   "fundamental_frequency_khz": 250,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": 80,
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "simulation",
+    "reported_as": "single_value",
+    "pressure_kpa": [
+     890,
+     1170
+    ],
+    "isppa_w_cm2": [
+     26.4,
+     46.2
+    ],
+    "ispta_w_cm2": [
+     7.9,
+     13.8
+    ]
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 30,
+    "pulse_repetition_frequency_hz": 10,
+    "duty_cycle_pct": 30,
+    "sonication_duration_s": 30,
+    "protocol_description": "Duty cycle 30%; pulse length 30 ms; pulse repetition interval 100 ms; total stimulation duration 40 s. All targets were sonicated bilaterally for 60 s in total, with 30 s of stimulation applied to a target from each hemisphere, immediately followed by the homologous contralateral target in pseudo-random order; behaviour was tested straight after sonication, with 24 h between sessions."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 30.0,
+    "duty_cycle_mismatch": false
+   }
   }
  ],
  "provenance": {
@@ -320,7 +446,18 @@
    "exposures[1].timing.sonication_duration_s": "All targets were sonicated bilaterally for 60 s in total, with 30 s of stimulation applied to a target from each hemisphere.",
    "exposures[1].device.manufacturer": "TUS. TUS was performed using a four-element annular array transducer (NeuroFUS CTX-250, 42 mm active diameter, Brainbox) combined with a programmable amplifier (Sonic Concept Inc’s Transducer Power Output System, TPO-105, Brainbox).",
    "exposures[1].device.model": "TUS. TUS was performed using a four-element annular array transducer (NeuroFUS CTX-250, 42 mm active diameter, Brainbox) combined with a programmable amplifier (Sonic Concept Inc’s Transducer Power Output System, TPO-105, Brainbox).",
-   "n_sessions_per_subject": "Each condition was repeated five to seven times, on separate days, and the order of the stimulation sessions was pseudo-randomized for each animal."
+   "n_sessions_per_subject": "Each condition was repeated five to seven times, on separate days, and the order of the stimulation sessions was pseudo-randomized for each animal.",
+   "exposures[2].in_situ.pressure_kpa": "Our simulation revealed a pressure of 0.89 MPa, with an ISPPA of 26.4 W cm<sup>−2</sup> and an ISPTA of 7.9 W cm<sup>−2</sup>, in the POp left region, and a pressure of 1.17 MPa, with an ISPPA of 46.2 W cm<sup>−2</sup> and an ISPTA of 13.8 W cm<sup>−2</sup>, in the POp right region.",
+   "exposures[2].in_situ.isppa_w_cm2": "Our simulation revealed a pressure of 0.89 MPa, with an ISPPA of 26.4 W cm<sup>−2</sup> and an ISPTA of 7.9 W cm<sup>−2</sup>, in the POp left region, and a pressure of 1.17 MPa, with an ISPPA of 46.2 W cm<sup>−2</sup> and an ISPTA of 13.8 W cm<sup>−2</sup>, in the POp right region.",
+   "exposures[2].in_situ.ispta_w_cm2": "Our simulation revealed a pressure of 0.89 MPa, with an ISPPA of 26.4 W cm<sup>−2</sup> and an ISPTA of 7.9 W cm<sup>−2</sup>, in the POp left region, and a pressure of 1.17 MPa, with an ISPPA of 46.2 W cm<sup>−2</sup> and an ISPTA of 13.8 W cm<sup>−2</sup>, in the POp right region.",
+   "exposures[2].fundamental_frequency_khz": "The resonance frequency of the ultrasonic wave was set to 250 kHz.",
+   "exposures[2].free_field.isppa_w_cm2": "The free-field spatial-peak pulse-average intensity (intensity spatial peak pulse average, ISPPA) at 41.2 mm focal depth was 80 W cm<sup>−2</sup>, which was consistent with the output given by the transducer manufacturer.",
+   "exposures[2].timing.pulse_duration_ms": "We used the following protocol: duty cycle 30%; pulse length 30 ms; pulse repetition interval 100 ms; total stimulation duration 40 s.",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "We used the following protocol: duty cycle 30%; pulse length 30 ms; pulse repetition interval 100 ms; total stimulation duration 40 s.",
+   "exposures[2].timing.duty_cycle_pct": "We used the following protocol: duty cycle 30%; pulse length 30 ms; pulse repetition interval 100 ms; total stimulation duration 40 s.",
+   "exposures[2].timing.sonication_duration_s": "All targets were sonicated bilaterally for 60 s in total, with 30 s of stimulation applied to a target from each hemisphere.",
+   "exposures[2].device.manufacturer": "TUS. TUS was performed using a four-element annular array transducer (NeuroFUS CTX-250, 42 mm active diameter, Brainbox) combined with a programmable amplifier (Sonic Concept Inc’s Transducer Power Output System, TPO-105, Brainbox).",
+   "exposures[2].device.model": "TUS. TUS was performed using a four-element annular array transducer (NeuroFUS CTX-250, 42 mm active diameter, Brainbox) combined with a programmable amplifier (Sonic Concept Inc’s Transducer Power Output System, TPO-105, Brainbox)."
   },
   "flags": [
    {
@@ -354,6 +491,14 @@
    {
     "field": "exposures[0].label",
     "reason": "The parietal opercular control stimulation (real ultrasound, 0.89-1.17 MPa simulated) is treated as a control condition, not an exposure."
+   },
+   {
+    "field": "exposures[2]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[2].timing",
+    "reason": "Paper gives one TUS protocol for all targets ('All targets were sonicated bilaterally'); applied here to the POp control. Control was either POp stimulation or sham in separate sessions."
    }
   ],
   "human_edited": false,
@@ -388,7 +533,21 @@
    "exposures[1].timing.pulse_duration_ms": "agree",
    "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[1].timing.duty_cycle_pct": "agree",
-   "exposures[1].timing.sonication_duration_s": "disagree"
+   "exposures[1].timing.sonication_duration_s": "disagree",
+   "exposures[2].fundamental_frequency_khz": "agree",
+   "exposures[2].free_field.pressure_kpa": "agree",
+   "exposures[2].free_field.isppa_w_cm2": "agree",
+   "exposures[2].free_field.ispta_w_cm2": "agree",
+   "exposures[2].in_situ.pressure_kpa": "agree",
+   "exposures[2].in_situ.isppa_w_cm2": "agree",
+   "exposures[2].in_situ.ispta_w_cm2": "agree",
+   "exposures[2].unspecified_domain.pressure_kpa": "agree",
+   "exposures[2].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[2].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[2].timing.pulse_duration_ms": "agree",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[2].timing.duty_cycle_pct": "agree",
+   "exposures[2].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "n_sessions_per_subject": "second",

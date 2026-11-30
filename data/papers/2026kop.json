@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2026kop",
  "doi": "10.64898/2026.09.27.754841",
  "model_system": [
@@ -36,7 +36,7 @@
  "safety_notes": null,
  "exposures": [
   {
-   "label": "LGN-TUS (left lateral geniculate nucleus), with temporal grey matter as active control site",
+   "label": "LGN-TUS (left lateral geniculate nucleus)",
    "target": {
     "terms": [
      "lateral_geniculate_nucleus"
@@ -116,6 +116,88 @@
      }
     }
    }
+  },
+  {
+   "label": "Control-TUS (left temporal lobe grey matter) (active control)",
+   "target": {
+    "terms": [
+     "temporal_lobe"
+    ],
+    "label": "left temporal lobe grey matter"
+   },
+   "device": {
+    "family": "igt_imasonic",
+    "manufacturer": "Imasonic (transducer); Image Guided Therapy (generator)",
+    "model": "64-element phased array transducer; IGT generator"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": 50,
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "continuous",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 0.145,
+    "protocol_description": "Control-TUS in the left temporal lobe grey matter, an active control site not involved in early visual processing, within the same counterbalanced blocks as LGN-TUS (sonication delivered six times per 15-second block, 870 ms per block); parameters are those of the general stimulation description."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -131,7 +213,12 @@
    "exposures[0].free_field.isppa_w_cm2": "a free-water spatial-peak pulse-average intensity (I ) of 50 W/cm",
    "exposures[0].device.manufacturer": "Ultrasound stimulation was delivered using a 64-element phased array transducer (Imasonic SAS, Voray-sur-l’Ognon, France) driven by an IGT generator (Image Guided Therapy, Pessac, France)",
    "exposures[0].device.model": "Ultrasound stimulation was delivered using a 64-element phased array transducer (Imasonic SAS, Voray-sur-l’Ognon, France) driven by an IGT generator (Image Guided Therapy, Pessac, France)",
-   "exposures[0].timing.sonication_duration_s": "a 145 ms continuous pulse with 7 ms linear ramping"
+   "exposures[0].timing.sonication_duration_s": "a 145 ms continuous pulse with 7 ms linear ramping",
+   "exposures[1].device.manufacturer": "Ultrasound stimulation was delivered using a 64-element phased array transducer (Imasonic SAS, Voray-sur-l’Ognon, France) driven by an IGT generator (Image Guided Therapy, Pessac, France)",
+   "exposures[1].device.model": "Ultrasound stimulation was delivered using a 64-element phased array transducer (Imasonic SAS, Voray-sur-l’Ognon, France) driven by an IGT generator (Image Guided Therapy, Pessac, France)",
+   "exposures[1].fundamental_frequency_khz": "Stimulation was applied in an online approach at a fundamental frequency of 500 kHz",
+   "exposures[1].free_field.isppa_w_cm2": "a free-water spatial-peak pulse-average intensity (I ) of 50 W/cm",
+   "exposures[1].timing.sonication_duration_s": "a 145 ms continuous pulse with 7 ms linear ramping"
   },
   "flags": [
    {
@@ -157,6 +244,14 @@
    {
     "field": "sham_type",
     "reason": "Control was active TUS to left temporal grey matter plus a no-TUS baseline condition."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "The paper describes one set of stimulation parameters and says TUS was delivered to both LGN and the control site; it does not restate parameters for the control site, so exposures[0] quotes are reused."
    }
   ],
   "human_edited": false,
@@ -177,7 +272,21 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   }
  }
 }

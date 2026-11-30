@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2014mueller",
  "doi": "10.1016/j.brs.2014.08.008",
  "model_system": [
@@ -130,6 +130,101 @@
     },
     "duty_cycle_computed_pct": 36.0
    }
+  },
+  {
+   "label": "tFUS 1 cm lateral to CP3 (active control)",
+   "target": {
+    "terms": [
+     "cerebral_cortex"
+    ],
+    "label": "a site 1 cm lateral of CP3"
+   },
+   "device": {
+    "family": "blatek",
+    "manufacturer": "Blatek, Inc.",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": 800,
+    "isppa_w_cm2": 23.87,
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 0.36,
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": 0.5,
+    "protocol_description": "A separate cohort (N = 7) performed the experimental task identically, with tFUS from transducers placed at a site 1 cm lateral of CP3 as a control for the spatial specificity of tFUS."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.duty_cycle_pct"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 36.0
+   }
   }
  ],
  "provenance": {
@@ -147,7 +242,14 @@
    "exposures[0].timing.pulse_duration_ms": "The pulse duration (PD) of the waveform was set to 0.36 ms by adjusting the number of cycles per pulse (c/p) on channel 2e180, and the stimulus duration (0.5 s) was set by adjusting the number of pulses (np) on channel 1e500.",
    "exposures[0].timing.pulse_repetition_frequency_hz": "The waveform employed for tFUS stimulation had the following parameters: Af 0.50 MHz, PD 360 ms, PRF 1.0 kHz and np 500.",
    "exposures[0].timing.sonication_duration_s": "This produced a stimulus duration of 0.5 s yielding a peak rarefactional pressure of 0.80 MPa, a mechanical index of 1.13 and a spatial-peak pulse-average intensity (ISPPA) of 23.87 W/cm2 before transcutaneous and transcranial transmission.",
-   "exposures[0].device.manufacturer": "The output of channel 2 was sent through a 40-W linear RF amplifier (E&I 240L; Electronics & Innovation) before being sent to a custom-designed focused ultrasound transducer (Blatek, Inc., State College, PA) having a center frequency of 0.5 MHz, a diameter of 30 mm and a focal length of 30 mm."
+   "exposures[0].device.manufacturer": "The output of channel 2 was sent through a 40-W linear RF amplifier (E&I 240L; Electronics & Innovation) before being sent to a custom-designed focused ultrasound transducer (Blatek, Inc., State College, PA) having a center frequency of 0.5 MHz, a diameter of 30 mm and a focal length of 30 mm.",
+   "exposures[1].fundamental_frequency_khz": "The waveform employed for tFUS stimulation had the following parameters: Af 0.50 MHz, PD 360 ms, PRF 1.0 kHz and np 500.",
+   "exposures[1].free_field.pressure_kpa": "This produced a stimulus duration of 0.5 s yielding a peak rarefactional pressure of 0.80 MPa, a mechanical index of 1.13 and a spatial-peak pulse-average intensity (ISPPA) of 23.87 W/cm2 before transcutaneous and transcranial transmission.",
+   "exposures[1].free_field.isppa_w_cm2": "This produced a stimulus duration of 0.5 s yielding a peak rarefactional pressure of 0.80 MPa, a mechanical index of 1.13 and a spatial-peak pulse-average intensity (ISPPA) of 23.87 W/cm2 before transcutaneous and transcranial transmission.",
+   "exposures[1].timing.pulse_duration_ms": "The pulse duration (PD) of the waveform was set to 0.36 ms by adjusting the number of cycles per pulse (c/p) on channel 2e180, and the stimulus duration (0.5 s) was set by adjusting the number of pulses (np) on channel 1e500.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "The waveform employed for tFUS stimulation had the following parameters: Af 0.50 MHz, PD 360 ms, PRF 1.0 kHz and np 500.",
+   "exposures[1].timing.sonication_duration_s": "This produced a stimulus duration of 0.5 s yielding a peak rarefactional pressure of 0.80 MPa, a mechanical index of 1.13 and a spatial-peak pulse-average intensity (ISPPA) of 23.87 W/cm2 before transcutaneous and transcranial transmission.",
+   "exposures[1].device.manufacturer": "The output of channel 2 was sent through a 40-W linear RF amplifier (E&I 240L; Electronics & Innovation) before being sent to a custom-designed focused ultrasound transducer (Blatek, Inc., State College, PA) having a center frequency of 0.5 MHz, a diameter of 30 mm and a focal length of 30 mm."
   },
   "flags": [
    {
@@ -157,6 +259,18 @@
    {
     "field": "n_subjects",
     "reason": "Paper gives two separate cohort sizes (18 at CP3, 7 at the 1-cm-lateral site) and never states a combined total."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "Parameters copied from the CP3 exposure because the paper says the lateral-displacement experiment used identical procedures; the cortical region under the displaced site is not named, so coded cerebral_cortex."
+   },
+   {
+    "field": "exposures[1].timing.pulse_duration_ms",
+    "reason": "Same 0.36 ms vs 360 ms inconsistency as exposures[0].timing.pulse_duration_ms."
    }
   ],
   "human_edited": false,
@@ -177,7 +291,21 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "exposures[0].timing.pulse_duration_ms": "second"

@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2017wattiez",
  "doi": "10.1016/j.brs.2017.07.007",
  "model_system": [
@@ -139,6 +139,89 @@
      }
     }
    }
+  },
+  {
+   "label": "TUS of extra-striate visual cortex, control region (active control)",
+   "target": {
+    "terms": [
+     "extrastriate_visual_cortex"
+    ],
+    "label": "control extra-striate visual cortex"
+   },
+   "device": {
+    "family": "sonic_concepts",
+    "manufacturer": "Sonic Concepts, Bothell, WA, USA",
+    "model": "H115 (64 mm diameter, geometrically focused to 64 mm; 320 kHz)"
+   },
+   "fundamental_frequency_khz": 320,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 100,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 0.1,
+    "protocol_description": "TUS was applied to a control extra-striate visual cortex region while recording SEF neurons (20 neurons in monkey L); the control-site pressure is not stated."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "first",
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -156,7 +239,12 @@
    "exposures[0].in_situ.pressure_kpa": "The peak pressure in the brain of the monkeys was estimated by using 3D simulations of the ultrasonic field (see details below), taking into account the experimental geometry $( 0 . 4 1 ~ \\pm ~ 0 . 0 8 ~ \\mathrm { { M P a } }$ for monkey Y and 0.24 ± 0.07 MPa for monkey L).",
    "exposures[0].in_situ.isppa_w_cm2": "The corresponding overall spatial peak pulse average intensity (ISPPA) was thus estimated to be $5 . 6 \\pm 0 . 2 \\mathrm { W } / \\mathrm { c m } ^ { 2 }$ and $1 . 9 \\pm 0 . 2$ W/ $\\mathrm { c m } ^ { 2 }$ for monkey Y and L respectively $\\left( \\mathrm { I S P P A } = \\frac { P ^ { 2 } } { 2 \\rho ^ { \\ast } c } \\right.$ with and c approximated to $\\rho _ { w a t e r }$ and $c _ { w a t e r } )$ .",
    "exposures[0].device.manufacturer": "A single element ultrasound transducer (H115, diameter 64 mm, Sonic Concept, Bothell, WA, USA), geometrically focused to 64 mm, was used with a coupling cone (C103, Sonic Concepts, Bothell, WA, USA) filled with degassed water.",
-   "exposures[0].device.model": "A single element ultrasound transducer (H115, diameter 64 mm, Sonic Concept, Bothell, WA, USA), geometrically focused to 64 mm, was used with a coupling cone (C103, Sonic Concepts, Bothell, WA, USA) filled with degassed water."
+   "exposures[0].device.model": "A single element ultrasound transducer (H115, diameter 64 mm, Sonic Concept, Bothell, WA, USA), geometrically focused to 64 mm, was used with a coupling cone (C103, Sonic Concepts, Bothell, WA, USA) filled with degassed water.",
+   "exposures[1].fundamental_frequency_khz": "The transducer has four frequency resonances: 200 kHz, 320 kHz, 850 kHz and 1380 kHz. We chose the same main parameters (frequency and burst length) as our previous study [6] which had shown successful neuromodulation with the same transducer in monkeys: the ultrasound wave frequency was set to 320 kHz and 100 ms bursts of ultrasound were generated with a digital function generator, with rise and fall times set to 5 ms at the beginning and the end of the pulse, respectively (Handyscope HS5, TiePie engineering, Sneek, The Netherlands).",
+   "exposures[1].timing.pulse_duration_ms": "The transducer has four frequency resonances: 200 kHz, 320 kHz, 850 kHz and 1380 kHz. We chose the same main parameters (frequency and burst length) as our previous study [6] which had shown successful neuromodulation with the same transducer in monkeys: the ultrasound wave frequency was set to 320 kHz and 100 ms bursts of ultrasound were generated with a digital function generator, with rise and fall times set to 5 ms at the beginning and the end of the pulse, respectively (Handyscope HS5, TiePie engineering, Sneek, The Netherlands).",
+   "exposures[1].timing.sonication_duration_s": "The transducer has four frequency resonances: 200 kHz, 320 kHz, 850 kHz and 1380 kHz. We chose the same main parameters (frequency and burst length) as our previous study [6] which had shown successful neuromodulation with the same transducer in monkeys: the ultrasound wave frequency was set to 320 kHz and 100 ms bursts of ultrasound were generated with a digital function generator, with rise and fall times set to 5 ms at the beginning and the end of the pulse, respectively (Handyscope HS5, TiePie engineering, Sneek, The Netherlands).",
+   "exposures[1].device.manufacturer": "A single element ultrasound transducer (H115, diameter 64 mm, Sonic Concept, Bothell, WA, USA), geometrically focused to 64 mm, was used with a coupling cone (C103, Sonic Concepts, Bothell, WA, USA) filled with degassed water.",
+   "exposures[1].device.model": "A single element ultrasound transducer (H115, diameter 64 mm, Sonic Concept, Bothell, WA, USA), geometrically focused to 64 mm, was used with a coupling cone (C103, Sonic Concepts, Bothell, WA, USA) filled with degassed water."
   },
   "flags": [
    {
@@ -178,6 +266,14 @@
    {
     "field": "auditory_control",
     "reason": "No mention of auditory masking or control for auditory confounds in this paper."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "Frequency and burst length are the paper general TUS settings (same transducer); the paper gives no pressure or intensity for the control site, so those are not_reported."
    }
   ],
   "human_edited": false,
@@ -198,10 +294,25 @@
    "exposures[0].timing.pulse_duration_ms": "disagree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "disagree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
-   "exposures[0].timing.pulse_duration_ms": "first"
+   "exposures[0].timing.pulse_duration_ms": "first",
+   "exposures[1].timing.pulse_duration_ms": "first"
   }
  }
 }

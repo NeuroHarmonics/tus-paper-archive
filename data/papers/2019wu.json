@@ -1,0 +1,198 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2019wu",
+ "doi": "10.3390/ijms20205169",
+ "model_system": [
+  "rodent"
+ ],
+ "species": "mouse (C57BL/6J)",
+ "conditions": [
+  "stroke"
+ ],
+ "condition_other": null,
+ "n_subjects": [
+  10,
+  10
+ ],
+ "subject_unit": "animal",
+ "n_sessions_per_subject": 9,
+ "randomised": true,
+ "blinding": "not_reported",
+ "sham_type": [
+  "no_treatment_control"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "behaviour",
+  "histology_molecular"
+ ],
+ "readout_other": "neurological score; rotarod; locomotor activity; TTC infarct volume; H&E pathology score; TUNEL; Bax/Bcl-2 and BDNF western blot and immunohistochemistry",
+ "readout_timing": "offline",
+ "anaesthesia": "anaesthetised",
+ "direction_of_effect": "not_assessed",
+ "direction_notes": "LIPUS for nine days before a second MCAO lowered mortality, neurological deficit, pathology score, infarct volume and apoptosis and raised BDNF; neural excitability not assessed.",
+ "adverse_events": "not_reported",
+ "safety_notes": null,
+ "exposures": [
+  {
+   "label": "LIPUS to the cortex before recurrent MCAO",
+   "target": {
+    "terms": [
+     "cerebral_cortex"
+    ],
+    "label": "the cortical of brain in MCAO treated mice"
+   },
+   "device": {
+    "family": "olympus_panametrics",
+    "manufacturer": "Panametrics, Waltham, MA, USA",
+    "model": "A392S"
+   },
+   "fundamental_frequency_khz": 1000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": 0.528
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 1,
+    "duty_cycle_pct": 50,
+    "sonication_duration_s": 900,
+    "protocol_description": "50% duty cycle and 1 Hz repetition frequency at 0.51 W for 15 min daily for nine days before the second MCAO, under anaesthesia, directed at the cortex with a stereotaxic apparatus."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "pulse_duration_implied_ms": 500.0
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-30"
+  },
+  "source_quotes": {
+   "exposures[0].fundamental_frequency_khz": "The setup of equipment and parameters for LIPUS were performed as previously described [21,49] with slight modification. Briefly, 1 MHz frequency of a single-focused transducer (A392S, Panametrics,",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "50% duty cycle and a repetition frequency of 1 Hz were applied.",
+   "exposures[0].timing.duty_cycle_pct": "50% duty cycle and a repetition frequency of 1 Hz were applied.",
+   "exposures[0].timing.sonication_duration_s": "The acoustic power was performed with a 0.51 W (reflecting a spatial-peak temporal-average intensity of $5 2 8 \\mathrm { m W } / \\mathrm { c m } ^ { 2 } )$ in the injured cortical areas 15 min daily for nine days before the secondary MCAO (recurrence) treatment.",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "The acoustic power was performed with a 0.51 W (reflecting a spatial-peak temporal-average intensity of $5 2 8 \\mathrm { m W } / \\mathrm { c m } ^ { 2 } )$ in the injured cortical areas 15 min daily for nine days before the secondary MCAO (recurrence) treatment.",
+   "exposures[0].device.family": "The setup of equipment and parameters for LIPUS were performed as previously described [21,49] with slight modification. Briefly, 1 MHz frequency of a single-focused transducer (A392S, Panametrics,",
+   "exposures[0].device.manufacturer": "The setup of equipment and parameters for LIPUS were performed as previously described [21,49] with slight modification. Briefly, 1 MHz frequency of a single-focused transducer (A392S, Panametrics,",
+   "exposures[0].device.model": "The setup of equipment and parameters for LIPUS were performed as previously described [21,49] with slight modification. Briefly, 1 MHz frequency of a single-focused transducer (A392S, Panametrics,",
+   "n_sessions_per_subject": "The acoustic power was performed with a 0.51 W (reflecting a spatial-peak temporal-average intensity of $5 2 8 \\mathrm { m W } / \\mathrm { c m } ^ { 2 } )$ in the injured cortical areas 15 min daily for nine days before the secondary MCAO (recurrence) treatment.",
+   "n_subjects": "Mice were randomly divided into four groups (n = 10), which were the Sham group, LIPUS treatment group, MCAO recurrence (R-MCAO) group, and MCAO recurrence combined LIPUS (R-MCAO+LIPUS) group."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].timing.duty_cycle_pct",
+    "reason": "Paper states 50% duty cycle with PRF 1 Hz; earlier papers from the same device used 5%. Recorded as written."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "Four groups of n = 10; the two LIPUS groups (LIPUS alone, R-MCAO+LIPUS) are listed. Survival counts show some deaths."
+   },
+   {
+    "field": "exposures[0].unspecified_domain.ispta_w_cm2",
+    "reason": "528 mW/cm2 stated as spatial-peak temporal-average intensity; domain not stated. Source text carries it as spaced LaTeX digits."
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "Pulse duration not stated."
+   },
+   {
+    "field": "exposures[0].device.family",
+    "reason": "Maker and model read from the first line of the LIPUS Treatment section; the sentence is split over two lines in the text."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}

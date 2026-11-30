@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2024wilson",
  "doi": "10.3389/fnhum.2024.1412921",
  "model_system": [
@@ -225,6 +225,172 @@
     },
     "duty_cycle_computed_pct": 10.0
    }
+  },
+  {
+   "label": "Sham: ultrasound 10 mm below the finger, nerve stimulation (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "10 mm below the finger"
+   },
+   "device": {
+    "family": "not_reported",
+    "manufacturer": "not_reported",
+    "model": "two spherically focused 126-element arrays driven by Vantage256 (Verasonics)"
+   },
+   "fundamental_frequency_khz": 650,
+   "free_field": {
+    "pressure_kpa": 1800,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "continuous",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 0.3,
+    "protocol_description": "Sham stimulus with the hydrophone correction programmatically steered 10 mm below the target, randomly interleaved with the other stimulus types; the 300 ms stimulus duration applies to all stimuli."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  },
+  {
+   "label": "Sham: ultrasound 10 mm below the vial, drug release (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "10 mm below each vial"
+   },
+   "device": {
+    "family": "not_reported",
+    "manufacturer": "not_reported",
+    "model": "two spherically focused 126-element arrays driven by Vantage256 (Verasonics)"
+   },
+   "fundamental_frequency_khz": 650,
+   "free_field": {
+    "pressure_kpa": 1800,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 100,
+    "pulse_repetition_frequency_hz": 1,
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": 60,
+    "protocol_description": "Active sham in which ultrasound was delivered with the ideal hydrophone correction 10 mm below each vial; the pulsing (100 ms every 1 s for 60 s) is that stated for the drug-release experiment."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.duty_cycle_pct"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 10.0
+   }
   }
  ],
  "provenance": {
@@ -246,7 +412,17 @@
    "exposures[1].timing.sonication_duration_s": "The ultrasound was pulsed for 100 ms every 1 s for 60 s to align with previous studies (Airan et al., 2017; Wilson et al., 2024).",
    "exposures[1].device.model": "The transducers were driven by a programmable system (Vantage256, Verasonics) with an external power supply (QPX600DP, Aim and Thurlby Thandar Instruments).",
    "exposures[0].in_situ.pressure_kpa": "The results shown in Figure 3A were only at the highest pressure level: 1.8 MPa in free-field, 1.84 MPa with hydrophone correction, 0.73 MPa with no correction, and 1.95 MPa with the RTT correction.",
-   "exposures[1].in_situ.pressure_kpa": "The results shown in Figure 2A were only at the highest pressure level: 1.8 MPa in free-field, 1.84 MPa with hydrophone correction, 0.73 MPa with no correction, and 1.95 MPa with the RTT correction."
+   "exposures[1].in_situ.pressure_kpa": "The results shown in Figure 2A were only at the highest pressure level: 1.8 MPa in free-field, 1.84 MPa with hydrophone correction, 0.73 MPa with no correction, and 1.95 MPa with the RTT correction.",
+   "exposures[2].fundamental_frequency_khz": "The arrays delivered into the target a 300 ms stimulus at a frequency of 650 kHz",
+   "exposures[2].timing.sonication_duration_s": "The ultrasound stimuli were 300 ms in duration.",
+   "exposures[2].device.model": "The transducers were driven by a programmable system (Vantage256, Verasonics) with an external power supply (QPX600DP, Aim and Thurlby Thandar Instruments).",
+   "exposures[3].fundamental_frequency_khz": "Ultrasound, delivered through the skull, impacted the nanoparticles in 100 ms pulses delivered every 1 s for 60 s, at a frequency of 650 kHz and pressure amplitude of 1.8 MPa.",
+   "exposures[3].timing.pulse_duration_ms": "The ultrasound was pulsed for 100 ms every 1 s for 60 s to align with previous studies (Airan et al., 2017; Wilson et al., 2024).",
+   "exposures[3].timing.pulse_repetition_frequency_hz": "The ultrasound was pulsed for 100 ms every 1 s for 60 s to align with previous studies (Airan et al., 2017; Wilson et al., 2024).",
+   "exposures[3].timing.sonication_duration_s": "The ultrasound was pulsed for 100 ms every 1 s for 60 s to align with previous studies (Airan et al., 2017; Wilson et al., 2024).",
+   "exposures[3].device.model": "The transducers were driven by a programmable system (Vantage256, Verasonics) with an external power supply (QPX600DP, Aim and Thurlby Thandar Instruments).",
+   "exposures[2].free_field.pressure_kpa": "The results shown in Figure 3A were only at the highest pressure level: 1.8 MPa in free-field, 1.84 MPa with hydrophone correction, 0.73 MPa with no correction, and 1.95 MPa with the RTT correction.",
+   "exposures[3].free_field.pressure_kpa": "The results shown in Figure 2A were only at the highest pressure level: 1.8 MPa in free-field, 1.84 MPa with hydrophone correction, 0.73 MPa with no correction, and 1.95 MPa with the RTT correction."
   },
   "flags": [
    {
@@ -276,6 +452,22 @@
    {
     "field": "sham_type",
     "reason": "Sham steered the focus 10 mm below the target; a no-ultrasound vial control was also used for drug release."
+   },
+   {
+    "field": "exposures[2]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[2]",
+    "reason": "Pressure for the sham is not stated separately; not_reported."
+   },
+   {
+    "field": "exposures[3]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[3]",
+    "reason": "Pressure for the sham is not stated separately; not_reported."
    }
   ],
   "human_edited": false,
@@ -310,13 +502,43 @@
    "exposures[1].timing.pulse_duration_ms": "agree",
    "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[1].timing.duty_cycle_pct": "agree",
-   "exposures[1].timing.sonication_duration_s": "agree"
+   "exposures[1].timing.sonication_duration_s": "agree",
+   "exposures[2].fundamental_frequency_khz": "agree",
+   "exposures[2].free_field.pressure_kpa": "disagree",
+   "exposures[2].free_field.isppa_w_cm2": "agree",
+   "exposures[2].free_field.ispta_w_cm2": "agree",
+   "exposures[2].in_situ.pressure_kpa": "agree",
+   "exposures[2].in_situ.isppa_w_cm2": "agree",
+   "exposures[2].in_situ.ispta_w_cm2": "agree",
+   "exposures[2].unspecified_domain.pressure_kpa": "agree",
+   "exposures[2].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[2].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[2].timing.pulse_duration_ms": "agree",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[2].timing.duty_cycle_pct": "agree",
+   "exposures[2].timing.sonication_duration_s": "agree",
+   "exposures[3].fundamental_frequency_khz": "agree",
+   "exposures[3].free_field.pressure_kpa": "disagree",
+   "exposures[3].free_field.isppa_w_cm2": "agree",
+   "exposures[3].free_field.ispta_w_cm2": "agree",
+   "exposures[3].in_situ.pressure_kpa": "agree",
+   "exposures[3].in_situ.isppa_w_cm2": "agree",
+   "exposures[3].in_situ.ispta_w_cm2": "agree",
+   "exposures[3].unspecified_domain.pressure_kpa": "agree",
+   "exposures[3].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[3].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[3].timing.pulse_duration_ms": "agree",
+   "exposures[3].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[3].timing.duty_cycle_pct": "agree",
+   "exposures[3].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "exposures[0].free_field.pressure_kpa": "second",
    "exposures[0].in_situ.pressure_kpa": "second",
    "exposures[1].free_field.pressure_kpa": "second",
-   "exposures[1].in_situ.pressure_kpa": "second"
+   "exposures[1].in_situ.pressure_kpa": "second",
+   "exposures[2].free_field.pressure_kpa": "second",
+   "exposures[3].free_field.pressure_kpa": "second"
   }
  }
 }

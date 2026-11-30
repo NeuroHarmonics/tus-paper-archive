@@ -1,0 +1,312 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2025hsiau",
+ "doi": "10.1096/fj.202502379r",
+ "model_system": [
+  "rodent",
+  "in_vitro_cell"
+ ],
+ "species": "mouse (C57BL/6J); rat (Wistar)",
+ "conditions": [
+  "traumatic_brain_injury"
+ ],
+ "condition_other": null,
+ "n_subjects": "not_reported",
+ "subject_unit": "animal",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": true,
+ "blinding": "single",
+ "sham_type": [
+  "no_treatment_control"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "histology_molecular",
+  "behaviour",
+  "clinical_scale"
+ ],
+ "readout_other": "Iba1/CD16/CD206 immunostaining; PSD-95 and synapsin-1 Western blot; ELISA (IL-1beta, MIP-2); Griess NO assay; mNSS; elevated plus maze; Y-maze; Morris water maze",
+ "readout_timing": "offline",
+ "anaesthesia": "anaesthetised",
+ "direction_of_effect": "not_assessed",
+ "direction_notes": "LIPUS reduced Iba1+ and CD16+ microglia, increased CD206+ cells in the dentate gyrus, preserved synaptic proteins and improved neurological and cognitive scores, including when started 3 or 6 h after injury; neural excitability was not measured.",
+ "adverse_events": "not_reported",
+ "safety_notes": null,
+ "exposures": [
+  {
+   "label": "LIPUS over the impact site, in vivo (CCI mice)",
+   "target": {
+    "terms": [
+     "parietal_lobe"
+    ],
+    "label": "impact site"
+   },
+   "device": {
+    "family": "mettler",
+    "manufacturer": "Mettler Electronics",
+    "model": "ME740 generator; ME7413 4.4 cm2 transducer"
+   },
+   "fundamental_frequency_khz": 1000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 2,
+    "pulse_repetition_frequency_hz": 100,
+    "duty_cycle_pct": 20,
+    "sonication_duration_s": 300,
+    "protocol_description": "2 ms burst length (2000 cycles per pulse), 20% duty cycle, 100 Hz PRF; three 5-min sessions with 5-min intervals (total 15 min per day), daily from day 0 to day 4 after TBI; delayed-treatment groups began 3 h or 6 h post-injury."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 20.0,
+    "duty_cycle_mismatch": false
+   }
+  },
+  {
+   "label": "LIPUS on cultured microglia, in vitro",
+   "target": {
+    "terms": [
+     "cultured_glia"
+    ],
+    "label": "BV2 and primary microglia"
+   },
+   "device": {
+    "family": "mettler",
+    "manufacturer": "Mettler Electronics",
+    "model": "ME740 generator; ME7410 9.3 cm2 transducer"
+   },
+   "fundamental_frequency_khz": 1000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": null,
+    "reported_as": null,
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 2,
+    "pulse_repetition_frequency_hz": 100,
+    "duty_cycle_pct": 20,
+    "sonication_duration_s": "not_reported",
+    "protocol_description": "Same pulse parameters as in vivo; ultrasound applied through the culture plate base immediately after IFN-gamma; cells harvested at 1, 3 or 24 h. Duration of in vitro sonication not stated."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "timing.sonication_duration_s"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 20.0,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-30"
+  },
+  "source_quotes": {
+   "exposures[0].fundamental_frequency_khz": "Low-intensity pulsed ultrasound (LIPUS) was applied using a 1 MHz ultrasound generator (ME740; Mettler Electronics, USA).",
+   "exposures[1].fundamental_frequency_khz": "Low-intensity pulsed ultrasound (LIPUS) was applied using a 1 MHz ultrasound generator (ME740; Mettler Electronics, USA).",
+   "exposures[0].timing.pulse_duration_ms": "The ultrasound parameters were as follows: 2 ms burst length (corresponding to 2000 cycles per pulse), 20% duty cycle, 100 Hz pulse repetition frequency, and a spatial-average temporal-average (SATA) intensity of $0 . 5 \\mathrm { W } / \\mathrm { c m } ^ { 2 }$ (in vivo) or 30 mW/cm<sup>2</sup> (in vitro), calibrated with a radiation force balance (Precision Acoustics, UK).",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "The ultrasound parameters were as follows: 2 ms burst length (corresponding to 2000 cycles per pulse), 20% duty cycle, 100 Hz pulse repetition frequency, and a spatial-average temporal-average (SATA) intensity of $0 . 5 \\mathrm { W } / \\mathrm { c m } ^ { 2 }$ (in vivo) or 30 mW/cm<sup>2</sup> (in vitro), calibrated with a radiation force balance (Precision Acoustics, UK).",
+   "exposures[0].timing.duty_cycle_pct": "The ultrasound parameters were as follows: 2 ms burst length (corresponding to 2000 cycles per pulse), 20% duty cycle, 100 Hz pulse repetition frequency, and a spatial-average temporal-average (SATA) intensity of $0 . 5 \\mathrm { W } / \\mathrm { c m } ^ { 2 }$ (in vivo) or 30 mW/cm<sup>2</sup> (in vitro), calibrated with a radiation force balance (Precision Acoustics, UK).",
+   "exposures[1].timing.pulse_duration_ms": "The ultrasound parameters were as follows: 2 ms burst length (corresponding to 2000 cycles per pulse), 20% duty cycle, 100 Hz pulse repetition frequency, and a spatial-average temporal-average (SATA) intensity of $0 . 5 \\mathrm { W } / \\mathrm { c m } ^ { 2 }$ (in vivo) or 30 mW/cm<sup>2</sup> (in vitro), calibrated with a radiation force balance (Precision Acoustics, UK).",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "The ultrasound parameters were as follows: 2 ms burst length (corresponding to 2000 cycles per pulse), 20% duty cycle, 100 Hz pulse repetition frequency, and a spatial-average temporal-average (SATA) intensity of $0 . 5 \\mathrm { W } / \\mathrm { c m } ^ { 2 }$ (in vivo) or 30 mW/cm<sup>2</sup> (in vitro), calibrated with a radiation force balance (Precision Acoustics, UK).",
+   "exposures[1].timing.duty_cycle_pct": "The ultrasound parameters were as follows: 2 ms burst length (corresponding to 2000 cycles per pulse), 20% duty cycle, 100 Hz pulse repetition frequency, and a spatial-average temporal-average (SATA) intensity of $0 . 5 \\mathrm { W } / \\mathrm { c m } ^ { 2 }$ (in vivo) or 30 mW/cm<sup>2</sup> (in vitro), calibrated with a radiation force balance (Precision Acoustics, UK).",
+   "exposures[0].timing.sonication_duration_s": "The transducer was mounted on a 10 mm aluminum cone positioned over the impact site, and sonication was delivered for three 5-min sessions with 5-min intervals (total 15 min per day).",
+   "exposures[0].device.model": "For in vivo experiments, a 4.4 cm<sup>2</sup> transducer (ME7413; Mettler Electronics, USA) was used, and for in  vitro experiments, a 9.3 cm<sup>2</sup> transducer (ME7410; Mettler Electronics, USA) was used.",
+   "exposures[1].device.model": "For in vivo experiments, a 4.4 cm<sup>2</sup> transducer (ME7413; Mettler Electronics, USA) was used, and for in  vitro experiments, a 9.3 cm<sup>2</sup> transducer (ME7410; Mettler Electronics, USA) was used.",
+   "exposures[0].device.manufacturer": "For in vivo experiments, a 4.4 cm<sup>2</sup> transducer (ME7413; Mettler Electronics, USA) was used, and for in  vitro experiments, a 9.3 cm<sup>2</sup> transducer (ME7410; Mettler Electronics, USA) was used.",
+   "exposures[1].device.manufacturer": "For in vivo experiments, a 4.4 cm<sup>2</sup> transducer (ME7413; Mettler Electronics, USA) was used, and for in  vitro experiments, a 9.3 cm<sup>2</sup> transducer (ME7410; Mettler Electronics, USA) was used."
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "90 enrolled, 75 analysed after 15 exclusions; enrolled given. Also includes sham-operated and CCI-only mice, so the number actually sonicated is not stated."
+   },
+   {
+    "field": "exposures[0].unspecified_domain.ispta_w_cm2",
+    "reason": "SATA intensity calibrated with a radiation force balance; the paper does not say water or tissue, so placed in unspecified_domain. 0.5 W/cm2 is written in LaTeX; in vitro 30 mW/cm2 recorded as 0.03."
+   },
+   {
+    "field": "exposures[0].timing.sonication_duration_s",
+    "reason": "Duration taken as one 5-min session; three sessions per day with 5-min intervals."
+   },
+   {
+    "field": "blinding",
+    "reason": "Blinded investigators and blinded treatment stated, but who was blind to what is not specified; single chosen."
+   },
+   {
+    "field": "sham_type",
+    "reason": "Sham-operated mice had surgery without impact; no ultrasound sham is described. CCI-only mice served as the untreated comparison."
+   },
+   {
+    "field": "exposures[0].target.terms",
+    "reason": "Transducer placed over the impact site (right parietal craniotomy); analysis in hippocampus."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "disagree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "disagree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "disagree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "n_subjects": "second",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "second",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "second"
+  }
+ }
+}

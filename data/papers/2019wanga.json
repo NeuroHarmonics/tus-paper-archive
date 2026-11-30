@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2019wanga",
  "doi": "10.1088/1741-2552/ab0879",
  "model_system": [
@@ -148,6 +148,122 @@
      }
     }
    }
+  },
+  {
+   "label": "LIPUS to primary visual cortex (active control)",
+   "target": {
+    "terms": [
+     "primary_visual_cortex"
+    ],
+    "label": "primary visual cortex (V1)"
+   },
+   "device": {
+    "family": "olympus_panametrics",
+    "manufacturer": "Olympus, Waltham, MA, USA",
+    "model": "V301"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": [
+     0.2,
+     0.4,
+     0.8,
+     1.1
+    ],
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": [
+     0.5,
+     0.4,
+     0.3,
+     0.2
+    ],
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": [
+     50,
+     40,
+     30,
+     20
+    ],
+    "sonication_duration_s": 0.4,
+    "protocol_description": "Control group: ultrasound stimulus target changed to V1 (EMG still recorded from the tail) using the same experimental parameters as experiment A and B (intensity and DC sweeps, PRF 1000 Hz, 400 ms sonication, ISI 360 ms)."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -165,7 +281,15 @@
    "exposures[0].timing.pulse_repetition_frequency_hz": "All experiments were conducted using pulsed ultrasonic waves at the FF of the transducer (500 kHz), and PRF and ISI were fixed at 1000 Hz and 360 ms, respectively (figure 1(d)).",
    "exposures[0].timing.duty_cycle_pct": "Experiment B was designed to vary the DC (50, 40, 30 and 20%) with the intensity fixed at 1.10 W $\\mathrm { c m } ^ { - 2 }$ to yield the strongest phase synchronization and the maximum muscle contraction success rate according to the results of experiment A.",
    "exposures[0].timing.sonication_duration_s": "The area surrounded by the white dashed line represents the sonication duration (400 ms).",
-   "exposures[0].unspecified_domain.isppa_w_cm2": "<table><tr><td>Experiment</td><td> $\\mathbf { \\Pi } _ { \\mathrm { ( W \\thinspace c m ^ { - 2 } ) } } ^ { I _ { \\mathrm { s p p a } } }$ </td><td>DC (%)</td><td>TBD (ms)</td><td>PRF (kHz)</td><td>SD (ms)</td></tr><tr><td rowspan=\"3\">A</td><td>1.10</td><td>50</td><td>0.5</td><td>1.00</td><td>400</td></tr><tr><td>0.80</td><td>50</td><td>0.5</td><td>1.00</td><td>400</td></tr><tr><td>0.40 0.20</td><td>50 50</td><td>0.5 0.5</td><td>1.00</td><td>400</td></tr><tr><td rowspan=\"4\">B</td><td>1.10</td><td>50</td><td>0.5</td><td>100 1.00</td><td>400 400</td></tr><tr><td>1.10</td><td>40</td><td>0.4</td><td>1.00</td><td>400</td></tr><tr><td>1.10</td><td>30</td><td>0.3</td><td>1.00</td><td>400</td></tr><tr><td>1.10</td><td>20</td><td>0.2</td><td>1.00</td><td>400</td></tr></table>"
+   "exposures[0].unspecified_domain.isppa_w_cm2": "<table><tr><td>Experiment</td><td> $\\mathbf { \\Pi } _ { \\mathrm { ( W \\thinspace c m ^ { - 2 } ) } } ^ { I _ { \\mathrm { s p p a } } }$ </td><td>DC (%)</td><td>TBD (ms)</td><td>PRF (kHz)</td><td>SD (ms)</td></tr><tr><td rowspan=\"3\">A</td><td>1.10</td><td>50</td><td>0.5</td><td>1.00</td><td>400</td></tr><tr><td>0.80</td><td>50</td><td>0.5</td><td>1.00</td><td>400</td></tr><tr><td>0.40 0.20</td><td>50 50</td><td>0.5 0.5</td><td>1.00</td><td>400</td></tr><tr><td rowspan=\"4\">B</td><td>1.10</td><td>50</td><td>0.5</td><td>100 1.00</td><td>400 400</td></tr><tr><td>1.10</td><td>40</td><td>0.4</td><td>1.00</td><td>400</td></tr><tr><td>1.10</td><td>30</td><td>0.3</td><td>1.00</td><td>400</td></tr><tr><td>1.10</td><td>20</td><td>0.2</td><td>1.00</td><td>400</td></tr></table>",
+   "exposures[1].fundamental_frequency_khz": "The pulse signals were generated by a single element planar transducer (V301; Olympus, Waltham, MA, USA) with a diameter of 33.3 mm, a fundamental frequency (FF) of 500kHz, and a bandwidth of 340 to 650kHz at 26 dB.",
+   "exposures[1].device.manufacturer": "The pulse signals were generated by a single element planar transducer (V301; Olympus, Waltham, MA, USA) with a diameter of 33.3 mm, a fundamental frequency (FF) of 500kHz, and a bandwidth of 340 to 650kHz at 26 dB.",
+   "exposures[1].device.model": "The pulse signals were generated by a single element planar transducer (V301; Olympus, Waltham, MA, USA) with a diameter of 33.3 mm, a fundamental frequency (FF) of 500kHz, and a bandwidth of 340 to 650kHz at 26 dB.",
+   "exposures[1].timing.pulse_duration_ms": "<table><tr><td>Experiment</td><td> $\\mathbf { \\Pi } _ { \\mathrm { ( W \\thinspace c m ^ { - 2 } ) } } ^ { I _ { \\mathrm { s p p a } } }$ </td><td>DC (%)</td><td>TBD (ms)</td><td>PRF (kHz)</td><td>SD (ms)</td></tr><tr><td rowspan=\"3\">A</td><td>1.10</td><td>50</td><td>0.5</td><td>1.00</td><td>400</td></tr><tr><td>0.80</td><td>50</td><td>0.5</td><td>1.00</td><td>400</td></tr><tr><td>0.40 0.20</td><td>50 50</td><td>0.5 0.5</td><td>1.00</td><td>400</td></tr><tr><td rowspan=\"4\">B</td><td>1.10</td><td>50</td><td>0.5</td><td>100 1.00</td><td>400 400</td></tr><tr><td>1.10</td><td>40</td><td>0.4</td><td>1.00</td><td>400</td></tr><tr><td>1.10</td><td>30</td><td>0.3</td><td>1.00</td><td>400</td></tr><tr><td>1.10</td><td>20</td><td>0.2</td><td>1.00</td><td>400</td></tr></table>",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "All experiments were conducted using pulsed ultrasonic waves at the FF of the transducer (500 kHz), and PRF and ISI were fixed at 1000 Hz and 360 ms, respectively (figure 1(d)).",
+   "exposures[1].timing.duty_cycle_pct": "Experiment B was designed to vary the DC (50, 40, 30 and 20%) with the intensity fixed at 1.10 W $\\mathrm { c m } ^ { - 2 }$ to yield the strongest phase synchronization and the maximum muscle contraction success rate according to the results of experiment A.",
+   "exposures[1].timing.sonication_duration_s": "The area surrounded by the white dashed line represents the sonication duration (400 ms).",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "<table><tr><td>Experiment</td><td> $\\mathbf { \\Pi } _ { \\mathrm { ( W \\thinspace c m ^ { - 2 } ) } } ^ { I _ { \\mathrm { s p p a } } }$ </td><td>DC (%)</td><td>TBD (ms)</td><td>PRF (kHz)</td><td>SD (ms)</td></tr><tr><td rowspan=\"3\">A</td><td>1.10</td><td>50</td><td>0.5</td><td>1.00</td><td>400</td></tr><tr><td>0.80</td><td>50</td><td>0.5</td><td>1.00</td><td>400</td></tr><tr><td>0.40 0.20</td><td>50 50</td><td>0.5 0.5</td><td>1.00</td><td>400</td></tr><tr><td rowspan=\"4\">B</td><td>1.10</td><td>50</td><td>0.5</td><td>100 1.00</td><td>400 400</td></tr><tr><td>1.10</td><td>40</td><td>0.4</td><td>1.00</td><td>400</td></tr><tr><td>1.10</td><td>30</td><td>0.3</td><td>1.00</td><td>400</td></tr><tr><td>1.10</td><td>20</td><td>0.2</td><td>1.00</td><td>400</td></tr></table>"
   },
   "flags": [
    {
@@ -187,6 +311,14 @@
    {
     "field": "n_subjects",
     "reason": "21 mice total; subgroups of 9 (tail EMG), 6 (hind limb) and 6 (V1)."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "Paper says the two control groups used 'the same experimental parameters' with the stimulus target changed to V1; the parameter values and quotes are copied from exposures[0]. The V1 control group had n = 6 mice."
    }
   ],
   "human_edited": false,
@@ -207,7 +339,21 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   }
  }
 }

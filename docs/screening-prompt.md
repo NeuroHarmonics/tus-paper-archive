@@ -37,7 +37,7 @@ Each object MUST have exactly these keys:
                    conference_abstract | methods_tool | simulation_only |
                    case_report | letter_commentary | consensus_guideline |
                    erratum | protocol | book | other
-  "criterion"    - "E1".."E9" for an exclusion, null when relevant
+  "criterion"    - "E1".."E10" for an exclusion, null when relevant
   "reason"       - one sentence naming the condition or exclusion that decided it
   "resolved_by"  - "agent"
   "under_current_criteria" - true

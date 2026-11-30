@@ -5,7 +5,7 @@ Runs derive.py and validate.py first; refuses to build if any record fails. Writ
 website repository checkout, public/tus-archive/data/ (committed there, so the website build
 needs only Node; served at neuroharmonics.com/tus-archive/data/):
 
-  index.json              one row per exposure, flattened for the table and facets; abstracts in
+  index.json              one row per exposure, flattened for the table and facets, with abstracts for search
   papers/<citekey>.json   the full record + bibliography + abstract, for the paper page
   stats.json              papers per year, reportability per field, composition and journal counts
   targets.json            the target vocabulary, for the tree facet
@@ -28,7 +28,7 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 
-from common import DATA, PREPRINT_DOI, WEBSITE_DATA_REL, read_json, website_repo
+from common import DATA, PREPRINT_DOI, WEBSITE_DATA_REL, display_authors, read_json, website_repo
 from validate import NUMERIC_LEAVES, get_path
 
 ROOT = DATA.parent
@@ -145,8 +145,9 @@ def main() -> int:
         man = manifest.get(ck, {})
         abstract = read_json(DATA / "abstracts" / f"{ck}.json", {}) or {}
         biblio = {
-            "title": clean_text(man.get("title")), "authors": man.get("authors") or [], "authors_short": authors_short(man.get("authors")),
-            "authors_all": authors_all(man.get("authors")),
+            "title": clean_text(man.get("title")), "authors": display_authors(man.get("authors")),
+            "authors_short": authors_short(display_authors(man.get("authors"))),
+            "authors_all": authors_all(display_authors(man.get("authors"))),
             "year": man.get("year"), "journal": clean_text(man.get("journal")), "volume": man.get("volume"), "pages": man.get("pages"),
             "doi": rec["doi"], "record_class": man.get("record_class"),
         }
@@ -237,13 +238,13 @@ def main() -> int:
             })
 
     ranked = journals.most_common()
-    cut = ranked[min(9, len(ranked) - 1)][1] if ranked else 0   # top ten, with ties at tenth kept
+    cut = ranked[min(14, len(ranked) - 1)][1] if ranked else 0   # top fifteen, with ties at fifteenth kept
     top_journals = [(journal_names[k].most_common(1)[0][0], n) for k, n in ranked if n >= cut]
 
     generated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     version = read_version()
     (out / "index.json").write_text(json.dumps({
-        "generated": generated, "version": version, "schema_version": "1.0", "n_papers": len(files), "n_exposures": len(rows), "rows": rows,
+        "generated": generated, "version": version, "schema_version": "1.1", "n_papers": len(files), "n_exposures": len(rows), "rows": rows,
     }, ensure_ascii=False) + "\n")
     (out / "stats.json").write_text(json.dumps({
         "generated": generated, "version": version, "n_papers": len(files), "n_human_papers": n_human_papers,
@@ -257,7 +258,7 @@ def main() -> int:
     }, ensure_ascii=False, indent=1) + "\n")
     (out / "targets.json").write_text(json.dumps(targets, ensure_ascii=False) + "\n")
     (out / "tus-paper-archive-v1.json").write_text(json.dumps({
-        "generated": generated, "version": version, "schema_version": "1.0", "schema": "https://github.com/NeuroHarmonics/tus-paper-archive/blob/main/SCHEMA.md",
+        "generated": generated, "version": version, "schema_version": "1.1", "schema": "https://github.com/NeuroHarmonics/tus-paper-archive/blob/main/SCHEMA.md",
         "licence_note": "Structured fields and one-sentence attributed source quotes. Abstracts are not included in this file.",
         "n_papers": len(files), "papers": bulk,
     }, ensure_ascii=False) + "\n")

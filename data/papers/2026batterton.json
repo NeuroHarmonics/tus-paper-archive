@@ -1,0 +1,221 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2026batterton",
+ "doi": "10.3390/bioengineering13111275",
+ "model_system": [
+  "human_healthy"
+ ],
+ "species": "human",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": 1,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": 1,
+ "randomised": false,
+ "blinding": "none",
+ "sham_type": [
+  "inactive_transducer"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "eeg_meg"
+ ],
+ "readout_other": "14-channel EMOTIV EPOC X EEG, analysed with Neural State Geometry descriptors",
+ "readout_timing": "offline",
+ "anaesthesia": null,
+ "direction_of_effect": "mixed_or_unclear",
+ "direction_notes": "Single-participant fixed-order sham-then-active self-test; the active condition was associated with difference-of-changes across several EEG state descriptors, clearest in F8/right-frontal amplitude landscape; descriptive and non-causal.",
+ "adverse_events": "not_reported",
+ "safety_notes": null,
+ "exposures": [
+  {
+   "label": "TUS at F8 (right frontal) in investigator self-test",
+   "target": {
+    "terms": [
+     "frontal_lobe"
+    ],
+    "label": "F8 ... a reproducible scalp-coordinate proxy for a right-frontal region"
+   },
+   "device": {
+    "family": "sonic_concepts",
+    "manufacturer": "Sonic Concepts Inc., Bothell, WA, USA",
+    "model": "H-104"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": 1243,
+    "isppa_w_cm2": 54.0,
+    "ispta_w_cm2": 0.1404
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 0.065,
+    "pulse_repetition_frequency_hz": 40,
+    "duty_cycle_pct": 0.26,
+    "sonication_duration_s": 30,
+    "protocol_description": "65 microsecond pulses, 25 ms pulse-repetition period (40 Hz PRF), 0.26% duty cycle, 30 s train of 1200 pulses. EEG not recorded during sonication; post-stimulation EEG began about 30 s after the train."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "free_field.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": true
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 0.26,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "The TUS perturbation-readout feasibility case involved one adult investigator–author completing a same-day, fixed-order sham-then-active session for device and analysis feasibility.",
+   "n_sessions_per_subject": "The TUS perturbation-readout feasibility case involved one adult investigator–author completing a same-day, fixed-order sham-then-active session for device and analysis feasibility.",
+   "exposures[0].fundamental_frequency_khz": "Active stimulation used a Sonic Concepts H-104 single-element transducer (Sonic Concepts Inc., Bothell, WA, USA) with a 500 kHz carrier.",
+   "exposures[0].timing.pulse_duration_ms": "The active waveform used 65 µs pulses, a 25 ms pulse-repetition period (40 Hz pulse-repetition frequency), 0.26% duty cycle, and a 30 s train comprising 1200 pulses, which was consistent with",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "The active waveform used 65 µs pulses, a 25 ms pulse-repetition period (40 Hz pulse-repetition frequency), 0.26% duty cycle, and a 30 s train comprising 1200 pulses, which was consistent with",
+   "exposures[0].timing.duty_cycle_pct": "The active waveform used 65 µs pulses, a 25 ms pulse-repetition period (40 Hz pulse-repetition frequency), 0.26% duty cycle, and a 30 s train comprising 1200 pulses, which was consistent with",
+   "exposures[0].timing.sonication_duration_s": "The active waveform used 65 µs pulses, a 25 ms pulse-repetition period (40 Hz pulse-repetition frequency), 0.26% duty cycle, and a 30 s train comprising 1200 pulses, which was consistent with",
+   "exposures[0].free_field.pressure_kpa": "Interpolation of the supplied Legon–Strohman same-model input–output calibration data gave an estimated free-water peak rarefactional pressure of 1.243 MPa and a table-labelled pulse-average intensity of $5 4 . 0 \\mathrm { W } \\mathrm { c m } ^ { - 2 }$ .",
+   "exposures[0].free_field.isppa_w_cm2": "Interpolation of the supplied Legon–Strohman same-model input–output calibration data gave an estimated free-water peak rarefactional pressure of 1.243 MPa and a table-labelled pulse-average intensity of $5 4 . 0 \\mathrm { W } \\mathrm { c m } ^ { - 2 }$ .",
+   "exposures[0].device.manufacturer": "Active stimulation used a Sonic Concepts H-104 single-element transducer (Sonic Concepts Inc., Bothell, WA, USA) with a 500 kHz carrier.",
+   "exposures[0].device.model": "Active stimulation used a Sonic Concepts H-104 single-element transducer (Sonic Concepts Inc., Bothell, WA, USA) with a 500 kHz carrier.",
+   "exposures[0].free_field.ispta_w_cm2": "5 4 . 0 \\mathrm { W } \\mathrm { c m } ^ { - 2 } \\times 0 . 0 0 2 6 = 0 . 1 4 0 4 \\mathrm { W } \\mathrm { c m } ^ { - 2 } \\approx 1 4 0 \\mathrm { m W } \\mathrm { c m } ^ { - 2 } ."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].free_field.pressure_kpa",
+    "reason": "Estimated by interpolating same-model calibration data (1.243 MPa), not measured on this setup."
+   },
+   {
+    "field": "exposures[0].free_field.isppa_w_cm2",
+    "reason": "Table-labelled pulse-average intensity from calibration; authors state it is not labelled Isppa because spatial-peak provenance was not established."
+   },
+   {
+    "field": "exposures[0].free_field.ispta_w_cm2",
+    "reason": "Authors give 0.1404 W/cm2 (about 140 mW/cm2) by their own multiplication of 54.0 by 0.0026; not recorded."
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "65 microseconds converted to 0.065 ms."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "One investigator-author self-test, not a formally enrolled study; the paper's other EEG datasets involved no TUS."
+   },
+   {
+    "field": "exposures[0].target",
+    "reason": "F8 used as a scalp proxy for a right-frontal region; not MRI-guided."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "disagree",
+   "exposures[0].in_situ.pressure_kpa": "disagree",
+   "exposures[0].in_situ.isppa_w_cm2": "disagree",
+   "exposures[0].in_situ.ispta_w_cm2": "disagree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "exposures[0].free_field.ispta_w_cm2": "second",
+   "exposures[0].in_situ.pressure_kpa": "second",
+   "exposures[0].in_situ.isppa_w_cm2": "second",
+   "exposures[0].in_situ.ispta_w_cm2": "second"
+  }
+ }
+}

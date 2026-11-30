@@ -1,0 +1,225 @@
+{
+ "model_system": [
+  "human_healthy"
+ ],
+ "species": "human",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": 8,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": true,
+ "blinding": "not_reported",
+ "sham_type": [
+  "inactive_transducer"
+ ],
+ "auditory_control": [
+  "masking_sound",
+  "control_experiment"
+ ],
+ "readouts": [
+  "eeg_meg",
+  "behaviour"
+ ],
+ "readout_other": "128-channel BioSemi EEG with SVM decoding of tFUS vs sham; yes/no report of visual change; foam head phantom and forehead piezo pickup",
+ "readout_timing": "online",
+ "anaesthesia": null,
+ "direction_of_effect": "no_effect",
+ "direction_notes": "EEG decoding of tFUS vs sham tracked the pulse exactly but the pulse-locked step appeared on all channels, scaled with drive and was recorded on a foam head, so it was judged a mechanical artifact rather than neural engagement.",
+ "adverse_events": "not_reported",
+ "safety_notes": null,
+ "schema_version": "1.1",
+ "citekey": "2026krisst",
+ "doi": "10.64898/2026.11.26.769554",
+ "exposures": [
+  {
+   "label": "tFUS to right V1, 150 ms and 300 ms bursts",
+   "target": {
+    "terms": [
+     "primary_visual_cortex"
+    ],
+    "label": "right V1 (MNI +7, −76, 10)"
+   },
+   "device": {
+    "family": "sonic_concepts",
+    "manufacturer": "Sonic Concepts",
+    "model": "H-115"
+   },
+   "fundamental_frequency_khz": 265,
+   "free_field": {
+    "pressure_kpa": [
+     810,
+     580
+    ],
+    "isppa_w_cm2": [
+     22.3,
+     11.4
+    ],
+    "ispta_w_cm2": 0.12
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 0.5,
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": 50,
+    "sonication_duration_s": [
+     0.15,
+     0.3
+    ],
+    "protocol_description": "One burst per trial 1000 ms after trial start, 150 or 300 ms long, made of 265 kHz pulses at 1 kHz with 50% duty cycle (0.5 ms on, 0.5 ms off); 50 trials per condition (150 ms, 300 ms, sham) in random order, with an auditory Mondrian mask."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 50.0,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-30"
+  },
+  "source_quotes": {
+   "n_subjects": "Eight participants (n = 8) received monetary compensation for their participation.",
+   "exposures[0].fundamental_frequency_khz": "A single-element 265 kHz transducer (H-115, Sonic Concepts), coupled to the scalp through a 2-cm gel pad, delivered bursts pulsed at 1 kHz with a 50% duty cycle (0.5 ms on, 0.5 ms off) for 150 ms or 300 ms.",
+   "exposures[0].free_field.pressure_kpa": "A 150ms (810 kPa) or 300ms (580 kPa) tFUS burst, or sham, began at 1 s.",
+   "exposures[0].free_field.isppa_w_cm2": "In free field these correspond to a peak pressure of 0.81 and 0.58 MPa, a mechanical index of 1.58 and 1.13, and a spatial-peak pulseaverage intensity (Isppa) of 22.3 and 11.4 W/cm².",
+   "exposures[0].free_field.ispta_w_cm2": "Both had a spatial-peak temporal-average intensity (Ispta) of about 120 mW/cm².",
+   "exposures[0].timing.pulse_duration_ms": "A single-element 265 kHz transducer (H-115, Sonic Concepts), coupled to the scalp through a 2-cm gel pad, delivered bursts pulsed at 1 kHz with a 50% duty cycle (0.5 ms on, 0.5 ms off) for 150 ms or 300 ms.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "A single-element 265 kHz transducer (H-115, Sonic Concepts), coupled to the scalp through a 2-cm gel pad, delivered bursts pulsed at 1 kHz with a 50% duty cycle (0.5 ms on, 0.5 ms off) for 150 ms or 300 ms.",
+   "exposures[0].timing.duty_cycle_pct": "A single-element 265 kHz transducer (H-115, Sonic Concepts), coupled to the scalp through a 2-cm gel pad, delivered bursts pulsed at 1 kHz with a 50% duty cycle (0.5 ms on, 0.5 ms off) for 150 ms or 300 ms.",
+   "exposures[0].timing.sonication_duration_s": "A single-element 265 kHz transducer (H-115, Sonic Concepts), coupled to the scalp through a 2-cm gel pad, delivered bursts pulsed at 1 kHz with a 50% duty cycle (0.5 ms on, 0.5 ms off) for 150 ms or 300 ms.",
+   "exposures[0].device.model": "A single-element 265 kHz transducer (H-115, Sonic Concepts), coupled to the scalp through a 2-cm gel pad, delivered bursts pulsed at 1 kHz with a 50% duty cycle (0.5 ms on, 0.5 ms off) for 150 ms or 300 ms.",
+   "exposures[0].device.manufacturer": "A single-element 265 kHz transducer (H-115, Sonic Concepts), coupled to the scalp through a 2-cm gel pad, delivered bursts pulsed at 1 kHz with a 50% duty cycle (0.5 ms on, 0.5 ms off) for 150 ms or 300 ms."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].free_field.pressure_kpa",
+    "reason": "Two values, for the 150 ms and 300 ms bursts respectively; text gives 0.81 and 0.58 MPa, figure legend 810 and 580 kPa."
+   },
+   {
+    "field": "exposures[0].free_field.ispta_w_cm2",
+    "reason": "Given as 'about 120 mW/cm2' for both conditions; recorded as 0.12 W/cm2."
+   },
+   {
+    "field": "exposures[0].timing.sonication_duration_s",
+    "reason": "Two burst lengths (150, 300 ms) at one target; listed."
+   },
+   {
+    "field": "exposures[0].in_situ",
+    "reason": "Free-field values explicitly exclude skull; BabelBrain simulation mentioned but no in situ values given."
+   },
+   {
+    "field": "randomised",
+    "reason": "Trial order randomised within participants; allocation to conditions is within-subject."
+   },
+   {
+    "field": "n_sessions_per_subject",
+    "reason": "Number of sessions per participant not stated."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}

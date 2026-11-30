@@ -1,0 +1,340 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2018zhou",
+ "doi": "10.3389/fncel.2018.00160",
+ "model_system": [
+  "rodent",
+  "in_vitro_cell"
+ ],
+ "species": "mouse (C57BL/6J)",
+ "conditions": [
+  "other"
+ ],
+ "condition_other": "optic nerve crush injury (traumatic optic neuropathy); rotenone-induced RGC degeneration in vitro",
+ "n_subjects": "not_reported",
+ "subject_unit": "animal",
+ "n_sessions_per_subject": 7,
+ "randomised": "not_reported",
+ "blinding": "not_reported",
+ "sham_type": [
+  "no_treatment_control"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "histology_molecular",
+  "cellular_imaging",
+  "other"
+ ],
+ "readout_other": "Tuj1 and Fluoro-gold RGC counts; TUNEL; Western blot for YAP, p-YAP and caspase-3; Spectralis OCT retinal thickness; CCK-8 viability",
+ "readout_timing": "offline",
+ "anaesthesia": "not_reported",
+ "direction_of_effect": "not_assessed",
+ "direction_notes": "Neural activity was not assessed. Low-grade LIPUS (Grade 1) protected RGCs from loss and apoptosis after optic nerve crush and in rotenone-injured cultures via YAP; Grade 5 increased cleaved caspase-3.",
+ "adverse_events": "observed",
+ "safety_notes": "Grade 5 (about 427 mW/cm2) increased cleaved caspase-3 in retina and was judged detrimental; longer treatment durations reduced cell viability in vitro; no significant temperature change between 10 and 20 min treatment.",
+ "exposures": [
+  {
+   "label": "LIPUS to mouse eye after optic nerve crush",
+   "target": {
+    "terms": [
+     "retina",
+     "optic_nerve"
+    ],
+    "label": "the retina and ONs"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "medical ultrasound engineering institute of Chongqing Medical University, China",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 1000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": [
+     0.05,
+     0.15,
+     0.45
+    ]
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": 20,
+    "sonication_duration_s": [
+     600,
+     1200
+    ],
+    "protocol_description": "LIPUS started right after surgery and was applied to the eye for 10 min each time from 1 to 7 d post-crush; Grade 1, 2 and 5 (low, mid and high dose) were compared."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "disagree",
+      "tiebreak": "both_defensible",
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "pulse_duration_implied_ms": 0.2
+   }
+  },
+  {
+   "label": "LIPUS to cultured retinal ganglion cells and cortical neurons",
+   "target": {
+    "terms": [
+     "cultured_neurons"
+    ],
+    "label": "primary cortical neuron and primary RGCs"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "medical ultrasound engineering institute of Chongqing Medical University, China",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 1000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": null,
+    "reported_as": null,
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": [
+     0.05,
+     0.15
+    ]
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": 20,
+    "sonication_duration_s": 60,
+    "protocol_description": "Dose screening of Grade 1 and Grade 2 LIPUS in primary cortical neurons and RGCs with CCK-8 viability: beneficial at 60 s, twice per day, detrimental when the treatment duration was extended."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "unspecified_domain.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "disagree",
+      "tiebreak": "both_defensible",
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "pulse_duration_implied_ms": 0.2
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_sessions_per_subject": "Total treatment time: 10 min each time from 1 to 7 d post-crush.",
+   "exposures[0].fundamental_frequency_khz": "Ultrasonic probe diameter 1.3 cm, acoustic frequency 1 MHz, duty cycle 20%, and pulsed repetition frequency 1 kHz.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "Ultrasonic probe diameter 1.3 cm, acoustic frequency 1 MHz, duty cycle 20%, and pulsed repetition frequency 1 kHz.",
+   "exposures[0].timing.duty_cycle_pct": "Ultrasonic probe diameter 1.3 cm, acoustic frequency 1 MHz, duty cycle 20%, and pulsed repetition frequency 1 kHz.",
+   "exposures[0].timing.sonication_duration_s": "As for retina stimulation, the ultrasound (Grade 1, Grade 2, and Grade 5) was used at a time-duration from 10 to 20 min.",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "Grade 1, Grade 2, and Grade 5 represent the intensities of 50, 150, and 450 mW/cm<sup>2</sup> ultrasound output according to the manufacturer’s manual.",
+   "exposures[0].device.manufacturer": "The ultrasonic therapeutic apparatus was designed and manufactured by medical ultrasound engineering institute of Chongqing Medical University, China",
+   "exposures[1].fundamental_frequency_khz": "(Ultrasonic probe diameter: 2.5 cm, acoustic frequency 1 MHz, duty cycle: 20%, pulsed repetition frequency 1 KHz)",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "(Ultrasonic probe diameter: 2.5 cm, acoustic frequency 1 MHz, duty cycle: 20%, pulsed repetition frequency 1 KHz)",
+   "exposures[1].timing.duty_cycle_pct": "(Ultrasonic probe diameter: 2.5 cm, acoustic frequency 1 MHz, duty cycle: 20%, pulsed repetition frequency 1 KHz)",
+   "exposures[1].timing.sonication_duration_s": "As the results showed, Grade 1 and Grade 2 ultrasound has beneficial efects on viability of primary cortical neurons and RGCs in 60 s, twice per day, but has detrimental efects when treated duration extended (Figures 1A–C).",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "Grade 1, Grade 2, and Grade 5 represent the intensities of 50, 150, and 450 mW/cm<sup>2</sup> ultrasound output according to the manufacturer’s manual.",
+   "exposures[1].device.manufacturer": "The ultrasonic therapeutic apparatus was designed and manufactured by medical ultrasound engineering institute of Chongqing Medical University, China"
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "Total number of mice not stated; counts given as n of fields, eyes or blots per assay."
+   },
+   {
+    "field": "exposures[0].unspecified_domain.ispta_w_cm2",
+    "reason": "Intensities are SATA values 'according to the manufacturer's manual' (Grade 1, 2, 5 = 50, 150, 450 mW/cm2). The measured output with a power meter was lower and decayed over 10 min (Grade 1 about 40 mW/cm2, Grade 5 about 427 falling to 355 mW/cm2); the text elsewhere lists Grade 2 as 130 mW/cm2 and gives the high grades as '1.12, 2.68, 4.76 mW/cm2'. Domain not stated."
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "Pulse duration not stated (duty cycle 20% and PRF 1 kHz given); left not_reported."
+   },
+   {
+    "field": "exposures[0].device.model",
+    "reason": "Probe diameter is 1.3 cm for eye treatment but 2.5 cm in the energy measurement; same apparatus, grades 1-20."
+   },
+   {
+    "field": "exposures[0].timing.sonication_duration_s",
+    "reason": "10 min each time from 1 to 7 d post-crush; the retina dose-screen text also mentions 10 to 20 min."
+   },
+   {
+    "field": "exposures[1].fundamental_frequency_khz",
+    "reason": "In vitro frequency, duty cycle and PRF are taken from the apparatus description in the energy-measurement section; the in vitro treatment setup does not restate them."
+   },
+   {
+    "field": "exposures[1].timing.sonication_duration_s",
+    "reason": "60 s is the duration at which Grade 1 and 2 were beneficial in the time-dosage screen; durations were varied (the dose formula lists 15 to 240 s); in vitro exposures for the apoptosis and YAP experiments are not specified."
+   },
+   {
+    "field": "exposures[1].unspecified_domain.ispta_w_cm2",
+    "reason": "Grades 1 and 2 mapped to 50 and 150 mW/cm2 from the manufacturer's manual; the in vitro intensity for rotenone and YAP experiments is not stated."
+   },
+   {
+    "field": "anaesthesia",
+    "reason": "Pentobarbital anaesthesia stated for crush surgery and OCT; not stated whether mice were anaesthetised during the daily LIPUS sessions."
+   },
+   {
+    "field": "n_sessions_per_subject",
+    "reason": "Daily treatment from 1 to 7 d post-crush read as 7 sessions."
+   },
+   {
+    "field": "exposures[0].target.terms",
+    "reason": "Paper says LIPUS was applied to 'the retina and ONs' of the eye; the beam was not focused to a defined site."
+   },
+   {
+    "field": "sham_type",
+    "reason": "Controls were the right sham-operated eye and a crush group without LIPUS; a sham+LIPUS group also exists. No device-off sham described."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "disagree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "disagree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "disagree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "exposures[0].unspecified_domain.ispta_w_cm2": "both_defensible",
+   "exposures[0].timing.sonication_duration_s": "second",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "both_defensible"
+  }
+ }
+}

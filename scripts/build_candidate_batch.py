@@ -21,6 +21,7 @@ import httpx
 
 from build_batches import already_decided
 from common import DATA, MAILTO, read_json, text_path
+from common import INGEST
 
 
 def clean(s: str | None) -> str:
@@ -31,7 +32,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, type=Path)
     args = ap.parse_args()
-    recs = (read_json(DATA / "ingest.json", {}) or {}).get("records", {})
+    recs = (read_json(INGEST, {}) or {}).get("records", {})
     decided = already_decided()
     sw = (read_json(DATA / "sweep-candidates.json", {}) or {}).get("candidates", {})
     client = httpx.Client(timeout=30.0, headers={"User-Agent": f"tus-paper-archive/0.1 (mailto:{MAILTO})"})

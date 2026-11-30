@@ -22,7 +22,7 @@ import time
 
 import httpx
 
-from common import DATA, TEXT, read_json
+from common import DATA, MAILTO, TEXT, read_json
 
 OUT = DATA.parent / "schema" / "targets.json"
 OLS = "https://www.ebi.ac.uk/ols4/api/search"
@@ -140,7 +140,7 @@ SEED: list[tuple] = [
     ("arcuate_nucleus", "hypothalamus", "arcuate nucleus of hypothalamus", "arcuate nucleus", "ARC"),
     ("ventromedial_hypothalamus", "hypothalamus", "ventromedial nucleus of hypothalamus", "ventromedial hypothalamus", "VMH"),
     ("suprachiasmatic_nucleus", "hypothalamus", "suprachiasmatic nucleus", "SCN"),
-    # basal forebrain (3 papers wrote it under other)
+    # basal forebrain
     ("basal_forebrain", "subcortical", "basal forebrain", "BF", "nucleus basalis", "nucleus basalis of Meynert", "medial septum", "diagonal band", "septal"),
     # brainstem
     ("brainstem", "brain", "brainstem", "brain stem"),
@@ -260,7 +260,7 @@ def main() -> int:
     print(f"{len(texts)} texts", file=sys.stderr)
 
     terms = []
-    with httpx.Client(timeout=30, headers={"User-Agent": "tus-paper-archive (mailto:brad@neuroharmonics.com)"}) as client:
+    with httpx.Client(timeout=30, headers={"User-Agent": f"tus-paper-archive (mailto:{MAILTO})"}) as client:
         for entry in SEED:
             tid, parent, uq, *syns = entry
             label = tid.replace("_", " ")

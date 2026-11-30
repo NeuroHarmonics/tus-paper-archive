@@ -2,14 +2,14 @@
 """Resolve each candidate PDF to an authoritative bibliographic record.
 
 Deterministic path: DOI from the PDF text -> Crossref. No model involved, because
-bibliographic metadata is a lookup, not a judgement. ~92% of this corpus resolves
+bibliographic metadata is a lookup, not a judgement. Most of the corpus resolves
 this way; the rest are listed for the paper-identifier agent or a human.
 
 Two things this script must get right, because nothing downstream can recover them:
   * a DOI scraped from a *reference* rather than the paper itself -- caught by
     checking the Crossref title against the PDF's own embedded title;
   * errata and supplementary files, which share a parent's title and would
-    otherwise be silently deduplicated into it (finding F2).
+    otherwise be silently deduplicated into it.
 
   uv run scripts/identify.py [--limit N] [--refresh]
 """
@@ -39,6 +39,7 @@ from common import (  # noqa: F401
     CANDIDATES, DATA, DOI_RE, LIBRARY, MAILTO, TEXT, TEXT_INDEX, text_path,
     clean_doi, datacite, normalise_title, read_json, write_json,
 )
+from common import FETCHED_FILES, INGEST
 
 CROSSREF = "https://api.crossref.org/works/{doi}"
 CACHE_PATH = DATA / "crossref-cache.json"
@@ -52,10 +53,8 @@ def find_pdf(name: str) -> Path | None:
     """Locate a PDF by filename in either drop zone.
 
     Files move from candidates/ to library/ once filed. Looking only in
-    candidates/ meant an already-filed paper had no embedded title to check
-    against, which silently disabled the whole title-verification path -- and
-    re-resolved Fouragnan 2026 and Zubair 2026 to the DOI of the paper they
-    reply to.
+    candidates/ would leave an already-filed paper with no embedded title to
+    check against, silently disabling title verification.
     """
     for base in (CANDIDATES, LIBRARY, LIBRARY / "_duplicates",
                  LIBRARY / "_out_of_scope"):
@@ -66,8 +65,8 @@ def find_pdf(name: str) -> Path | None:
 
 
 def xmp_title(pdf: Path | None) -> str | None:
-    """The PDF's own embedded title. Present and correct in ~231/252 files here,
-    which makes it a good independent check on a scraped DOI."""
+    """The PDF's own embedded title. Usually present and correct, which makes it
+    a good independent check on a scraped DOI."""
     if pdf is None:
         return None
     try:
@@ -86,10 +85,9 @@ def xmp_title(pdf: Path | None) -> str | None:
 def page_texts(text_key: str, n: int = 3) -> list[str]:
     """First n pages, split on the form feeds that separate them.
 
-    The text is MinerU markdown now rather than pdftotext output, but the page
-    separator is unchanged: pdf_markdown.render() writes a form feed between
-    pages precisely so this function keeps working. Journal headers on page 1
-    are kept for the same reason -- that line is where most DOIs live.
+    pdf_markdown.render() writes a form feed between pages for this function.
+    Journal headers on page 1 are kept for the same reason -- that line is
+    where most DOIs live.
 
     Falls back to a legacy .txt, then to any same-stem file, so an ingest.json
     written before the markdown switch still resolves. A missing text file
@@ -110,8 +108,8 @@ def find_dois(pages: list[str]) -> list[str]:
     """DOIs in page order, deduplicated, page 1 first.
 
     Order matters: a paper's own DOI is almost always in the page-1 header or
-    footer, whereas reference-list DOIs appear later. We try candidates in this
-    order and stop at the first that corroborates the embedded title.
+    footer, whereas reference-list DOIs appear later. Candidates are tried in
+    this order, stopping at the first that corroborates the embedded title.
     """
     seen, out = set(), []
     for page in pages:
@@ -206,7 +204,7 @@ def record_from_crossref(msg: dict) -> dict:
         "url": msg.get("URL"),
         "is_preprint": msg.get("subtype") == "preprint" or msg.get("type") == "posted-content",
         # 'update-to' is how Crossref marks an erratum pointing at its parent.
-        # This is the deterministic erratum signal that finding F2 requires.
+        # This is the deterministic erratum signal.
         "update_to": [
             {"doi": (u.get("DOI") or "").lower(), "type": u.get("type")}
             for u in (msg.get("update-to") or [])
@@ -245,24 +243,16 @@ CR_TYPES_OK = {
 
 
 # Elsevier stamps the XMP Title of a supplementary file with its internal name,
-# "1-s2.0-S1935861X24000858-mmc1" or plain "mmc1". Four such files sat in the
-# needs_identifier_agent queue -- a queue that costs a model call each -- when the
-# filename pattern had not caught them but their own metadata said plainly what
-# they were. Their parents were held and they were already filed as _supp.pdf.
+# "1-s2.0-S1935861X24000858-mmc1" or plain "mmc1". Such a file is supplementary
+# material and needs no model call.
 ELSEVIER_SUPP = re.compile(r"(?:^|[-_])mmc\d+$", re.I)
 
 # The other Elsevier stamp is the PII of the article itself. For pre-2003
-# articles the PII *is* the DOI suffix: "PII: 0014-4886(87)90073-2" is exactly
-# 10.1016/0014-4886(87)90073-2. That is the whole identity of Ellisman 1987,
-# sitting unread in the metadata while the want-list kept asking for
-# a paper already in the library.
-#
-# Only the old bracketed form is derivable. The modern "S1935861X24000858" form
-# needs a lookup we cannot do key-free, so it is left alone.
-# The trailing character is a check character, and it is not restricted to
-# digits: "PII: 0301-5629(90)90008-Z" is a real one from this corpus, and an
-# earlier [\dXx] class rejected it, sending a paper whose identity was written
-# plainly in its own metadata to the fallback queue.
+# articles the PII is the DOI suffix: "PII: 0014-4886(87)90073-2" is
+# 10.1016/0014-4886(87)90073-2. Only the old bracketed form is derivable; the
+# modern "S1935861X24000858" form needs a lookup that is not key-free. The
+# trailing check character is not restricted to digits
+# ("PII: 0301-5629(90)90008-Z").
 ELSEVIER_PII = re.compile(
     r"^PII:\s*(\d{4}-\d{3}[\dXx]\(\d{2}\)\d{5}-[\dA-Za-z])\s*$")
 
@@ -277,17 +267,11 @@ PUBLISHER_XMP = re.compile(
     re.I)
 
 
-def _key_doc_for(filename: str, key_by_title: dict) -> dict | None:
-    """Match a filed PDF to a key document by the title inside its filename."""
-    parts = Path(filename).stem.split("_", 2)
-    return key_by_title.get(parts[2].lower()) if len(parts) == 3 else None
-
-
 def usable_xmp_title(t: str | None) -> str | None:
     """The embedded title, or None when it is typesetting junk.
 
     Returning None means "cannot verify", which is honest. Treating junk as a real
-    title would mean 'disagreement' and would flag ~16 correctly-resolved papers.
+    title would flag correctly resolved papers as mismatches.
     """
     if not t:
         return None
@@ -388,31 +372,20 @@ def main() -> int:
         sys.exit("Run scripts/extract_text.py first.")
     files = tindex["files"]
 
-    prev = {} if args.refresh else (read_json(DATA / "ingest.json", {}) or {}).get("records", {})
-    # The manifest is the curated, verified record of what each filed paper IS.
-    # ingest.json is a cache in front of it, and a cache can be cleared -- when it
-    # was, ten already-filed papers fell back to re-derivation and four of them
-    # could not be re-derived, because their embedded metadata is junk
-    # ("PNAS202206828_proof.pdf", "The Journal of Neuroscience Template"). Their
-    # identity was never in doubt; it was sitting in the manifest.
-    # A file WE fetched has a DOI known for certain, so it needs no derivation.
-    # acquire.py records the mapping; without it an arXiv preprint, which carries
-    # no DOI anywhere in its text, cannot be identified at all.
+    prev = {} if args.refresh else (read_json(INGEST, {}) or {}).get("records", {})
+    # The manifest is the verified record of what each filed paper is.
+    # ingest.json is a cache in front of it and can be cleared, and some filed
+    # papers cannot be re-derived because their embedded metadata is junk.
+    # A file acquire.py fetched has a DOI known for certain; without that
+    # mapping an arXiv preprint, which carries no DOI in its text, cannot be
+    # identified.
     sweep = (read_json(DATA / "sweep-candidates.json", {}) or {}).get("candidates", {})
     fetched_by_name = {v: k for k, v in
-                       (read_json(DATA / "fetched-files.json", {}) or {}).items()}
+                       (read_json(FETCHED_FILES, {}) or {}).items()}
     filed = {
         (p_.get("files") or {}).get("pdf"): p_
         for p_ in (read_json(DATA / "manifest.json", {}) or {}).get("papers", {}).values()
         if (p_.get("files") or {}).get("pdf")
-    }
-    # Key documents are deliberately NOT manifest records -- they are the reading
-    # list -- so the map above cannot see them. Their identity is just as settled,
-    # so index them by the compact title their filename is built from.
-    key_by_title = {
-        compact_title(kd.get("title") or "").lower(): {"doi": doi, **kd}
-        for doi, kd in (read_json(DATA / "key-documents.json", {}) or {})
-        .get("documents", {}).items() if kd.get("title")
     }
     cr = Crossref()
     records: dict[str, dict] = {}
@@ -513,7 +486,7 @@ def main() -> int:
 
         # Supplementary files carry their parent's DOI. Resolving them as papers
         # would create a duplicate record, so identity is deferred to rename.py,
-        # which attaches them to the parent (INCLUSION.md C17).
+        # which attaches them to the parent.
         if not is_supp and xt_raw and ELSEVIER_SUPP.search(xt_raw.strip()):
             is_supp = True
             rec["is_supplementary"] = True
@@ -550,13 +523,10 @@ def main() -> int:
 
         if best:
             proj, score, used, problems = best
-            # A DOI that resolves to the wrong record is not the end of the road.
-            # The paper's own title is usually right there, and searching on it
-            # finds the article the scraped DOI was standing in front of. Without
-            # this the run stops at needs_review and the paper silently leaves the
-            # manifest -- which is what happened to four already-filed papers when
-            # re-extraction changed their page text: an eLife component DOI, a
-            # journal-level PNAS DOI, and two title mismatches.
+            # A DOI that resolves to the wrong record is not the end: a search on
+            # the paper's own title usually finds the article the scraped DOI
+            # stood in front of. Without this the paper stops at needs_review and
+            # silently leaves the manifest.
             if (problems or (0 <= score < 0.85)) and \
                     (xt2 := usable_xmp_title(rec.get("xmp_title"))):
                 from resolve_missing import parent_doi, pick_best, search_by_title
@@ -611,7 +581,7 @@ def main() -> int:
                 )
 
             if proj.get("update_to"):
-                flags.append("erratum")          # deterministic, per finding F2
+                flags.append("erratum")          # deterministic, from Crossref update-to
             if proj.get("is_preprint"):
                 flags.append("preprint")
             if flags:
@@ -635,13 +605,10 @@ def main() -> int:
             rec["note"] = f"XMP PII {cand} did not resolve in Crossref"
 
         elif (xt := usable_xmp_title(rec.get("xmp_title"))):
-            # No DOI in the text, but the PDF's own XMP title is usable. Search
-            # Crossref with it before spending a model call: this is exactly the
-            # deterministic-first rule the project runs on, and the routing here
-            # skipped straight past it. NIH author manuscripts are the common
-            # case -- "nihms-1560530.pdf" carries no publisher DOI on page 1 but
-            # does carry a correct XMP title, and sat in needs_identifier_agent
-            # while the answer was already in the record.
+            # No DOI in the text, but the PDF's own XMP title is usable, so search
+            # Crossref with it before spending a model call. NIH author
+            # manuscripts are the common case: no publisher DOI on page 1, a
+            # correct XMP title.
             # Imported here, not at module scope: resolve_missing imports from
             # this module, so a top-level import is circular.
             from resolve_missing import parent_doi, pick_best, search_by_title
@@ -678,8 +645,8 @@ def main() -> int:
         # Last resort before giving up: this file is already filed under a name
         # the manifest knows, so take the identity the manifest already holds.
         if rec.get("status") in ("needs_review", "needs_identifier_agent") \
-                and (name in filed or _key_doc_for(name, key_by_title)):
-            m_ = filed.get(name) or _key_doc_for(name, key_by_title)
+                and name in filed:
+            m_ = filed[name]
             rec.update({k: m_[k] for k in ("doi", "title", "year", "journal")
                         if m_.get(k)})
             rec["status"] = "resolved"
@@ -702,7 +669,7 @@ def main() -> int:
     for r in records.values():
         by_status[r["status"]] = by_status.get(r["status"], 0) + 1
 
-    write_json(DATA / "ingest.json", {
+    write_json(INGEST, {
         "generated_by": "scripts/identify.py",
         "counts": by_status,
         "records": records,

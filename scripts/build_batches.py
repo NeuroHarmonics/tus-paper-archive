@@ -1,17 +1,11 @@
 #!/usr/bin/env python3
 """Build screening batches from the sweep, stratified by publication year.
 
-Why stratified. The first pass ranked candidates purely by citations per year
-and screened the top 600. That structurally starves recent work -- a 2026 paper
-has almost no citations whatever its quality -- and the result was visible in the
-library: ~28-35% coverage for 2019-2024 but 8-9% for 2025-2026, exactly the years
-a living archive most needs. The field roughly doubled in 2025 (OpenAlex: 220
-papers in 2024, 419 in 2025), so citation-ranked acquisition falls further behind
-every year.
-
-So: allocate each year a share of the batch proportional to how many unscreened
-candidates it has, and rank by impact only WITHIN a year. Recent years then get
-screened at the same rate as old ones.
+Ranking all candidates by citations per year starves recent work, since a new
+paper has almost no citations whatever its quality. Each year is therefore given
+a share of the batch proportional to its unscreened candidates, and candidates
+are ranked by impact only within a year, so recent years are screened at the
+same rate as old ones.
 
   uv run scripts/build_batches.py --out <dir> [--batches 5] [--per-batch 120]
 """
@@ -49,19 +43,11 @@ _ULTRASOUND = re.compile(
 class _TusLike:
     """Matches a TUS phrase, OR an ultrasound term co-occurring with a neural target.
 
-    The second arm exists because the phrase list alone was too narrow and was
-    dropping papers silently. A random sample of 140 candidates it had rejected
-    contained one genuine study -- "Ultrasound Stimulation Suppresses LPS-Induced
-    Proinflammatory Responses" in microglia, which no phrase matched because
-    "microglia" was not in the target vocabulary. Widening on that evidence
-    recovers 1,233 candidates, among them "Ultrasound Concave 2D Ring Array for
-    Retinal Stimulation" and "Auricular Ultrasonic Vagus Nerve Stimulation" --
-    unambiguously in scope and never queued.
-
-    Precision drops: nerve ultrasonography now reaches the screener and is
-    excluded there as E4. That is the right trade. A filter that silently drops
-    in-scope papers is a recall bug; one that passes out-of-scope papers to a
-    screener only costs a model call.
+    The second arm exists because the phrase list alone dropped in-scope papers
+    silently (microglia, retinal and auricular vagus stimulation among them). It
+    lets through some nerve ultrasonography, which the screener excludes as E4:
+    a filter that drops in-scope papers is a recall bug, while one that passes
+    out-of-scope papers costs only a model call.
     """
 
     def search(self, text: str):
@@ -106,10 +92,8 @@ def main() -> int:
         sys.exit("Run scripts/sweep.py first.")
     decided = already_decided()
 
-    # OpenAlex sometimes attaches the WRONG abstract to conference-supplement
-    # records: 728 candidates in this harvest share a duplicated abstract, one
-    # repeated 13 times, including a TMS-titled record carrying a tUS abstract.
-    # Screening on a wrong abstract yields a wrong verdict, so mark duplicates
+    # OpenAlex sometimes attaches the wrong abstract to conference-supplement
+    # records, so one abstract appears on many candidates. Screening on a wrong abstract yields a wrong verdict, so mark duplicates
     # as unreliable and let the screener fall back to the title (and to
     # `unspecified` when the title does not settle it).
     seen_abs: dict[str, int] = collections.Counter(
@@ -126,18 +110,17 @@ def main() -> int:
         if (v.get("journal") or "") in ("Figshare",
                                         "Zenodo (CERN European Organization for Nuclear Research)"):
             continue
-        # The whole abstract, as release.py counts it; a 1,200-character cut hid 176 candidates.
+        # The whole abstract, as release.py counts it.
         if not TUS_LIKE.search(v["title"] + " " + v["abstract"]):
             if not (args.all_topics and only_years and (v.get("year") or 0) in only_years):
                 not_tus_like += 1
                 continue
         pool.append((v.get("year") or 0, v.get("cited_by") or 0, doi, v))
 
-    # Never let a filter be silent. This one is topical, not a verdict: a
-    # candidate that is undecided and NOT queued here has had nothing recorded
-    # about it, which reads exactly like a finished queue. prescreen.py now
-    # decides the clear-cut part of this population (E2, nothing neural named);
-    # whatever is left is a real deferral and has to be said out loud.
+    # Report what this filter defers. A candidate that is undecided and not
+    # queued has nothing recorded about it, which reads like a finished queue.
+    # prescreen.py decides the clear-cut part of this population (E2); the rest
+    # is a deferral.
     if not_tus_like:
         print(f"NOT QUEUED: {not_tus_like} undecided candidates do not match the "
               f"TUS_LIKE topical filter.")

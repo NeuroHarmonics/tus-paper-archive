@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2025bortz",
  "doi": "10.1016/j.brs.2025.09.004",
  "model_system": [
@@ -150,6 +150,112 @@
      }
     }
    }
+  },
+  {
+   "label": "Off-target ultrasound to ventral abdomen (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "ventral abdomen"
+   },
+   "device": {
+    "family": "ultran",
+    "manufacturer": "Ultran",
+    "model": "GS350-D13"
+   },
+   "fundamental_frequency_khz": 350,
+   "free_field": {
+    "pressure_kpa": 401,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": [
+     20,
+     5
+    ],
+    "pulse_repetition_frequency_hz": [
+     10,
+     40
+    ],
+    "duty_cycle_pct": 20,
+    "sonication_duration_s": 1,
+    "protocol_description": "Sham stimulation controls were performed by coupling the transducer, with ultrasound gel, to the ventral abdomen of awake, headfixed mice; sham recordings are tabulated at 10 and 40 Hz PRF, and the paper does not separately state the control pulse parameters."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -169,7 +275,15 @@
    "exposures[0].timing.duty_cycle_pct": "A planar ultrasound transducer with a center frequency of 350 kHz (Ultran GS350-D13) was positioned beneath the chin of awake, headfixed mice, aligned under the microscope objective. Ultrasound gel (Aquasonic Clear® Ultrasound Gel 03–08\\_BX, Parker Laboratories, Fairfield, NJ) was applied between the transducer and the chin to ensure efficient acoustic coupling and propagation to the brain. Ultrasound was delivered in 1-s bursts per trial, pulsed at either 10 or 40 Hz with a 20 % duty cycle. Pulse trains were triggered via MATLAB (MathWorks, Inc.) through a USB-6259 NI-DAQ multifunction I/O system (National Instruments). TTL triggers from the NI-DAQ and the imaging camera were simultaneously recorded using the Open Ephys platform (http://openephys.org) for precise offline alignment of stimulation and imaging frames. Sham stimulation controls were performed by coupling the transducer, with ultrasound gel, to the ventral abdomen of awake, headfixed mice.",
    "exposures[0].timing.sonication_duration_s": "A planar ultrasound transducer with a center frequency of 350 kHz (Ultran GS350-D13) was positioned beneath the chin of awake, headfixed mice, aligned under the microscope objective. Ultrasound gel (Aquasonic Clear® Ultrasound Gel 03–08\\_BX, Parker Laboratories, Fairfield, NJ) was applied between the transducer and the chin to ensure efficient acoustic coupling and propagation to the brain. Ultrasound was delivered in 1-s bursts per trial, pulsed at either 10 or 40 Hz with a 20 % duty cycle. Pulse trains were triggered via MATLAB (MathWorks, Inc.) through a USB-6259 NI-DAQ multifunction I/O system (National Instruments). TTL triggers from the NI-DAQ and the imaging camera were simultaneously recorded using the Open Ephys platform (http://openephys.org) for precise offline alignment of stimulation and imaging frames. Sham stimulation controls were performed by coupling the transducer, with ultrasound gel, to the ventral abdomen of awake, headfixed mice.",
    "exposures[0].device.manufacturer": "A planar ultrasound transducer with a center frequency of 350 kHz (Ultran GS350-D13) was positioned beneath the chin of awake, headfixed mice, aligned under the microscope objective.",
-   "exposures[0].device.model": "A planar ultrasound transducer with a center frequency of 350 kHz (Ultran GS350-D13) was positioned beneath the chin of awake, headfixed mice, aligned under the microscope objective."
+   "exposures[0].device.model": "A planar ultrasound transducer with a center frequency of 350 kHz (Ultran GS350-D13) was positioned beneath the chin of awake, headfixed mice, aligned under the microscope objective.",
+   "exposures[1].fundamental_frequency_khz": "A planar ultrasound transducer with a center frequency of 350 kHz (Ultran GS350-D13) was positioned beneath the chin of awake, headfixed mice, aligned under the microscope objective. Ultrasound gel (Aquasonic Clear® Ultrasound Gel 03–08\\_BX, Parker Laboratories, Fairfield, NJ) was applied between the transducer and the chin to ensure efficient acoustic coupling and propagation to the brain. Ultrasound was delivered in 1-s bursts per trial, pulsed at either 10 or 40 Hz with a 20 % duty cycle. Pulse trains were triggered via MATLAB (MathWorks, Inc.) through a USB-6259 NI-DAQ multifunction I/O system (National Instruments). TTL triggers from the NI-DAQ and the imaging camera were simultaneously recorded using the Open Ephys platform (http://openephys.org) for precise offline alignment of stimulation and imaging frames. Sham stimulation controls were performed by coupling the transducer, with ultrasound gel, to the ventral abdomen of awake, headfixed mice.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "Ultrasound was delivered in 1-s bursts per trial, pulsed at either 10 or 40 Hz with a 20 % duty cycle.",
+   "exposures[1].timing.duty_cycle_pct": "Ultrasound was delivered in 1-s bursts per trial, pulsed at either 10 or 40 Hz with a 20 % duty cycle.",
+   "exposures[1].timing.sonication_duration_s": "Ultrasound was delivered in 1-s bursts per trial, pulsed at either 10 or 40 Hz with a 20 % duty cycle.",
+   "exposures[1].device.manufacturer": "A planar ultrasound transducer with a center frequency of 350 kHz (Ultran GS350-D13) was positioned beneath the chin of awake, headfixed mice, aligned under the microscope objective.",
+   "exposures[1].device.model": "A planar ultrasound transducer with a center frequency of 350 kHz (Ultran GS350-D13) was positioned beneath the chin of awake, headfixed mice, aligned under the microscope objective.",
+   "exposures[1].free_field.pressure_kpa": "The peak pressure was 401 kPa with a focal region of 20 mm height and 6 mm width (Fig. 1e, left).",
+   "exposures[1].timing.pulse_duration_ms": "This difference may reflect the higher initial energy delivered during the first 20 ms of stimulation onset, as 10 Hz TUS has a 20 ms pulse, but 40 Hz has only a 5 ms pulse."
   },
   "flags": [
    {
@@ -187,6 +301,14 @@
    {
     "field": "auditory_control",
     "reason": "No masking sound, ramping, or deafening was used; instead the authors selected sub-auditory-threshold intensity based on a computational auditory brainstem response (ABR) prediction model (Choi et al.) and used an off-target sham to rule out auditory/systemic confounds."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].timing",
+    "reason": "Paper calls this an off-target sham to the abdomen with the same transducer; PRF 10/40 Hz sham rows in Table 1 imply output was on, but control pulse parameters and pressure are not stated separately and are taken from the general protocol sentence."
    }
   ],
   "human_edited": false,
@@ -207,11 +329,27 @@
    "exposures[0].timing.pulse_duration_ms": "disagree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "disagree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "disagree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "n_subjects": "first",
-   "exposures[0].timing.pulse_duration_ms": "first"
+   "exposures[0].timing.pulse_duration_ms": "first",
+   "exposures[1].free_field.pressure_kpa": "second",
+   "exposures[1].timing.pulse_duration_ms": "second"
   }
  }
 }

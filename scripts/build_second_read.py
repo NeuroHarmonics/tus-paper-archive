@@ -11,7 +11,7 @@ person; the bar forbids deciding it on a title.
 With --audit N it also writes batches of N of the first read's exclusions from the named verdict
 files, chosen at random with a fixed seed and shown exactly as the first screener saw them. A
 stronger model screening those with the ordinary prompt measures how often the first read
-excludes a paper it should not have. On 2026-10-26 it found none in 100.
+excludes a paper it should not have.
 
   uv run scripts/build_second_read.py --out <dir>
   uv run scripts/build_second_read.py --out <dir> --audit 100 --audit-from <batch dir>
@@ -19,8 +19,7 @@ excludes a paper it should not have. On 2026-10-26 it found none in 100.
 
 --unscreened adds the TUS-like candidates that were never screened at all because
 the sweep found no abstract for them. build_batches.py defers those, and
-title-review.md lists only recent years, so 349 of all years had sat unread
-until 2026-10-27.
+title-review.md lists only recent years.
 """
 
 from __future__ import annotations

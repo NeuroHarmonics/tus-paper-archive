@@ -24,6 +24,7 @@ from pathlib import Path
 import httpx
 
 from common import DATA, MAILTO, clean_doi, datacite, read_json, write_json
+from common import INGEST
 from identify import (
     Crossref, crossref_record_problems, record_from_crossref, title_agreement,
 )
@@ -154,7 +155,7 @@ def main() -> int:
     if not identified:
         sys.exit(f"No records in {args.input}")
 
-    ingest = read_json(DATA / "ingest.json")
+    ingest = read_json(INGEST)
     records = ingest["records"]
     cr = Crossref()
     client = httpx.Client(
@@ -178,9 +179,9 @@ def main() -> int:
         rec["agent_confidence"] = item.get("confidence")
         rec["agent_notes"] = item.get("notes")
 
-        # A conference abstract is a record in its own right (INCLUSION.md C19);
-        # only true supplementary material is an attachment (C17). The agent
-        # conflates these, so trust the filename-based flag set by identify.py.
+        # Only true supplementary material is attached to a parent; a conference
+        # abstract is not. The agent conflates these, so trust the filename-based
+        # flag set by identify.py.
         if item.get("is_supplementary") and not rec.get("is_supplementary"):
             rec["agent_notes"] = (
                 (rec.get("agent_notes") or "") + " [agent suggested supplementary; "
@@ -310,7 +311,7 @@ def main() -> int:
     for r in records.values():
         by_status[r["status"]] = by_status.get(r["status"], 0) + 1
     ingest["counts"] = by_status
-    write_json(DATA / "ingest.json", ingest)
+    write_json(INGEST, ingest)
 
     print("\n--- resolve_missing summary ---")
     for k, v in stats.items():

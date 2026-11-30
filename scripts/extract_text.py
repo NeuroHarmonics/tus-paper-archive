@@ -6,13 +6,11 @@
 Idempotent: a paper whose markdown already exists is skipped. Output is never
 committed -- it is a derivative of copyrighted PDFs.
 
-Extraction is MinerU (see pdf_markdown.py for why, and for the measurements
-that killed pdftotext as the primary). pdftotext survives here as a fallback
-only: when MinerU fails on a paper we would rather hold degraded text than no
-text, and the index records which one produced each file so the difference is
-never invisible.
+Extraction is MinerU (see pdf_markdown.py and docs/text-extraction.md).
+pdftotext is a fallback when MinerU fails on a paper, since degraded text is
+better than none; the index records which one produced each file.
 
-A full pass over 375 papers takes roughly four hours. It is resumable -- stop
+A full pass takes several hours (about 40 s a paper). It is resumable -- stop
 it and run it again.
 """
 
@@ -80,11 +78,9 @@ def main() -> int:
     if not sources:
         sys.exit(f"No PDFs found in {CANDIDATES} or {LIBRARY}")
 
-    # Merge into the previous index, never replace it. A filtered run
-    # (--only/--limit) enumerates a subset, and rewriting from that subset threw
-    # away every other paper's record -- five --only re-extractions left an
-    # index holding one file. What each paper's text is and what produced it
-    # outlives any single run.
+    # A filtered run (--only/--limit) sees a subset, so it merges into the
+    # previous index rather than replacing it; rewriting from the subset would
+    # drop every other paper's record.
     prev = (read_json(TEXT_INDEX, {}) or {}).get("files", {})
     index: dict[str, dict] = {}
     warnings: list[dict] = []
@@ -141,8 +137,7 @@ def main() -> int:
                     warnings.append({"file": pdf.name, "warning": p})
                 print(f"  WARN {pdf.name}: {'; '.join(problems)}", file=sys.stderr)
 
-            # The pdftotext-era .txt is now superseded. Leaving it behind means
-            # two texts per paper and a coin toss over which one a reader greps.
+            # Remove a superseded pdftotext .txt so each paper has one text.
             stale = TEXT / f"{pdf.stem}.txt"
             if stale.exists() and not args.keep_txt:
                 stale.unlink()
