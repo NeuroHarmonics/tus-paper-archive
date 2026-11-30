@@ -1,29 +1,26 @@
 #!/usr/bin/env python3
 """Decide, without a model, the candidates that need no judgement.
 
-The sweep's boolean queries are deliberately broad -- (TITLE:"ultrasound" AND
-TITLE:"nerve") returns 3,792 records, most of them nerve blocks and diagnostic
-imaging -- because a narrow query set is what lost papers in the first place.
-Breadth on the way in has to be paid for on the way out, and paying for it with
-a model call per record is the expensive way.
+The sweep's boolean queries are deliberately broad, and most of what they return
+(nerve blocks, diagnostic imaging) can be excluded without a model call.
 
-Two rules are applied here, and only where the evidence is complete:
+Ten rules are applied here, each only where the evidence is complete:
 
   1. A record whose title AND abstract never mention ultrasound in any form
      cannot report an ultrasound exposure. Condition B fails. E1.
 
   2. A record whose TITLE says "ultrasound-guided" is using ultrasound as the
      imaging modality for some other intervention -- a nerve block, a biopsy, an
-     injection. Condition B fails. E5. 2,125 candidates say this, and not one of
-     the 355 papers we hold does.
+     injection. Condition B fails. E5.
 
-  6. A component record -- a Frontiers "Video_3_...", an eLife "Reviewer #2
-     (Public Review)", an "Author response for ...". Publishers mint DOIs for
-     these and they carry the ARTICLE's abstract, which is why they screen as
-     relevant. Excluded under E7 for the same reason as a data deposit: the
-     article is the publication, and counting both double-counts one study.
-     They are also what the ABSTRACT UNRELIABLE flag was really detecting --
-     not corrupted metadata, but a paper sitting beside its own components.
+  3. A record that mentions ultrasound but names nothing neural anywhere -- no
+     nerve, no brain region, no neural readout, not even "stimulation" -- did not
+     sonicate neural tissue. Condition C fails. E2. Deciding these records a
+     verdict; skipping them on a topical filter would record nothing.
+
+  4. Conference output of any kind -- abstract, poster or full proceedings paper.
+     E8. Deterministic, because when it was left to judgement it was applied both
+     ways in the same day.
 
   5. A data deposit -- Dryad, Zenodo, figshare, a Dataverse -- is not a
      publication. These carry the ARTICLE's abstract, so a screener reads them as
@@ -32,16 +29,11 @@ Two rules are applied here, and only where the evidence is complete:
      this list: it hosts genuine preprints as well as project pages, so those are
      judged on their record type.
 
-  4. Conference output of any kind -- abstract, poster or full proceedings paper.
-     E8. Deterministic, because when it was left to judgement it was applied both
-     ways in the same day.
-
-  3. A record that mentions ultrasound but names nothing neural anywhere -- no
-     nerve, no brain region, no neural readout, not even "stimulation" -- did not
-     sonicate neural tissue. Condition C fails. E2. This one exists because
-     build_batches.py was already skipping these on a topical filter and saying
-     nothing about it, which is the silent cap this project keeps warning itself
-     about. Deciding them records a verdict; skipping them records nothing.
+  6. A component record -- a Frontiers "Video_3_...", an eLife "Reviewer #2
+     (Public Review)", an "Author response for ...". Publishers mint DOIs for
+     these and they carry the ARTICLE's abstract, which is why they screen as
+     relevant. Excluded under E7 for the same reason as a data deposit: the
+     article is the publication, and counting both double-counts one study.
 
   7. Records that are not papers by their registered TYPE or their title's first
      words, and so need no abstract to decide: peer-review decision letters and
@@ -49,22 +41,24 @@ Two rules are applied here, and only where the evidence is complete:
      article); book chapters (E3: a chapter summarises others' work); corrections,
      errata, retractions, letters, comments, replies and editorials (E3); and
      numbered items in the meeting-abstract supplements of journals such as
-     Biological Psychiatry and Brain Stimulation (E8). These were 195 of the 389
-     abstract-less 2025-2026 candidates on 2026-09-21, sitting in the queue
-     because no source carries an abstract for a record that has none.
+     Biological Psychiatry and Brain Stimulation (E8). None of these has an
+     abstract, so without this rule they sit in the queue.
 
-  8. Grey literature that is not a publication under E7, added after
-     a pass through the want-list: OSF registrations and project pages (10.17605, including
-     Open MIND preregistrations) and Focused Ultrasound Foundation project reports on OSF
-     (10.31225); dissertations and theses by registered type, DOI prefix or repository name;
-     DANDI deposits. PsyArXiv, OSF Preprints, bioRxiv and arXiv stay in: they are preprints.
+  8. Grey literature that is not a publication under E7: OSF registrations and project
+     pages (10.17605, including Open MIND preregistrations) and Focused Ultrasound
+     Foundation project reports on OSF (10.31225); dissertations and theses by registered
+     type, DOI prefix or repository name; DANDI deposits. PsyArXiv, OSF Preprints, bioRxiv
+     and arXiv stay in: they are preprints.
 
   9. Meeting-supplement abstracts that carry no number: a title beginning "ID#" (NANS
      abstracts in Neuromodulation), an all-capitals title in a journal that publishes its
      congress as a supplement (Ultrasound in Medicine & Biology), and, with --crossref, an
      Elsevier journal-article with no abstract whose Crossref record has zero references and
-     a single supplement page ("S12", "567"), from 2010 onwards: measured on 2026-09-22, every supplement item
-     had references-count 0 and every article had more.
+     a single supplement page ("S12", "567"), from 2010 onwards. Supplement items carry
+     references-count 0 and articles carry more.
+
+  10. A PubMed title in square brackets, PubMed's mark for a translated title: the full
+      text is not in English. E10.
 
 Deliberately narrow. The text rules fire only when an abstract is present, because absence
 of an abstract is absence of evidence, not evidence of absence -- and it makes
@@ -87,7 +81,7 @@ import re
 import sys
 from pathlib import Path
 
-from common import load_screening, record_screening, DATA, is_conference, read_json
+from common import load_screening, record_screening, DATA, TRANSLATED_TITLE, is_conference, read_json
 
 # Every way this literature names the thing, including the ones that appear only
 # in an abstract: LIPUS, tFUS, LIFU, sonication, acoustic.
@@ -245,6 +239,16 @@ def main() -> int:
             })
             continue
 
+        # Rule 10: PubMed brackets the translated title of a non-English article (E10).
+        if TRANSLATED_TITLE.match(title):
+            out.append({
+                "doi": doi, "verdict": "not_relevant", "record_class": "primary_study", "criterion": "E10",
+                "reason": ("The title is in square brackets, PubMed's mark for an article not written in "
+                           "English; only the abstract is in English. E10."),
+                "resolved_by": "prescreen", "under_current_criteria": True,
+            })
+            continue
+
         # Rule 9: supplement abstracts that carry no number.
         year = v.get("year") or 0
         if ID_TITLE.match(title) or (is_all_caps(title) and year >= 2000 and SUPPLEMENT_JOURNALS.match(journal)):
@@ -331,10 +335,7 @@ def main() -> int:
             out.append({
                 "doi": doi, "verdict": "not_relevant", "record_class": None,
                 "criterion": "E5",
-                "reason": ("The title says ultrasound-guided: ultrasound is the "
-                           "imaging modality for another intervention, not the "
-                           "stimulus. Condition B fails. Decided "
-                           "deterministically from the title."),
+                "reason": "Ultrasound-guided by its title: ultrasound images another intervention. Condition B fails.",
                 "resolved_by": "prescreen", "under_current_criteria": True,
             })
             continue
@@ -346,11 +347,7 @@ def main() -> int:
                 out.append({
                     "doi": doi, "verdict": "not_relevant", "record_class": None,
                     "criterion": "E2",
-                    "reason": ("Mentions ultrasound but names nothing neural in "
-                               "title or abstract -- no nerve, no brain region, no "
-                               "neural readout -- so nothing neural was sonicated. "
-                               "Condition C fails. Decided deterministically from a "
-                               "complete title and abstract."),
+                    "reason": "Ultrasound is mentioned but nothing neural is named in the title or abstract. Condition C fails.",
                     "resolved_by": "prescreen", "under_current_criteria": True,
                 })
                 continue
@@ -361,10 +358,7 @@ def main() -> int:
             "verdict": "not_relevant",
             "record_class": None,
             "criterion": "E1",
-            "reason": ("Neither the title nor the abstract mentions ultrasound in "
-                       "any form, so the paper reports no ultrasound exposure. "
-                       "Condition B fails. Decided deterministically from a "
-                       "complete title and abstract, not by a screener."),
+            "reason": "Ultrasound is not mentioned in the title or abstract. Condition B fails.",
             "resolved_by": "prescreen",
             "under_current_criteria": True,
         })

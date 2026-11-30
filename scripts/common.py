@@ -19,6 +19,14 @@ TEXT = DATA / "text"
 # private corpus repo, reached through the data/text symlink. Falls back to data/ when the corpus
 # is not linked in; that copy is ignored by git.
 TEXT_INDEX = (TEXT.resolve().parent if TEXT.is_symlink() else DATA) / "text-index.json"
+# The other ledgers that describe the private corpus rather than the papers live beside it: the
+# identification of every PDF (original file names included), the open-access fetch log, failed
+# fetches, and PDFs not yet identified.
+CORPUS = TEXT_INDEX.parent
+INGEST = CORPUS / "ingest.json"
+FETCHED_FILES = CORPUS / "fetched-files.json"
+FETCH_ATTEMPTS = CORPUS / "fetch-attempts.json"
+UNIDENTIFIED = CORPUS / "unidentified.json"
 PAPERS = DATA / "papers"
 SCREENING = DATA / "screening.jsonl"  # one screening verdict per DOI; see load_screening()
 
@@ -26,7 +34,7 @@ SCREENING = DATA / "screening.jsonl"  # one screening verdict per DOI; see load_
 def website_repo() -> Path | None:
     """The website repository checkout that receives the compiled site data.
 
-    The archive site lives in that repo (pages/tus-archive) since 2026-09-22; build_site.py writes
+    The archive site lives in that repo (pages/tus-archive); build_site.py writes
     into its public/tus-archive/data/. $TUS_WEBSITE_REPO first, then a clone named `website` beside
     this repo. None if neither holds a package.json.
     """
@@ -40,10 +48,9 @@ def website_repo() -> Path | None:
 # Where build_site.py writes, relative to the website repo. Served at neuroharmonics.com/tus-archive/data/.
 WEBSITE_DATA_REL = Path("public") / "tus-archive" / "data"
 
-# Extracted full text is markdown, produced by MinerU. It was plain .txt from
-# pdftotext until 2026-08-31; see docs/text-extraction.md for why that changed.
-# Pages inside the markdown are still separated by form feeds, so anything that
-# needs "the first three pages" splits on "\f" exactly as it always did.
+# Extracted full text is markdown, produced by MinerU (docs/text-extraction.md).
+# Pages are separated by form feeds, so code that needs the first pages splits
+# on "\f".
 TEXT_SUFFIX = ".md"
 
 
@@ -52,7 +59,27 @@ def text_path(stem: str):
     return TEXT / f"{stem}{TEXT_SUFFIX}"
 
 
-MAILTO = "brad@neuroharmonics.com"  # polite-pool identification for Crossref/OpenAlex
+def name_case(s: str | None) -> str | None:
+    """A name for display. Some publishers register authors in capitals ("CHEN", "XI");
+    those are recased word by word ("Chen", "Chevidikunnan", "Henneman"). Any name with a
+    lower-case letter is left exactly as registered, so "McDonald" or "van der Berg" survive."""
+    if not s or not s.isupper():
+        return s
+    return re.sub(r"[^\W\d_]+", lambda m: m.group(0).capitalize(), s.lower())
+
+
+def display_authors(authors: list[dict] | None) -> list[dict]:
+    """The manifest's author list with all-capital names recased for display. The manifest keeps
+    the names as the publisher registered them."""
+    return [{**a, **{k: name_case(a[k]) for k in ("family", "given", "name") if a.get(k)}}
+            for a in (authors or []) if isinstance(a, dict)]
+
+
+# Contact address sent to Crossref, Europe PMC, PubMed, Unpaywall and OpenAlex for polite-pool
+# identification. Set it in the shell (`export TUS_MAILTO=...`); it is never written into the
+# repository. Unset, Crossref, Europe PMC and PubMed still answer; Unpaywall does not, so
+# acquire.py stops with a message rather than list every paper as paywalled.
+MAILTO = os.environ.get("TUS_MAILTO", "")
 
 # A DOI in running text. Trailing punctuation is stripped separately: a naive greedy
 # match swallows the full stop that ends the sentence, and sometimes a following word.
@@ -69,8 +96,7 @@ def datacite(doi: str) -> dict | None:
     """Title, year, authors and abstract for a DOI registered with DataCite.
 
     arXiv, Zenodo and OSF DOIs are not in Crossref, so a Crossref lookup returns
-    nothing and the paper loses its authors: 2025anon was filed that way. DataCite
-    is key-free. Returns None on any failure; the callers already treat a missing
+    nothing and the paper loses its authors. DataCite is key-free. Returns None on any failure; the callers already treat a missing
     record as "not found" and try elsewhere.
     """
     import httpx
@@ -121,8 +147,7 @@ def clean_doi(raw: str) -> str | None:
     # Typographic dashes where a DOI can only contain an ASCII hyphen. Publishers
     # and PDF extraction both introduce them: one candidate arrived as
     # "10.3969/j.issn.1672\u20436731.2022.04.006" with U+2043 HYPHEN BULLET, which
-    # resolves nowhere and matched nothing. Dashes have now caused three separate
-    # failures here -- a scope pattern, a cover-title comparison, and this.
+    # resolves nowhere and matched nothing.
     d = d.translate(DASHES)
     d = d.rstrip(").,;:'\"]}>")           # sentence punctuation swallowed by the match
     d = re.sub(r"\s+", "", d)              # line-wrap inside the suffix
@@ -195,12 +220,9 @@ def paper_stem(year, surname: str | None, title: str | None) -> str:
     Year first, so a directory listing sorts chronologically -- which is how this
     corpus is actually read.
 
-    This is deliberately the ONLY place the convention is written. It used to be
-    spelled out twice, in rename.py for in-scope papers and organise_files.py for
-    out-of-scope ones, and the two drifted: 18 files reached library/_out_of_scope
-    named "Unknown_" because only one of the copies knew how to fall back to the
-    Crossref cache for an author. Two copies of a naming rule is two conventions
-    wearing one name.
+    This is the only place the convention is written; rename.py, organise_files.py
+    and prep_folder.py all call it, so in-scope and out-of-scope files cannot
+    drift apart.
 
     Underscore separates the fields and never appears inside one: surname_slug
     collapses "Butts-Pauly" to "buttspauly" and compact_title strips punctuation,
@@ -248,8 +270,7 @@ def assign_citekeys(groups: dict[str, list[str]], released: dict[str, str],
     one first. A newcomer takes its bare base when alone, else the first free letter in DOI order.
 
     Every released key is reserved, even after its paper is excluded or merged, and a suffix that
-    spells another group's base is skipped: the eighth 2026 Chen paper had taken 2026cheng from a
-    released Cheng paper."""
+    spells another group's base is skipped (a 2026 Chen paper must not take 2026cheng)."""
     bases = set(groups)
     citekey: dict[str, str] = {}
     taken: set[str] = set(released.values())
@@ -292,13 +313,46 @@ def assign_citekeys(groups: dict[str, list[str]], released: dict[str, str],
     return citekey
 
 
+# --- language of the full text (E10) -----------------------------------------
+# Function words common in each language. A garbled English extraction (letters spaced out,
+# words run together) scores low on every list and so stays English: only a text where another
+# language clearly wins, or where non-Latin script dominates, is judged not English.
+_STOPWORDS = {
+    "en": "the and of was were with that this from which are have been these those than".split(),
+    "de": "der die das und nicht mit von den dem des ist wurde wurden eine einer bei auch sich".split(),
+    "es": "el la los las del que y por para con una como fue se al sus".split(),
+    "fr": "le les des et une dans par pour sur est sont au aux du avec".split(),
+    "pt": "os as do da dos das que para com uma não foi pelo pela".split(),
+    "it": "il lo gli della delle degli che per con una sono è nel nella".split(),
+    "hu": "és hogy nem az egy volt mint vagy csak meg".split(),
+}
+
+
+# PubMed's mark for an article not written in English: the English title is a translation and is
+# printed in square brackets ("[Effects of transcranial magneto-acoustic ...]"). It is the only
+# language signal the sweep carries before a PDF exists, so it lets E10 act before a fetch.
+TRANSLATED_TITLE = re.compile(r"^\s*\[.+\]\.?\s*$", re.S)
+
+
+def text_language(text: str) -> str:
+    """'en', a two-letter code for another Latin-script language, or 'non-latin'. Used for E10.
+    Calibrated on the held corpus so that badly extracted English text passes."""
+    letters = sum(c.isalpha() for c in text) or 1
+    nonlatin = sum(1 for c in text if c.isalpha()
+                   and not ("a" <= c.lower() <= "z" or "\u00c0" <= c <= "\u024f")) / letters
+    if nonlatin > 0.3:
+        return "non-latin"
+    words = re.findall(r"[^\W\d_]+", text.lower())
+    n = len(words) or 1
+    share = {k: sum(w in set(v) for w in words) / n for k, v in _STOPWORDS.items()}
+    best = max((k for k in share if k != "en"), key=share.get)
+    return best if share[best] > 0.04 and share[best] > 2 * share["en"] else "en"
+
+
 # --- conference output -------------------------------------------------------
-# All conference output is out (E8), for a clean boundary.
-# Abstracts were already out under E8; this extends it to full proceedings papers,
-# which were being split by accident -- 13 marked relevant against 161 excluded,
-# and a 2004 IEMBS paper excluded by hand the same day another EMBC paper was
-# included. A boundary that needs judgement gets applied inconsistently, so this
-# is deterministic.
+# All conference output is out (E8), abstracts and full proceedings papers alike.
+# A boundary that needs judgement is applied inconsistently, so this one is
+# applied in code.
 
 # IEEE conference series. IEEE also publishes journals (TBME, TUFFC, TMI) under
 # the same 10.1109 prefix, so the series name is what distinguishes them.
@@ -307,7 +361,11 @@ _CONF_DOI = re.compile(
     r"|^10\.1145/"          # ACM
     r"|^10\.1115/(dmd|imece|detc|sbc|ipack|icone)"  # ASME conference series; ASME journals are 10.1115/1.*
     r"|^10\.1117/12\."      # SPIE proceedings; SPIE JOURNALS are 10.1117/1.*
-    r"|^10\.32470/ccn",      # CCN
+    r"|^10\.32470/ccn"      # CCN
+    # Experimental Biology meeting abstracts, published as supplements to Physiology and
+    # (before 2023) the FASEB Journal: 10.1152/physiol.2024.39.S1.1940, 10.1096/fasebj.2020.34.s1.04362.
+    r"|^10\.1152/physiol\.\d{4}\.\d+\.s1\."
+    r"|^10\.1096/fasebj\.\d{4}\.\d+\.s1\.",
     re.I)
 
 _CONF_VENUE = re.compile(
@@ -317,7 +375,7 @@ _CONF_VENUE = re.compile(
 
 # Venues whose names contain a conference word but are ordinary journals. Without
 # this, "Proceedings of the National Academy of Sciences" reads as a conference
-# and four PNAS papers are thrown out -- which a first pass at this did.
+# and PNAS papers are thrown out.
 _NOT_CONF_VENUE = re.compile(r"national academy of sciences|neurophotonics", re.I)
 
 

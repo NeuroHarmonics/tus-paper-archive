@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2022cheng",
  "doi": "10.1016/j.brs.2021.12.005",
  "model_system": [
@@ -199,6 +199,93 @@
      }
     }
    }
+  },
+  {
+   "label": "ultrasound transducer moved 5 mm away from the imaging FOV / EEG recording site (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "5 mm away from the imaging FOV / EEG recording site"
+   },
+   "device": {
+    "family": "olympus_panametrics",
+    "manufacturer": "Olympus NDT",
+    "model": "PI35-2-R0.50"
+   },
+   "fundamental_frequency_khz": 30000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": [
+     2.17,
+     4.46
+    ]
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "not_reported",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 60,
+    "protocol_description": "As a control, the ultrasound transducer was moved 5 mm away from the imaging FOV (calcium imaging) or from the EEG recording site; the calcium-transient suppression and the EEG signal variation disappeared. No separate ultrasound parameters are stated for this control."
+   },
+   "derived": {
+    "checks": [
+     "f0_out_of_range"
+    ],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "free_field.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -223,7 +310,13 @@
    "exposures[1].device.manufacturer": "To accommodate the ultrasound transducer (PI35-2-R0.50, Olympus NDT), we employed a water-dipping objective lens (Nikon 16x NA 0.8) with a large access angle.",
    "exposures[1].device.model": "To accommodate the ultrasound transducer (PI35-2-R0.50, Olympus NDT), we employed a water-dipping objective lens (Nikon 16x NA 0.8) with a large access angle.",
    "exposures[0].device.manufacturer": "The dual-modality system involves the combination of a twophoton laser scanning fluorescence microscope and a highfrequency focused ultrasound transducer (Fig. 1a). To accommodate the ultrasound transducer (PI35-2-R0.50, Olympus NDT), we employed a water-dipping objective lens (Nikon 16x NA 0.8) with a large access angle.",
-   "exposures[0].device.model": "The dual-modality system involves the combination of a twophoton laser scanning fluorescence microscope and a highfrequency focused ultrasound transducer (Fig. 1a). To accommodate the ultrasound transducer (PI35-2-R0.50, Olympus NDT), we employed a water-dipping objective lens (Nikon 16x NA 0.8) with a large access angle."
+   "exposures[0].device.model": "The dual-modality system involves the combination of a twophoton laser scanning fluorescence microscope and a highfrequency focused ultrasound transducer (Fig. 1a). To accommodate the ultrasound transducer (PI35-2-R0.50, Olympus NDT), we employed a water-dipping objective lens (Nikon 16x NA 0.8) with a large access angle.",
+   "exposures[2].device.family": "The dual-modality system involves the combination of a twophoton laser scanning fluorescence microscope and a highfrequency focused ultrasound transducer (Fig. 1a). To accommodate the ultrasound transducer (PI35-2-R0.50, Olympus NDT), we employed a water-dipping objective lens (Nikon 16x NA 0.8) with a large access angle.",
+   "exposures[2].device.manufacturer": "The dual-modality system involves the combination of a twophoton laser scanning fluorescence microscope and a highfrequency focused ultrasound transducer (Fig. 1a). To accommodate the ultrasound transducer (PI35-2-R0.50, Olympus NDT), we employed a water-dipping objective lens (Nikon 16x NA 0.8) with a large access angle.",
+   "exposures[2].device.model": "The dual-modality system involves the combination of a twophoton laser scanning fluorescence microscope and a highfrequency focused ultrasound transducer (Fig. 1a). To accommodate the ultrasound transducer (PI35-2-R0.50, Olympus NDT), we employed a water-dipping objective lens (Nikon 16x NA 0.8) with a large access angle.",
+   "exposures[2].fundamental_frequency_khz": "First, we employed the dual-modality system to observe the neuronal response to the 30 MHz continuous wave (CW) ultrasound in the visual cortex of awake mice expressing GCaMP6s.",
+   "exposures[2].free_field.ispta_w_cm2": "The employed ultrasound intensity $( \\mathrm { I } _ { \\mathsf { s p t a } } ; 2 . 1 7 - 4 . 4 6 \\mathrm { W } / \\mathrm { c m } ^ { 2 } , \\mathrm { C W } )$ in this study was a bit higher than the common medical ultrasound imaging intensity.",
+   "exposures[2].timing.sonication_duration_s": "In the next 60 s, the ultrasound was on (modulation)."
   },
   "flags": [
    {
@@ -249,6 +342,14 @@
    {
     "field": "sham_type",
     "reason": "No sham condition is described; the closest control is moving the ultrasound transducer 5 mm away from the imaging/recording site, coded as 'other'."
+   },
+   {
+    "field": "exposures[2]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[2].target",
+    "reason": "Anatomical location of the displaced focus is not stated; recorded only as 5 mm from the imaging/recording site, target id other."
    }
   ],
   "human_edited": false,
@@ -283,14 +384,34 @@
    "exposures[1].timing.pulse_duration_ms": "agree",
    "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[1].timing.duty_cycle_pct": "agree",
-   "exposures[1].timing.sonication_duration_s": "agree"
+   "exposures[1].timing.sonication_duration_s": "agree",
+   "exposures[2].fundamental_frequency_khz": "disagree",
+   "exposures[2].free_field.pressure_kpa": "agree",
+   "exposures[2].free_field.isppa_w_cm2": "agree",
+   "exposures[2].free_field.ispta_w_cm2": "disagree",
+   "exposures[2].in_situ.pressure_kpa": "agree",
+   "exposures[2].in_situ.isppa_w_cm2": "agree",
+   "exposures[2].in_situ.ispta_w_cm2": "agree",
+   "exposures[2].unspecified_domain.pressure_kpa": "agree",
+   "exposures[2].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[2].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[2].timing.pulse_duration_ms": "disagree",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "disagree",
+   "exposures[2].timing.duty_cycle_pct": "disagree",
+   "exposures[2].timing.sonication_duration_s": "disagree"
   },
   "tiebreak": {
    "n_subjects": "second",
    "exposures[0].fundamental_frequency_khz": "first",
    "exposures[0].free_field.ispta_w_cm2": "both_defensible",
    "exposures[0].unspecified_domain.ispta_w_cm2": "both_defensible",
-   "exposures[0].timing.duty_cycle_pct": "both_defensible"
+   "exposures[0].timing.duty_cycle_pct": "both_defensible",
+   "exposures[2].fundamental_frequency_khz": "second",
+   "exposures[2].free_field.ispta_w_cm2": "second",
+   "exposures[2].timing.pulse_duration_ms": "second",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "second",
+   "exposures[2].timing.duty_cycle_pct": "second",
+   "exposures[2].timing.sonication_duration_s": "second"
   }
  }
 }

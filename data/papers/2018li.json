@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2018li",
  "doi": "10.1109/tuffc.2018.2847252",
  "model_system": [
@@ -109,6 +109,83 @@
      }
     }
    }
+  },
+  {
+   "label": "Target B: reference target about 3 mm lateral to Target A (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "target B, located about 3 mm lateral to target A, a reference target that may not be sensitive to ultrasound stimulus"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 5000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": 930,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": 0.123
+   },
+   "timing": {
+    "waveform": "continuous",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 0.013,
+    "protocol_description": "Target B was a reference target about 3 mm lateral to target A that may not be sensitive to ultrasound stimulus; stimulation was applied alternately to targets A and B with the same acoustic waveform (Fig. 4b: pulse duration 13 ms, stimulus interval 3 s)."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "unspecified_domain.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -122,7 +199,11 @@
    "exposures[0].fundamental_frequency_khz": "A 128 channel linear array-based ultrasound system with 5-MHz center frequency is proposed for imageguided neuromodulation.",
    "exposures[0].unspecified_domain.pressure_kpa": "The acoustic pressure $( P _ { 0 } )$ was about 930 kPa, the pulse duration $( T _ { 1 } )$ was 13 ms, and the stimulus interval (T<sub>2</sub>) was 3 s.",
    "exposures[0].unspecified_domain.ispta_w_cm2": "The spatial peak temporal average intensity $( I _ { \\mathrm { s p t a } } )$ was about 123 mW/cm<sup>2</sup>.",
-   "exposures[0].timing.sonication_duration_s": "The acoustic pressure $( P _ { 0 } )$ was about 930 kPa, the pulse duration $( T _ { 1 } )$ was 13 ms, and the stimulus interval (T<sub>2</sub>) was 3 s."
+   "exposures[0].timing.sonication_duration_s": "The acoustic pressure $( P _ { 0 } )$ was about 930 kPa, the pulse duration $( T _ { 1 } )$ was 13 ms, and the stimulus interval (T<sub>2</sub>) was 3 s.",
+   "exposures[1].fundamental_frequency_khz": "A 128 channel linear array-based ultrasound system with 5-MHz center frequency is proposed for imageguided neuromodulation.",
+   "exposures[1].unspecified_domain.pressure_kpa": "The acoustic pressure $( P _ { 0 } )$ was about 930 kPa, the pulse duration $( T _ { 1 } )$ was 13 ms, and the stimulus interval (T<sub>2</sub>) was 3 s.",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "The spatial peak temporal average intensity $( I _ { \\mathrm { s p t a } } )$ was about 123 mW/cm<sup>2</sup>.",
+   "exposures[1].timing.sonication_duration_s": "The acoustic pressure $( P _ { 0 } )$ was about 930 kPa, the pulse duration $( T _ { 1 } )$ was 13 ms, and the stimulus interval (T<sub>2</sub>) was 3 s."
   },
   "flags": [
    {
@@ -136,6 +217,14 @@
    {
     "field": "exposures[0].timing.waveform",
     "reason": "Classified as 'continuous' because the paper describes a single uninterrupted 13 ms pulse (T1) repeated every 3 s (T2, stimulus interval), with no internal pulse-repetition structure described within the 13 ms burst; however this interpretation could not be independently corroborated with additional waveform detail."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].unspecified_domain.pressure_kpa",
+    "reason": "The 930 kPa and 123 mW/cm2 values are stated for the stimulus waveform used for brain neuromodulation in the study, not separately for target B."
    }
   ],
   "human_edited": false,
@@ -156,7 +245,21 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   }
  }
 }

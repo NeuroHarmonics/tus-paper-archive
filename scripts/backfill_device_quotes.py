@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Give every stated device a source sentence.
 
-The extractor was told to quote numbers, not device strings, so the paper page showed the maker
-and model with no "source" link (review of 2026-09-22, on the Blatek transducers). This finds the
-sentence in the paper's text that names the manufacturer, or failing that the model, and stores
-it under `exposures[i].device.manufacturer` (or `.model`) in `provenance.source_quotes`. The
-sentence is lifted verbatim from the text, so `derive.py` marks it quote-verified.
+The extractor quotes numbers, not device strings, so the maker and model have no source sentence.
+This finds the sentence in the paper's text that names the manufacturer, or failing that the
+model, and stores it under `exposures[i].device.manufacturer` (or `.model`) in
+`provenance.source_quotes`. The sentence is lifted verbatim from the text, so `derive.py` marks
+it quote-verified.
 
 Search key: the first word of the manufacturer string with four or more letters that is not a
 generic word (Inc, Ltd, Co, Corporation, Industries, Instruments ...), then the model string's

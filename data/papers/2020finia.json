@@ -1,0 +1,202 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2020finia",
+ "doi": "10.31234/osf.io/qgx5d",
+ "model_system": [
+  "human_healthy"
+ ],
+ "species": "human",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": 14,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": true,
+ "blinding": "single",
+ "sham_type": [
+  "sound_only"
+ ],
+ "auditory_control": [
+  "masking_sound"
+ ],
+ "readouts": [
+  "eeg_meg",
+  "autonomic_physiology",
+  "behaviour",
+  "clinical_scale"
+ ],
+ "readout_other": "EEG ERPs and spectral perturbations; heart rate variability; modified Eriksen flanker task with emotional face distractors; PANAS",
+ "readout_timing": "both",
+ "anaesthesia": null,
+ "direction_of_effect": "mixed_or_unclear",
+ "direction_notes": "tFUS to aIns/fO enhanced early ERP components and delta/beta activity, reduced the HRV fear response, emotional-distractor interference and post-error slowing relative to sham; no group effect on PANAS.",
+ "adverse_events": "not_reported",
+ "safety_notes": null,
+ "exposures": [
+  {
+   "label": "tFUS to right aIns/fO during flanker task",
+   "target": {
+    "terms": [
+     "anterior_insula",
+     "inferior_frontal_gyrus"
+    ],
+    "label": "right anterior insula/frontal operculum (aIns/fO)"
+   },
+   "device": {
+    "family": "blatek",
+    "manufacturer": "Blatek, Inc.",
+    "model": "broadband, single element transducer"
+   },
+   "fundamental_frequency_khz": 1000,
+   "free_field": {
+    "pressure_kpa": 1000,
+    "isppa_w_cm2": 20.4,
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 0.024,
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": 24,
+    "sonication_duration_s": 0.5,
+    "protocol_description": "A 500 ms stimulation (TBD 24 us, PRF 1 kHz, stated duty cycle 24%) was delivered on every trial, beginning 28 ms before distractor onset, with an inter-stimulus interval of at least 2800 ms; 420 main trials in four blocks."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 2.4,
+    "duty_cycle_mismatch": true
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "Statistics\tfrom\tnon-parametric\tFriedman’s\ttest\tperformed\tacross\tneutral\tcongruent,\tfear\tcongruent,\tneutral\tincongruent\tand fear\tincongruent\ttrials,\twith\tthree\tdegrees\tof\tfreedom\tfor\tall\ttests,\tboth\tgroups\tn\t=\t14.",
+   "exposures[0].fundamental_frequency_khz": "carrier\t frequency\t of\t 1\t MHz",
+   "exposures[0].timing.pulse_duration_ms": "Each\t stimulus\t period\t (duration)\t was\t 500ms,\t and consisted\tof\ta\ttone\tburst\tduration\t(TBD)\tof\t24\tμs,\ta\tpulse\trepetition\tfrequency\t(PRF)\tor\t1\tkHz,\tmaking\ta\tduty\tcycle\tof\t24% (Figure\t S6C)",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "Each\t stimulus\t period\t (duration)\t was\t 500ms,\t and consisted\tof\ta\ttone\tburst\tduration\t(TBD)\tof\t24\tμs,\ta\tpulse\trepetition\tfrequency\t(PRF)\tor\t1\tkHz,\tmaking\ta\tduty\tcycle\tof\t24% (Figure\t S6C)",
+   "exposures[0].timing.duty_cycle_pct": "Each\t stimulus\t period\t (duration)\t was\t 500ms,\t and consisted\tof\ta\ttone\tburst\tduration\t(TBD)\tof\t24\tμs,\ta\tpulse\trepetition\tfrequency\t(PRF)\tor\t1\tkHz,\tmaking\ta\tduty\tcycle\tof\t24% (Figure\t S6C)",
+   "exposures[0].timing.sonication_duration_s": "Each\t stimulus\t period\t (duration)\t was\t 500ms,\t and consisted\tof\ta\ttone\tburst\tduration\t(TBD)\tof\t24\tμs,\ta\tpulse\trepetition\tfrequency\t(PRF)\tor\t1\tkHz,\tmaking\ta\tduty\tcycle\tof\t24% (Figure\t S6C)",
+   "exposures[0].free_field.pressure_kpa": "Water\ttank\tmeasurements\tindicated\ta max\tpressure\tof\t1.0\tMPa\tand\tspatial\tpeak\tpulse\taverage\tintensity\t(I<sub>sppa</sub>)\tof\t20.4\tW/cm2 at\tthe\tfocus",
+   "exposures[0].free_field.isppa_w_cm2": "Water\ttank\tmeasurements\tindicated\ta max\tpressure\tof\t1.0\tMPa\tand\tspatial\tpeak\tpulse\taverage\tintensity\t(I<sub>sppa</sub>)\tof\t20.4\tW/cm2 at\tthe\tfocus",
+   "exposures[0].device.family": "A\t broadband,\t single\t element\t transducer\t (Blatek,\t Inc.)",
+   "exposures[0].device.manufacturer": "A\t broadband,\t single\t element\t transducer\t (Blatek,\t Inc.)"
+  },
+  "flags": [
+   {
+    "field": "exposures[0].timing.duty_cycle_pct",
+    "reason": "stated duty cycle 24% is inconsistent with TBD 24 us at PRF 1 kHz (which would be 2.4%); both recorded as written"
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "24 us converted to 0.024 ms as stated; possible typo for 240 us given the 24% duty cycle"
+   },
+   {
+    "field": "sham_type",
+    "reason": "sham: transducer placed on head with headphone sound emulating the pulses; the paper does not say the transducer was unpowered"
+   },
+   {
+    "field": "n_subjects",
+    "reason": "28 recruited (14 active, 14 sham); HRV and mood analyses exclude one or two subjects"
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "disagree",
+   "n_sessions_per_subject": "disagree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "n_subjects": "second",
+   "n_sessions_per_subject": "both_defensible"
+  }
+ }
+}

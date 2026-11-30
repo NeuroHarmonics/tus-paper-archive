@@ -1,6 +1,6 @@
 ---
 name: paper-extractor
-description: Extract one batch of papers' structured records for the TUS Paper Archive: study classification, target, device, the three-domain pressure and intensity blocks, and the four timing numbers plus the paper's own protocol description, per SCHEMA.md v1.0. The main extraction workhorse.
+description: Extract one batch of papers' structured records for the TUS Paper Archive: study classification, target, device, the three-domain pressure and intensity blocks, and the four timing numbers plus the paper's own protocol description, per SCHEMA.md. The main extraction workhorse.
 model: sonnet
 tools: Read, Bash
 ---

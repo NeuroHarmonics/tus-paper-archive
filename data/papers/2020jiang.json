@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2020jiang",
  "doi": "10.1038/s41467-020-14706-1",
  "model_system": [
@@ -325,6 +325,94 @@
     "duty_cycle_computed_pct": 0.36,
     "duty_cycle_mismatch": false
    }
+  },
+  {
+   "label": "FOC stimulation of mouse primary auditory cortex (A1), in vivo (active control)",
+   "target": {
+    "terms": [
+     "primary_auditory_cortex"
+    ],
+    "label": "primary auditory cortex (A1)"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "Fiber-Optoacoustic Converter (FOC)"
+   },
+   "fundamental_frequency_khz": [
+    500,
+    5000
+   ],
+   "free_field": {
+    "pressure_kpa": 480,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 0.001,
+    "pulse_repetition_frequency_hz": 3600,
+    "duty_cycle_pct": 0.36,
+    "sonication_duration_s": "not_reported",
+    "protocol_description": "FOC placed over the ipsilateral A1, about 2 mm from the S1 recording site, as a spatial-confinement control; no neural response was detected in S1."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.sonication_duration_s"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "first",
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "first",
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "first",
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 0.36,
+    "duty_cycle_mismatch": false
+   }
   }
  ],
  "provenance": {
@@ -352,7 +440,12 @@
    "exposures[2].timing.duty_cycle_pct": "Second, the FOC generates 1-μs pulsed acoustic waves repeated at 3.6 kHz. The duty cycle of this acoustic wave is about 0.36%.",
    "exposures[0].timing.sonication_duration_s": "To identify the threshold for FOC-induced neural activation, we varied the stimulation duration to 100, 50, and 20 ms. The FOC successfully produced neural activation with 100 and 50 ms stimulation, but not with 20 ms stimulation (Fig. 2c).",
    "exposures[1].timing.sonication_duration_s": "Laser pulse trains with 200 ms and 50 ms duration were delivered to the FOC, and neural activities were recorded with a tungsten electrode.",
-   "exposures[2].timing.sonication_duration_s": "A laser pulse train over a period of 200 ms was delivered to the FOC, while the muscle potential was recorded simultaneously."
+   "exposures[2].timing.sonication_duration_s": "A laser pulse train over a period of 200 ms was delivered to the FOC, while the muscle potential was recorded simultaneously.",
+   "exposures[3].fundamental_frequency_khz": "The radiofrequency spectrum shows that the generated acoustic wave is in the ultrasound frequency ranging from 0.5 to 5 MHz, with multiple peaks between 1 and 5 MHz (Fig. 1d).",
+   "exposures[3].free_field.pressure_kpa": "The maximum acoustic pressure is measured to be 0.48 MPa using a needle hydrophone.",
+   "exposures[3].timing.pulse_duration_ms": "Second, the FOC generates 1-μs pulsed acoustic waves repeated at 3.6 kHz. The duty cycle of this acoustic wave is about 0.36%.",
+   "exposures[3].timing.pulse_repetition_frequency_hz": "Second, the FOC generates 1-μs pulsed acoustic waves repeated at 3.6 kHz. The duty cycle of this acoustic wave is about 0.36%.",
+   "exposures[3].timing.duty_cycle_pct": "Second, the FOC generates 1-μs pulsed acoustic waves repeated at 3.6 kHz. The duty cycle of this acoustic wave is about 0.36%."
   },
   "flags": [
    {
@@ -374,6 +467,10 @@
    {
     "field": "auditory_control",
     "reason": "Paper tests for (and rules out) an indirect auditory/cochlear pathway by recording contralateral A1 responses, but does not implement a masking-sound or similar auditory control procedure; mapped to 'other'."
+   },
+   {
+    "field": "exposures[3]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
    }
   ],
   "human_edited": false,
@@ -422,7 +519,21 @@
    "exposures[2].timing.pulse_duration_ms": "agree",
    "exposures[2].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[2].timing.duty_cycle_pct": "agree",
-   "exposures[2].timing.sonication_duration_s": "agree"
+   "exposures[2].timing.sonication_duration_s": "agree",
+   "exposures[3].fundamental_frequency_khz": "agree",
+   "exposures[3].free_field.pressure_kpa": "agree",
+   "exposures[3].free_field.isppa_w_cm2": "agree",
+   "exposures[3].free_field.ispta_w_cm2": "agree",
+   "exposures[3].in_situ.pressure_kpa": "agree",
+   "exposures[3].in_situ.isppa_w_cm2": "agree",
+   "exposures[3].in_situ.ispta_w_cm2": "agree",
+   "exposures[3].unspecified_domain.pressure_kpa": "agree",
+   "exposures[3].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[3].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[3].timing.pulse_duration_ms": "disagree",
+   "exposures[3].timing.pulse_repetition_frequency_hz": "disagree",
+   "exposures[3].timing.duty_cycle_pct": "disagree",
+   "exposures[3].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "n_subjects": "first",
@@ -432,7 +543,10 @@
    "exposures[0].in_situ.isppa_w_cm2": "second",
    "exposures[0].in_situ.ispta_w_cm2": "second",
    "exposures[1].fundamental_frequency_khz": "both_defensible",
-   "exposures[2].fundamental_frequency_khz": "both_defensible"
+   "exposures[2].fundamental_frequency_khz": "both_defensible",
+   "exposures[3].timing.pulse_duration_ms": "first",
+   "exposures[3].timing.pulse_repetition_frequency_hz": "first",
+   "exposures[3].timing.duty_cycle_pct": "first"
   }
  }
 }

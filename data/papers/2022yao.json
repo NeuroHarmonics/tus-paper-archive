@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2022yao",
  "doi": "10.1109/tnsre.2022.3199813",
  "model_system": [
@@ -141,6 +141,115 @@
     },
     "pulse_duration_implied_ms": 0.5
    }
+  },
+  {
+   "label": "TUS close to the ear, Sham-1 groups (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "close to the ear, not passing through the brain tissue"
+   },
+   "device": {
+    "family": "olympus_panametrics",
+    "manufacturer": "Olympus, USA",
+    "model": "V323-SU"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": 500,
+    "isppa_w_cm2": 8.3,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "not_reported",
+    "pulse_duration_ms": 50,
+    "pulse_repetition_frequency_hz": 1,
+    "duty_cycle_pct": 5,
+    "sonication_duration_s": 900,
+    "protocol_description": "Sham-1 groups (deafened rats, groups 5 and 6): TUS for 15 min before (Pre) or after (The) nitroglycerin, with ultrasound applied close to the ear and not passing through the brain tissue. Other parameters are not stated for this condition."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "unspecified_domain.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "unspecified_domain.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 5.0,
+    "duty_cycle_mismatch": false
+   }
   }
  ],
  "provenance": {
@@ -159,7 +268,16 @@
    "exposures[0].unspecified_domain.isppa_w_cm2": "The peak-to-peak pressure of ultrasound was 0.5 MPa and the corresponding spatial peak and pulse-average intensity $\\mathrm { ( I _ { s p p a } ) }$ values were 8.3 W/cm<sup>2</sup>.",
    "exposures[0].device.manufacturer": "The ultrasound transducer (V323-SU, Olympus, USA) was connected to the rat skull using a conical coupling cone filled with ultrasound coupling gel.",
    "exposures[0].device.model": "The ultrasound transducer (V323-SU, Olympus, USA) was connected to the rat skull using a conical coupling cone filled with ultrasound coupling gel.",
-   "n_sessions_per_subject": "In Group 3, seven rats underwent TUS for 15 min, followed by subcutaneous injection of nitroglycerin [TUS (Pre) group], and the ultrasound wave entered the brain tissue directly above the skull."
+   "n_sessions_per_subject": "In Group 3, seven rats underwent TUS for 15 min, followed by subcutaneous injection of nitroglycerin [TUS (Pre) group], and the ultrasound wave entered the brain tissue directly above the skull.",
+   "exposures[1].timing.sonication_duration_s": "In Group 5, seven rats used for preparing deafness models underwent TUS for 15 min, followed by subcutaneous injection of nitroglycerin [TUS (Pre)-Sham group-1].",
+   "exposures[1].device.manufacturer": "The ultrasound transducer (V323-SU, Olympus, USA) was connected to the rat skull using a conical coupling cone filled with ultrasound coupling gel.",
+   "exposures[1].device.model": "The ultrasound transducer (V323-SU, Olympus, USA) was connected to the rat skull using a conical coupling cone filled with ultrasound coupling gel.",
+   "exposures[1].fundamental_frequency_khz": "In this study, the ultrasound parameters were FF: 500 kHz, SD:15 min, PRF: 1 Hz, DC: 5%, $\\mathrm { I _ { s p p a } } \\colon 8 . 3 ~ \\mathrm { W / c m } ^ { 2 }$ .",
+   "exposures[1].unspecified_domain.pressure_kpa": "The peak-to-peak pressure of ultrasound was 0.5 MPa and the corresponding spatial peak and pulse-average intensity $\\mathrm { ( I _ { s p p a } ) }$ values were 8.3 W/cm<sup>2</sup>.",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "The peak-to-peak pressure of ultrasound was 0.5 MPa and the corresponding spatial peak and pulse-average intensity $\\mathrm { ( I _ { s p p a } ) }$ values were 8.3 W/cm<sup>2</sup>.",
+   "exposures[1].timing.pulse_duration_ms": "In our study, the maximum ultrasound intensity $\\mathrm { ( I _ { s p p a } ) }$ was $8 . 3 ~ \\mathrm { W / c m ^ { 2 } }$ , and the maximum stimulation duration was 0.05 s.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "In this study, the ultrasound parameters were FF: 500 kHz, SD:15 min, PRF: 1 Hz, DC: 5%, $\\mathrm { I _ { s p p a } } \\colon 8 . 3 ~ \\mathrm { W / c m } ^ { 2 }$ .",
+   "exposures[1].timing.duty_cycle_pct": "In this study, the ultrasound parameters were FF: 500 kHz, SD:15 min, PRF: 1 Hz, DC: 5%, $\\mathrm { I _ { s p p a } } \\colon 8 . 3 ~ \\mathrm { W / c m } ^ { 2 }$ ."
   },
   "flags": [
    {
@@ -193,6 +311,14 @@
    {
     "field": "exposures[0].target",
     "reason": "Paper states the whole brain was stimulated with no specific target."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].target",
+    "reason": "Control site described only as ultrasound applied close to the ear that did not pass through brain tissue: Ultrasound waves were applied close to the ear but did not pass through the brain tissue in groups 5 and 6."
    }
   ],
   "human_edited": false,
@@ -213,12 +339,32 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "disagree"
+   "exposures[0].timing.sonication_duration_s": "disagree",
+   "exposures[1].fundamental_frequency_khz": "disagree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "disagree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "disagree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "disagree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "disagree",
+   "exposures[1].timing.duty_cycle_pct": "disagree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "n_subjects": "second",
    "n_sessions_per_subject": "second",
-   "exposures[0].timing.sonication_duration_s": "second"
+   "exposures[0].timing.sonication_duration_s": "second",
+   "exposures[1].fundamental_frequency_khz": "second",
+   "exposures[1].unspecified_domain.pressure_kpa": "second",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "second",
+   "exposures[1].timing.pulse_duration_ms": "second",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "second",
+   "exposures[1].timing.duty_cycle_pct": "second"
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2026kosnoffa",
  "doi": "10.1109/tnsre.2026.3720609",
  "model_system": [
@@ -150,6 +150,111 @@
      }
     }
    }
+  },
+  {
+   "label": "Right prefrontal cortex spatial sham, PRF 30 Hz and 3000 Hz at 30% DC (active control)",
+   "target": {
+    "terms": [
+     "prefrontal_cortex"
+    ],
+    "label": "right prefrontal cortex (rPFC)"
+   },
+   "device": {
+    "family": "blatek",
+    "manufacturer": "Blatek Industries Inc., Boalsburg, PA, USA",
+    "model": "single-element focused transducer (1.5 inch focal length, 1 inch aperture diameter, 0.75 inch radius of curvature)"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": 672,
+    "isppa_w_cm2": 3.63,
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": [
+     30,
+     3000
+    ],
+    "duty_cycle_pct": 30,
+    "sonication_duration_s": 0.5,
+    "protocol_description": "Two shams with the transducer placed above the right prefrontal cortex (rPFC), at 30 Hz PRF with 30% DC and 3000 Hz PRF with 30% DC; same 500 ms pulse train time-locked to the cue as for the motor-targeted conditions."
+   },
+   "derived": {
+    "checks": [
+     "intensity_pressure_inconsistent_free_field"
+    ],
+    "not_reported": [
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -169,7 +274,15 @@
    "exposures[0].in_situ.isppa_w_cm2": "<table><tr><td>Subject ID</td><td>Isppatc (W/cm2)</td><td> $\\mathrm { M I } _ { \\mathrm { t c } }$ </td></tr><tr><td>1</td><td>0.079</td><td>0.070</td></tr><tr><td>2</td><td>0.125</td><td>0.088</td></tr><tr><td>3</td><td>0.278</td><td>0.132</td></tr><tr><td>4</td><td>0.203</td><td>0.112</td></tr><tr><td>5</td><td>0.158</td><td>0.099</td></tr><tr><td>6</td><td>0.166</td><td>0.102</td></tr><tr><td>7</td><td>0.115</td><td>0.085</td></tr><tr><td>8</td><td>0.151</td><td>0.097</td></tr><tr><td>9</td><td>0.158</td><td>0.099</td></tr><tr><td>10</td><td>0.154</td><td>0.098</td></tr><tr><td>11</td><td>0.089</td><td>0.075</td></tr><tr><td>12</td><td>0.062</td><td>0.062</td></tr><tr><td>13</td><td>0.230</td><td>0.120</td></tr><tr><td>14</td><td>0.212</td><td>0.115</td></tr><tr><td>15</td><td>0.128</td><td>0.089</td></tr><tr><td>16</td><td>0.219</td><td>0.117</td></tr><tr><td>17</td><td>0.050</td><td>0.056</td></tr><tr><td>18</td><td>0.166</td><td>0.102</td></tr></table>",
    "exposures[0].device.manufacturer": "A single-element focused ultrasound transducer was used in this study (1.5 inch focal length, 1 inch acoustic aperture diameter, 0.75 inch radius of curvature; Blatek Industries Inc., Boalsburg, PA, USA).",
    "exposures[0].device.model": "A single-element focused ultrasound transducer was used in this study (1.5 inch focal length, 1 inch acoustic aperture diameter, 0.75 inch radius of curvature; Blatek Industries Inc., Boalsburg, PA, USA).",
-   "n_sessions_per_subject": "This study consisted of two sessions: a structural MRI session and a tFUS-EEG session."
+   "n_sessions_per_subject": "This study consisted of two sessions: a structural MRI session and a tFUS-EEG session.",
+   "exposures[1].fundamental_frequency_khz": "This pulse train contains repeated pulses of a sinusoidal carrier waveform with frequency 500 kHz for a total of 500 ms sonication duration (SD; Fig. 1).",
+   "exposures[1].timing.sonication_duration_s": "This pulse train contains repeated pulses of a sinusoidal carrier waveform with frequency 500 kHz for a total of 500 ms sonication duration (SD; Fig. 1).",
+   "exposures[1].free_field.pressure_kpa": "The pulse train always had a free water peak-to-peak pressure of 672 kPa, Isppa of $3 . 6 3 ~ \\mathrm { W / c m ^ { 2 } }$ , and mechanical index (MI) of 0.476.",
+   "exposures[1].free_field.isppa_w_cm2": "The pulse train always had a free water peak-to-peak pressure of 672 kPa, Isppa of $3 . 6 3 ~ \\mathrm { W / c m ^ { 2 } }$ , and mechanical index (MI) of 0.476.",
+   "exposures[1].device.manufacturer": "A single-element focused ultrasound transducer was used in this study (1.5 inch focal length, 1 inch acoustic aperture diameter, 0.75 inch radius of curvature; Blatek Industries Inc., Boalsburg, PA, USA).",
+   "exposures[1].device.model": "A single-element focused ultrasound transducer was used in this study (1.5 inch focal length, 1 inch acoustic aperture diameter, 0.75 inch radius of curvature; Blatek Industries Inc., Boalsburg, PA, USA).",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "The two shams had waveform configurations of 30 Hz PRF with 30% DC and 3000 Hz PRF with 30% DC.",
+   "exposures[1].timing.duty_cycle_pct": "The two shams had waveform configurations of 30 Hz PRF with 30% DC and 3000 Hz PRF with 30% DC."
   },
   "flags": [
    {
@@ -191,6 +304,10 @@
    {
     "field": "n_sessions_per_subject",
     "reason": "Study has an MRI session and one tFUS-EEG session; not recorded as a number."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
    }
   ],
   "human_edited": false,
@@ -211,7 +328,21 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "n_sessions_per_subject": "second"

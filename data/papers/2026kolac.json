@@ -1,0 +1,181 @@
+{
+ "model_system": [
+  "in_vitro_cell"
+ ],
+ "species": "human (Normal Human Astrocytes, Lonza NHA)",
+ "conditions": [
+  "other"
+ ],
+ "condition_other": "LPS-induced neuroinflammation in cultured astrocytes",
+ "n_subjects": "not_reported",
+ "subject_unit": "culture",
+ "n_sessions_per_subject": null,
+ "randomised": null,
+ "blinding": null,
+ "sham_type": [
+  "no_treatment_control"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "histology_molecular",
+  "cellular_imaging"
+ ],
+ "readout_other": "qPCR of mitochondrial dynamics genes; MitoTracker confocal morphology; DCFDA ROS flow cytometry; membrane potential (Muse Mitopotential, rhodamine 123); MTT viability",
+ "readout_timing": "offline",
+ "anaesthesia": null,
+ "direction_of_effect": "mixed_or_unclear",
+ "direction_notes": "LIPUS after LPS increased fusion gene expression, decreased fission genes, ROS and mitochondrial stress genes, strongest at 300 mW/cm2 and 4 h; no neuronal excitation or inhibition was assessed.",
+ "adverse_events": null,
+ "safety_notes": "Cell viability by MTT: co-application of LPS and LIPUS did not affect viability compared with control.",
+ "schema_version": "1.1",
+ "citekey": "2026kolac",
+ "doi": "10.48101/ujms.v131.13678",
+ "exposures": [
+  {
+   "label": "LIPUS on LPS-stimulated normal human astrocytes",
+   "target": {
+    "terms": [
+     "cultured_glia"
+    ],
+    "label": "Normal Human Astrocytes (NHA)"
+   },
+   "device": {
+    "family": "other_manufacturer",
+    "manufacturer": "BTL",
+    "model": "BTL-5710 Sono Simulator"
+   },
+   "fundamental_frequency_khz": 1000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": null,
+    "reported_as": null,
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 100,
+    "duty_cycle_pct": 50,
+    "sonication_duration_s": 900,
+    "protocol_description": "LIPUS at 1 MHz, 50% duty cycle, repetition frequency 100 Hz, applied for 15 min to each well 24 h after LPS addition, at 100, 300 or 500 mW/cm2; mRNA read 4 h later (also 1-24 h in time-course)."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "pulse_duration_implied_ms": 5.0
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-30"
+  },
+  "source_quotes": {
+   "exposures[0].fundamental_frequency_khz": "LIPUS was produced using a therapeutic ultrasound device (BTL-5710 Sono Simulator) with a probe area of 5 cm<sup>2</sup>, operating at 1 MHz, 50% duty cycle, 100–500 mW/cm<sup>2</sup> (32, 33), and a repetition frequency of 100 Hz.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "LIPUS was produced using a therapeutic ultrasound device (BTL-5710 Sono Simulator) with a probe area of 5 cm<sup>2</sup>, operating at 1 MHz, 50% duty cycle, 100–500 mW/cm<sup>2</sup> (32, 33), and a repetition frequency of 100 Hz.",
+   "exposures[0].timing.duty_cycle_pct": "LIPUS was produced using a therapeutic ultrasound device (BTL-5710 Sono Simulator) with a probe area of 5 cm<sup>2</sup>, operating at 1 MHz, 50% duty cycle, 100–500 mW/cm<sup>2</sup> (32, 33), and a repetition frequency of 100 Hz.",
+   "exposures[0].timing.sonication_duration_s": "LIPUS treatment was performed 24 h after LPS addition, and applied to each well of the 6-well plate for 15 min (5).",
+   "exposures[0].device.manufacturer": "LIPUS was produced using a therapeutic ultrasound device (BTL-5710 Sono Simulator) with a probe area of 5 cm<sup>2</sup>, operating at 1 MHz, 50% duty cycle, 100–500 mW/cm<sup>2</sup> (32, 33), and a repetition frequency of 100 Hz.",
+   "exposures[0].device.model": "LIPUS was produced using a therapeutic ultrasound device (BTL-5710 Sono Simulator) with a probe area of 5 cm<sup>2</sup>, operating at 1 MHz, 50% duty cycle, 100–500 mW/cm<sup>2</sup> (32, 33), and a repetition frequency of 100 Hz."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].unspecified_domain",
+    "reason": "Intensity 100, 300, 500 mW/cm2 is stated as a device setting ('power intensity') without saying whether spatial-peak pulse-average or temporal-average, or the domain; not placed in any field."
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "Pulse duration not stated; only duty cycle and repetition frequency given."
+   },
+   {
+    "field": "exposures[0].device.manufacturer",
+    "reason": "Manufacturer BTL is not named in this paper text; inferred from the device name BTL-5710 (BTL Medical, as in the sister paper); family other_manufacturer."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "Number of cultures or wells not stated as a total; experiments are triplicates."
+   }
+  ],
+  "human_edited": false,
+  "notes": "Intensities swept: 100, 300, 500 mW/cm2 (power density; domain and metric unspecified). Probe 5 cm2, 8 cm water standoff.",
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "disagree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "exposures[0].unspecified_domain.isppa_w_cm2": "both_defensible"
+  }
+ }
+}

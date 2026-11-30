@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2013deffieux",
  "doi": "10.1016/j.cub.2013.10.029",
  "model_system": [
@@ -132,6 +132,103 @@
      }
     }
    }
+  },
+  {
+   "label": "FUS to the premotor cortex, control sessions (active control)",
+   "target": {
+    "terms": [
+     "premotor_cortex"
+    ],
+    "label": "premotor cortex"
+   },
+   "device": {
+    "family": "sonic_concepts",
+    "manufacturer": "Sonic Concepts",
+    "model": "H115"
+   },
+   "fundamental_frequency_khz": 320,
+   "free_field": {
+    "pressure_kpa": 600,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "derating",
+    "reported_as": "mean_or_range_across_subjects",
+    "pressure_kpa": 350,
+    "isppa_w_cm2": 4,
+    "ispta_w_cm2": 0.0135
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "continuous",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 0.1,
+    "protocol_description": "Control sessions were performed using identical procedures, with the transducer positioned over the premotor cortex 10-12 mm away from left FEF (monkey Y, eight sessions; monkey L, seven sessions)."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -150,7 +247,15 @@
    "exposures[0].in_situ.isppa_w_cm2": "0.35 MPa in the brain of the monkeys. The corresponding mechanical index (MI) is 0.6 6 0.1 W/cm<sup>2</sup> and intensity spatial peak pulse average (ISPPA) is $4 \\pm 1 . 1 ~ \\mathsf { W } / \\mathsf { c m } ^ { 2 }$ behind the skull.",
    "exposures[0].in_situ.ispta_w_cm2": "By taking into account a minimum 30 s pause between each ultrasonic pulse, we also estimated the corresponding spatial peak time average intensity (ISPTA) at less than 13.5 6 3.8 mW/cm<sup>2</sup>.",
    "exposures[0].device.manufacturer": "A single-element ultrasound transducer (H115, diameter 64 mm, Sonic Concept), geometrically focused to 63 mm, was used with a coupling cone (C103, Sonic Concepts) filled with degassed water.",
-   "exposures[0].device.model": "A single-element ultrasound transducer (H115, diameter 64 mm, Sonic Concept), geometrically focused to 63 mm, was used with a coupling cone (C103, Sonic Concepts) filled with degassed water."
+   "exposures[0].device.model": "A single-element ultrasound transducer (H115, diameter 64 mm, Sonic Concept), geometrically focused to 63 mm, was used with a coupling cone (C103, Sonic Concepts) filled with degassed water.",
+   "exposures[1].fundamental_frequency_khz": "The frequency was set to 320 kHz and the pulse duration to 100 ms using a first function generator, with rise and fall times set to 1 ms using a second generator (AFG3101, Tektronix) connected to the amplitude modulation entry of the first one.",
+   "exposures[1].timing.sonication_duration_s": "The frequency was set to 320 kHz and the pulse duration to 100 ms using a first function generator, with rise and fall times set to 1 ms using a second generator (AFG3101, Tektronix) connected to the amplitude modulation entry of the first one.",
+   "exposures[1].free_field.pressure_kpa": "The pressure amplitude at focus was set to 0.6 MPa, as measured in free water with a heterodyne interferometer.",
+   "exposures[1].in_situ.pressure_kpa": "0.35 MPa in the brain of the monkeys. The corresponding mechanical index (MI) is 0.6 6 0.1 W/cm<sup>2</sup> and intensity spatial peak pulse average (ISPPA) is $4 \\pm 1 . 1 ~ \\mathsf { W } / \\mathsf { c m } ^ { 2 }$ behind the skull.",
+   "exposures[1].in_situ.isppa_w_cm2": "0.35 MPa in the brain of the monkeys. The corresponding mechanical index (MI) is 0.6 6 0.1 W/cm<sup>2</sup> and intensity spatial peak pulse average (ISPPA) is $4 \\pm 1 . 1 ~ \\mathsf { W } / \\mathsf { c m } ^ { 2 }$ behind the skull.",
+   "exposures[1].in_situ.ispta_w_cm2": "By taking into account a minimum 30 s pause between each ultrasonic pulse, we also estimated the corresponding spatial peak time average intensity (ISPTA) at less than 13.5 6 3.8 mW/cm<sup>2</sup>.",
+   "exposures[1].device.manufacturer": "A single-element ultrasound transducer (H115, diameter 64 mm, Sonic Concept), geometrically focused to 63 mm, was used with a coupling cone (C103, Sonic Concepts) filled with degassed water.",
+   "exposures[1].device.model": "A single-element ultrasound transducer (H115, diameter 64 mm, Sonic Concept), geometrically focused to 63 mm, was used with a coupling cone (C103, Sonic Concepts) filled with degassed water."
   },
   "flags": [
    {
@@ -164,6 +269,14 @@
    {
     "field": "sham_type",
     "reason": "Two distinct control manipulations were used: stimulation of a control site (premotor cortex) and a sham condition where the transducer was moved 4 cm away; both are listed."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "Parameters copied from the FEF exposure because the paper says control sessions used identical procedures; the derated in-brain values were estimated for the FEF and are not stated separately for the premotor site."
    }
   ],
   "human_edited": false,
@@ -184,7 +297,21 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   }
  }
 }

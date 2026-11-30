@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2026wei",
  "doi": "10.1038/s41598-026-58284-6",
  "provenance": {
@@ -23,7 +23,17 @@
    "exposures[0].timing.pulse_repetition_frequency_hz": "The burst length was 30 ms, and the period (the length of time between the start of each burst) was 100 ms; in other words, 30 ms bursts of ultrasound was produced every 100 ms (duty cycle = 30%, pulse repetition frequency = 10 Hz).",
    "exposures[0].timing.duty_cycle_pct": "The burst length was 30 ms, and the period (the length of time between the start of each burst) was 100 ms; in other words, 30 ms bursts of ultrasound was produced every 100 ms (duty cycle = 30%, pulse repetition frequency = 10 Hz).",
    "exposures[0].timing.sonication_duration_s": "On Day 2, each participant received a 40-second low-intensity tFUS stimulation targeting either the right amygdala (tFUS group) or white matter (control group).",
-   "adverse_events": "There were no adverse effects of tFUS in both groups, participants did not report any discomfort or annoying feelings during and after the sonication."
+   "adverse_events": "There were no adverse effects of tFUS in both groups, participants did not report any discomfort or annoying feelings during and after the sonication.",
+   "exposures[1].fundamental_frequency_khz": "We used a four-element ultrasound transducer (NeuroFUS PRO CTX-500, Brainbox Ltd, Sonic Concepts) paired with a radiofrequency amplifier (Transducer Power Output System, TPO-203, Brainbox Ltd, Sonic Concepts) for the stimulation, with a center frequency of 500 kHZ for the offline-tFUS.",
+   "exposures[1].device.manufacturer": "We used a four-element ultrasound transducer (NeuroFUS PRO CTX-500, Brainbox Ltd, Sonic Concepts) paired with a radiofrequency amplifier (Transducer Power Output System, TPO-203, Brainbox Ltd, Sonic Concepts) for the stimulation, with a center frequency of 500 kHZ for the offline-tFUS.",
+   "exposures[1].device.model": "We used a four-element ultrasound transducer (NeuroFUS PRO CTX-500, Brainbox Ltd, Sonic Concepts) paired with a radiofrequency amplifier (Transducer Power Output System, TPO-203, Brainbox Ltd, Sonic Concepts) for the stimulation, with a center frequency of 500 kHZ for the offline-tFUS.",
+   "exposures[1].free_field.isppa_w_cm2": "In our setting, the spatial-peak pulse-average intensity in water was ISPPA = 30.02 $\\mathsf { W } / \\mathsf { c m } ^ { 2 }$ , and the spatial-peak temporal-average intensity was $\\mathsf { l } _ { \\mathsf { S P T A } } = 9 . 0 0 \\mathsf { W } / \\mathsf { c m } ^ { 2 }$",
+   "exposures[1].free_field.ispta_w_cm2": "In our setting, the spatial-peak pulse-average intensity in water was ISPPA = 30.02 $\\mathsf { W } / \\mathsf { c m } ^ { 2 }$ , and the spatial-peak temporal-average intensity was $\\mathsf { l } _ { \\mathsf { S P T A } } = 9 . 0 0 \\mathsf { W } / \\mathsf { c m } ^ { 2 }$",
+   "exposures[1].timing.pulse_duration_ms": "The burst length was 30 ms, and the period (the length of time between the start of each burst) was 100 ms; in other words, 30 ms bursts of ultrasound was produced every 100 ms (duty cycle = 30%, pulse repetition frequency = 10 Hz).",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "The burst length was 30 ms, and the period (the length of time between the start of each burst) was 100 ms; in other words, 30 ms bursts of ultrasound was produced every 100 ms (duty cycle = 30%, pulse repetition frequency = 10 Hz).",
+   "exposures[1].timing.duty_cycle_pct": "The burst length was 30 ms, and the period (the length of time between the start of each burst) was 100 ms; in other words, 30 ms bursts of ultrasound was produced every 100 ms (duty cycle = 30%, pulse repetition frequency = 10 Hz).",
+   "exposures[1].timing.sonication_duration_s": "On Day 2, each participant received a 40-second low-intensity tFUS stimulation targeting either the right amygdala (tFUS group) or white matter (control group).",
+   "exposures[1].target.label": "In the tFUS group, ultrasound stimulation was aimed at the right amygdala, whereas in the control group, the stimulation was delivered to a neighboring white matter."
   },
   "flags": [
    {
@@ -37,6 +47,14 @@
    {
     "field": "randomised",
     "reason": "The paper does not state whether assignment to tFUS vs. control (white matter) group was randomised."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].timing",
+    "reason": "Paper does not explicitly say the white-matter control used identical parameters; values copied from the single stimulation protocol described for all participants."
    }
   ],
   "human_edited": false,
@@ -57,7 +75,21 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "exposures[0].in_situ.isppa_w_cm2": "first"
@@ -163,6 +195,113 @@
       "quote_verified": true,
       "second_pass": "agree",
       "tiebreak": "first",
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 30.0,
+    "duty_cycle_mismatch": false
+   }
+  },
+  {
+   "label": "tFUS to white matter lateral to the amygdala (active control)",
+   "target": {
+    "terms": [
+     "white_matter"
+    ],
+    "label": "a neighboring white matter"
+   },
+   "device": {
+    "family": "neurofus",
+    "manufacturer": "Sonic Concepts (sold by Brainbox)",
+    "model": "NeuroFUS PRO CTX-500"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": 30.02,
+    "ispta_w_cm2": 9.0
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 30,
+    "pulse_repetition_frequency_hz": 10,
+    "duty_cycle_pct": 30,
+    "sonication_duration_s": 40,
+    "protocol_description": "In the control group, the stimulation was delivered to a neighboring white matter, at a consistent distance from the amygdala target across participants. The same 40-s protocol (30 ms bursts every 100 ms) is described for both groups."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
       "flagged": false
      },
      "timing.pulse_duration_ms": {

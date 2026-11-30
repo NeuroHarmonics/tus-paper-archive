@@ -1,8 +1,8 @@
-# Schema: what is recorded about each included paper
+# Schema
 
-**Version 1.0.** Every record carries `schema_version: "1.0"`, and `schema/paper.schema.json` is the machine-checkable form of this document.
+**Version 1.1.** Every record carries `schema_version: "1.1"`, and `schema/paper.schema.json` is the machine-checkable form of this document.
 
-The constraint that shaped the schema is that values are not checked by hand. A field is in version 1 only if a model reads it correctly nearly every time, or if an error in it is caught by arithmetic, or if it is free text where the paper's own words are the value. A field that would need a person to fit it is left out, and the paper's own protocol description stands in for it. Adding a field later is a single-field backfill; only the structural choices in section 1 are fixed.
+Extracted values are not checked by hand. A field is therefore included only if a model reads it reliably, if an error in it is caught by arithmetic, or if it is free text in which the paper's own words are the value. A field that would need a person to interpret it is omitted, and the paper's own protocol description stands in for it. A field can be added later by backfilling that field alone; only the structural decisions in section 1 are fixed.
 
 Naming follows Martin et al. 2024 (ITRUSST) where a field has an ITRUSST name. The parameters are recorded; the ITRUSST hierarchical timing table is not reconstructed.
 
@@ -10,27 +10,27 @@ Naming follows Martin et al. 2024 (ITRUSST) where a field has an ITRUSST name. T
 
 ## 1. Structural decisions
 
-**1.1 Timing is four numbers and a description.** Fundamental frequency, pulse duration, pulse repetition frequency, duty cycle and sonication duration are recorded as the paper states them. Everything else about the protocol, including inter-sonication intervals, trial counts, nested levels, ramps and session structure, goes in `protocol_description` as the paper's own words. The reader gets the exact sentence, uninterpreted. The duty cycle serves as a check: where the paper states it, `pulse_duration × PRF` must reproduce it, and a mismatch is flagged at build. That arithmetic catches the most common systematic timing error, confusing the pulse with the train.
+**1.1 Timing is four numbers and a description.** Fundamental frequency and the four timing quantities, pulse duration, pulse repetition frequency, duty cycle and sonication duration, are recorded as the paper states them. Everything else about the protocol, including inter-sonication intervals, trial counts, nested levels, ramps and session structure, goes in `protocol_description` as the paper's own words. The duty cycle serves as a check: where the paper states it, `pulse_duration × PRF` must reproduce it, and a mismatch is flagged at build. That arithmetic catches the most common systematic timing error, confusing the pulse with the train.
 
-**1.2 One exposure per distinct target and frequency; sweeps stay in one row.** A new `exposures[]` entry opens only when the anatomical target or the fundamental frequency changes. A swept parameter holds a list. The site filters on any value in the list and excludes swept rows from joint-distribution charts. Per-condition rows are a v2 job.
+**1.2 One exposure per distinct target and frequency; sweeps stay in one row.** A new `exposures[]` entry opens only when the anatomical target or the fundamental frequency changes. A swept parameter holds a list. The site filters on any value in the list and excludes swept rows from joint-distribution charts. Per-condition rows are deferred (section 9).
 
-**1.3 Sham, control, direction and safety are paper-level.** Sham arms are not exposures. What was done, what was found and whether anyone was harmed are each one categorical field with a free-text note.
+**1.3 Sham, control, direction and safety are paper-level.** Sham arms are not exposures. An active control site is the exception: real ultrasound delivered to a second target is an exposure of that target, so it has its own `exposures[]` entry, labelled as the control, and `sham_type` also carries `active_control_site`. What was done, what was found and whether anyone was harmed are each one categorical field with a free-text note.
 
 **1.4 Pressure and intensity are tagged by domain, by structure.** Free-field (water), in-situ (brain) and unspecified are three separate blocks. Values are never derated, never converted between domains and never copied from one block to another. Many papers populate only `unspecified_domain`, and the site's intensity filter offers free-field, in-situ, or any.
 
-**1.5 Three-way values.** Every field is a value, `"not_reported"` (applies to this study and the paper is silent in its main text) or `null` (does not apply). `not_reported` is a finding in its own right. Only the main text is read, so a value given only in a supplement or a figure is recorded as `not_reported`; the site says so.
+**1.5 Three-way values.** Every field is a value, `"not_reported"` (applies to this study and the paper is silent in its main text) or `null` (does not apply). The distinction allows the rate of omission to be measured. Only the main text is read, so a value given only in a supplement or a figure is recorded as `not_reported`; the site says so.
 
-**1.6 Every number carries a verbatim quote, and the quote is checked.** Quotes are one sentence, attributed to the paper, and shown collapsed under the number. Short attributed quotation of a published work is the quotation exception in UK law and fair use in the US. `provenance.source_quotes` maps each numeric field to the sentence it came from, and `check_records.py` confirms the quote occurs in the paper's text. A number without a verifiable quote is deleted at validation. This check is deterministic and is what prevents an invented value from being published.
+**1.6 Every number carries a verbatim quote, and the quote is checked.** Quotes are one sentence, attributed to the paper, and shown collapsed under the number. Short attributed quotation of a published work is the quotation exception in UK law and fair use in the US. `provenance.source_quotes` maps each numeric field to the sentence it came from, and `check_records.py` confirms the quote occurs in the paper's text. A number without a verifiable quote is deleted at validation. The check is deterministic, so a value with no sentence in the paper cannot be published.
 
 **1.7 Bibliography and abstracts are not extracted.** Title, authors, year, journal and DOI come from Crossref via `data/manifest.json`. Abstracts come from Europe PMC, PubMed or Crossref into `data/abstracts/` with the source recorded, and are published on paper pages.
 
 ---
 
-## 2. How it is used, and the queries the schema must answer
+## 2. Use cases
 
-The site is a filter over structured values that returns a list of exposures and the papers they belong to, with the numbers side by side in fixed units. Every field a query below touches is an enum or a number, never free text. Source quotes exist so that the numbers can be published without being checked by hand; they are collapsed under each value on the paper page and take no part in search.
+The site is a filter over structured values that returns a list of exposures and the papers they belong to, with the numbers side by side in fixed units. Every field a query below touches is an enum or a number, never free text. Source quotes are collapsed under each value on the paper page and take no part in search.
 
-| reader | the query, in their words | fields it runs on |
+| reader | example query | fields it runs on |
 |---|---|---|
 | Researcher designing a study | "Human studies that targeted the thalamus: what frequency, duty cycle and intensity, and did anything happen?" | `model_system`, `target.terms`, `fundamental_frequency_khz`, `duty_cycle_pct`, intensities by domain, `direction_of_effect` |
 | Same | "Everything done with a NeuroFUS system at 500 kHz, as one table I can compare." | `device.family`, `fundamental_frequency_khz`, then every numeric column |
@@ -45,7 +45,7 @@ The site is a filter over structured values that returns a list of exposures and
 
 Four facets exist because these queries need them and each is a reliable categorical read: `device.family`, `waveform` extended with `theta_burst`, `readout_timing`, `anaesthesia`.
 
-Not recorded in version 1: mechanical index and thermal metrics, which few papers state and which are often regulatory ceilings rather than measurements; transducer aperture, focal depth and focal width; the reconstructed ITRUSST hierarchy; inter-sonication intervals as numbers; trial counts; total exposure duration; per-condition effects. Safety is the categorical `adverse_events`. The device model string carries the geometry where the paper gives it.
+Not recorded in schema version 1.x: mechanical index and thermal metrics, which few papers state and which are often regulatory ceilings rather than measurements; transducer aperture, focal depth and focal width; the reconstructed ITRUSST hierarchy; inter-sonication intervals as numbers; trial counts; total exposure duration; per-condition effects. Safety is the categorical `adverse_events`. The device model string carries the geometry where the paper gives it.
 
 **Units are fixed** so columns compare: kHz, ms, Hz, %, s, kPa, W/cm². The extractor converts from the paper's units and the quote shows the original, so a conversion slip is visible on the paper page and caught by the sanity checks in §5.
 
@@ -57,7 +57,7 @@ Not recorded in version 1: mechanical index and thermal metrics, which few paper
 |---|---|---|---|
 | `model_system` | enum[] (≥1) | always | `human_healthy` `human_patient` `nonhuman_primate` `large_animal` (non-rodent, non-primate mammal) `rodent` `other_vertebrate` `invertebrate` `ex_vivo_tissue` (slice, excised nerve) `in_vitro_cell` |
 | `species` | text | always | common English name in lower case, with the strain or Latin binomial in parentheses where the paper gives one: `human`, `rat (Sprague-Dawley)`, `mouse (C57BL/6J)`, `rhesus macaque (Macaca mulatta)`; several separated by `; ` |
-| `conditions` | enum[] (≥1) | always | `healthy` `essential_tremor` `parkinsons_disease` `depression` `anxiety` `epilepsy` `chronic_pain` `disorders_of_consciousness` `alzheimers_disease` `stroke` `schizophrenia` `substance_use_disorder` `traumatic_brain_injury` `vascular_dementia` (chronic cerebral hypoperfusion models) `retinal_degeneration` (RCS, P23H and similar photoreceptor-degeneration models) `systemic_inflammation` (LPS endotoxaemia and sepsis-like models) `myocardial_infarction` (ischaemia or infarction as the disease model for nerve or hypothalamic stimulation) `other`. For an animal model, the disease modelled. `other` requires `condition_other`. |
+| `conditions` | enum[] (≥1) | always | `healthy` `essential_tremor` `parkinsons_disease` `depression` `anxiety` `epilepsy` `chronic_pain` `disorders_of_consciousness` `alzheimers_disease` `stroke` `schizophrenia` `substance_use_disorder` `traumatic_brain_injury` `vascular_dementia` (chronic cerebral hypoperfusion models) `retinal_degeneration` (RCS, P23H and similar photoreceptor-degeneration models) `systemic_inflammation` (LPS endotoxaemia and sepsis-like models) `myocardial_infarction` (ischaemia or infarction as the disease model for nerve or hypothalamic stimulation) `hypertension` (spontaneously hypertensive rats and other hypertension models; added in 1.1) `adhd` (attention deficit hyperactivity disorder, including the SHR model of it; added in 1.1) `other`. For an animal model, the disease modelled. `other` requires `condition_other`. |
 | `condition_other` | text | when `other` | |
 | `n_subjects` | int | always | subjects exposed to ultrasound |
 | `subject_unit` | enum | always | `participant` `animal` `preparation` `culture` |
@@ -77,7 +77,7 @@ Not recorded in version 1: mechanical index and thermal metrics, which few paper
 
 ### 3.1 `readouts[]` vocabulary
 
-Thirteen coarse terms. A model confuses fine ones and a reader filters on coarse ones; the instrument goes in `readout_other`.
+The terms are coarse because a model confuses fine categories and a reader filters on coarse ones. The specific instrument goes in `readout_other`.
 
 | value | covers |
 |---|---|
@@ -106,7 +106,7 @@ One entry per distinct **target × fundamental frequency** (§1.2).
 | `label` | text | always | the paper's own name for the condition, or a short description |
 | `target.terms` | vocab[] (≥1) | always | one or more terms from the controlled neuroanatomical vocabulary in §4.1, chosen by matching the paper's own words and synonyms. Search runs over the term and every ancestor, so "thalamus" finds VIM. |
 | `target.label` | text | always | the paper's own words, verbatim: "left M1 hand knob", "VPL nucleus of the thalamus", "cervical vagus nerve" |
-| `device.family` | enum | always | `neurofus` (the NeuroFUS system: CTX transducer and TPO driver, one product made by Sonic Concepts and sold by Brainbox) `sonic_concepts` (any other Sonic Concepts transducer, H-series or custom) `brainsonix` `insightec` `openwater` `attune` `igt_imasonic` `olympus_panametrics` `ultran` `blatek` `philips_research` `mettler` `neurosona` `other_manufacturer` (a named commercial maker not listed) `custom_built` (the paper says the transducer was built or assembled in-house, or names only a piezo element supplier) `not_reported` (no maker named and nothing said about who built it). The facet a reader filters on; the model string carries the detail. The family is the transducer's maker. Driving electronics (a Verasonics Vantage, a TPO, a function generator and power amplifier) never set it, whatever the paper credits them with; they go in the model string when the paper names them. |
+| `device.family` | enum | always | `neurofus` (the NeuroFUS system: CTX transducer and TPO driver, one product made by Sonic Concepts and sold by Brainbox) `sonic_concepts` (any other Sonic Concepts transducer, H-series or custom) `brainsonix` `insightec` `openwater` `attune` `igt_imasonic` `olympus_panametrics` `ultran` `blatek` `philips_research` `mettler` `neurosona` `neurgear` `acoustic_medsystems` `ndtxducer` `fus_instruments` `navifus` `doppler_electronic` (Doppler Electronic Technologies) (added in 1.1) `other_manufacturer` (a named commercial maker not listed) `custom_built` (the paper says the transducer was built or assembled in-house, or names only a piezo element supplier) `not_reported` (no maker named and nothing said about who built it). The facet a reader filters on; the model string carries the detail. The family is the transducer's maker. Driving electronics (a Verasonics Vantage, a TPO, a function generator and power amplifier) never set it, whatever the paper credits them with; they go in the model string when the paper names them. |
 | `device.manufacturer` | text | always | as written, or `"custom"`. One exception: for the `neurofus` family it is always `"Sonic Concepts (sold by Brainbox)"`, because papers credit either the maker or the distributor and some split one system into two makers. A device quote (the sentence naming maker or model) is stored when the extractor or `scripts/backfill_device_quotes.py` finds one; it is optional, unlike the quote for a number. |
 | `device.model` | text | always | verbatim |
 | `fundamental_frequency_khz` | number | always | synonyms §4.2 |
@@ -132,9 +132,9 @@ Any numeric field may hold a **list** when the paper sweeps it.
 
 ### 4.1 Target vocabulary
 
-Targets are recorded against `schema/targets.json`, a curated subset of **UBERON**, the cross-species anatomy ontology, which is the only standard that covers human cortex, macaque thalamic nuclei, rodent brainstem nuclei, peripheral nerves, retina and cultured tissue in one hierarchy with stable identifiers. Each entry carries a short label, the UBERON id, the parent chain, and the synonyms papers use (M1, dlPFC, sgACC, VIM, VPL, LGN, PAG, NTS and so on). The extractor picks from this list; anything it cannot place goes to `other` with the paper's words in `target.label`, and a recurring `other` is how the list grows.
+Targets are recorded against `schema/targets.json`, a curated subset of UBERON, the cross-species anatomy ontology, chosen because it covers human cortex, macaque thalamic nuclei, rodent brainstem nuclei, peripheral nerves and retina in one hierarchy with stable identifiers. Each entry carries a short label, the UBERON id where one exists, the parent chain, and the synonyms papers use (M1, dlPFC, sgACC, VIM, VPL, LGN, PAG, NTS and so on). The extractor picks from this list; anything it cannot place goes to `other` with the paper's words in `target.label`, and a recurring `other` is how the list grows.
 
-The list holds the region terms that appear in the corpus, on the order of 150 entries, and grows through the `other` route in section 10. Searching at any level of the hierarchy makes "who has stimulated the thalamus" and "who has stimulated VIM" each a single query.
+The list holds the region terms that appear in the corpus and grows through the `other` route in section 10.
 
 ### 4.2 Synonym table, carried verbatim into the extraction prompt
 
@@ -173,7 +173,7 @@ The list holds the region terms that appear in the corpus, on the order of 150 e
 | `human_edited` | `true` once a person has edited the record; protects it from re-extraction |
 | `notes` | free text |
 
-**Everything that passes validation is published.** A field on which the reads still disagree, or that carries an extractor flag, is shown with its badge, not withheld. Disagreements between the first and second read are settled by the tie-break, not by a person: the third reader's ruling is written into the record by `scripts/apply_tiebreak.py`, and where it corrects a value the new value carries the ruling's quote and passes the same quote check as any other. Corrections from readers arrive through GitHub issues and land as edits with `human_edited: true`, which protects the record from re-extraction and from the tie-break.
+**Every record that passes validation is published.** A field on which the reads still disagree, or that carries an extractor flag, is shown with its badge. Disagreements between the first and second read are settled by the tie-break: the third reader's ruling is written into the record by `scripts/apply_tiebreak.py`, and where it corrects a value the new value carries the ruling's quote and passes the same quote check. Corrections from readers arrive through GitHub issues and land as edits with `human_edited: true`, which protects the record from re-extraction and from the tie-break.
 
 ---
 
@@ -181,7 +181,7 @@ The list holds the region terms that appear in the corpus, on the order of 150 e
 
 | tier | fields | expectation | what catches errors |
 |---|---|---|---|
-| categorical | everything in §3 except the notes; `target.terms`; `device.family`; `in_situ.method`; `waveform` | near-perfect agreement between two reads | second pass on a sample |
+| categorical | everything in §3 except the notes; `target.terms`; `device.family`; `in_situ.method`; `waveform` | near-perfect agreement between two reads | vocabulary check at validation; reader |
 | unambiguous numbers | `fundamental_frequency_khz`, `duty_cycle_pct`, `pulse_repetition_frequency_hz`, `n_subjects` | high; named unambiguously in text | quote check |
 | numbers needing a reading | `pulse_duration_ms`, `sonication_duration_s`, intensities and pressures by domain | good, not perfect | quote check, duty-cycle arithmetic, second pass, tie-break, badge |
 | free text | `protocol_description`, `substructure`, `direction_notes`, `safety_notes`, `readout_other` | the paper's own words, so accuracy is copying | reader |
@@ -192,12 +192,11 @@ The list holds the region terms that appear in the corpus, on the order of 150 e
 
 - Bibliography and abstracts (§1.7).
 - A review's own table of other studies, which would enter the archive as unattributed duplicates.
-- Device-implied values. Nothing is filled in from a device's datasheet or from another paper using the same device.
-- Anything taken from the same group's other papers, or a typical value for the device.
+- Values not stated in the paper: nothing is taken from a device datasheet, from another paper using the same device or by the same group, or from a typical value for the device.
 
 ---
 
-## 9. Deferred to v2
+## 9. Deferred to version 2
 
 Each is a single-field backfill on records below the version that introduces it: mechanical index with an is-limit flag, thermal rise and thermal index; transducer aperture, focal depth and focal width with its definition; the ITRUSST hierarchical timing table; inter-sonication interval, trial count and total exposure duration as numbers; per-condition exposure rows and per-condition direction; radius of curvature, element count and array geometry; the ITRUSST free-field geometry block; operating vs centre frequency; ramp shape and target; I_spta averaging level; coupling; target laterality and coordinates; age and sex; trial registration; effect duration; concurrent modality; in-situ spread as numbers.
 
@@ -209,7 +208,7 @@ Every closed vocabulary (`conditions`, `readouts`, `sham_type`, `auditory_contro
 
 1. The extractor never invents a term. It picks from the list or writes `other` plus the free text.
 2. After each wave, `scripts/vocab_report.py` tallies the free text behind every `other` across the corpus, normalised for case and punctuation, and lists anything appearing in **three or more papers**.
-3. Promotion is an edit to `SCHEMA.md` and `paper.schema.json` (a patch version, `1.0 → 1.1`), plus a rule in `scripts/vocab_report.py --apply` that re-labels the affected records by string match on the preserved free text. **No re-extraction.** The free text stays on the record, so promotion is reversible.
+3. Promotion is an edit to `SCHEMA.md` and `paper.schema.json` (a patch version, `1.0 → 1.1`), plus a script, `scripts/promote_vocab_<version>.py`, that relabels the affected records by string match on the preserved free text. **No re-extraction.** The free text stays on the record, so promotion is reversible.
 4. For targets, promotion means adding a UBERON entry with its synonyms to `schema/targets.json`; the extractor's `target.label` is what the match runs on.
 5. Nothing is demoted or renamed in a patch version. Removing or renaming a term is a minor version and is batched.
 
@@ -220,3 +219,5 @@ The report also lists free text that occurs in only one or two papers, so the lo
 ## Changelog
 
 - **1.0** (2026-09-22). Initial public version.
+- 2026-11. An active control site is recorded as its own exposure (section 1.3). No field changes. Records that had combined the control site with the main exposure were re-extracted in release 2026.11.0.
+- **1.1** (2026-11-28). First vocabulary promotion (section 10): `device.family` gains `neurgear`, `acoustic_medsystems`, `ndtxducer`, `fus_instruments`, `navifus` and `doppler_electronic`, each named as the transducer maker in three or more papers, and `conditions` gains `hypertension` and `adhd`. Records coded `other_manufacturer` with that maker in `device.manufacturer`, or `other` with that condition in `condition_other`, are relabelled by `scripts/promote_vocab_1_1.py`; no re-extraction.

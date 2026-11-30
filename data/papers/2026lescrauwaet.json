@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2026lescrauwaet",
  "doi": "10.1038/s41386-026-02576-y",
  "model_system": [
@@ -34,7 +34,7 @@
  "safety_notes": null,
  "exposures": [
   {
-   "label": "LC-targeted TUS (ON target) with OFF-target control 3 mm dorsal; intensity sweep and PRF/duration sweep",
+   "label": "LC-targeted TUS (ON target); intensity sweep and PRF/duration sweep",
    "target": {
     "terms": [
      "locus_coeruleus"
@@ -138,6 +138,97 @@
      }
     }
    }
+  },
+  {
+   "label": "OFF-target control, transducer 3 mm dorsal to the LC position (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "OFF target condition, 3 mm dorsal to the LC"
+   },
+   "device": {
+    "family": "not_reported",
+    "manufacturer": "not_reported",
+    "model": "PhoCUS single-element ring transducer"
+   },
+   "fundamental_frequency_khz": 515,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": 0.65,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 2.5,
+    "duty_cycle_pct": 20,
+    "sonication_duration_s": 5,
+    "protocol_description": "The same stimulation protocols were used during the ON and OFF target conditions: 515 kHz, 0.65 W/cm2 Isppa, 20% DC, 2.5 Hz PRF, 5 s pulse train repeated 15 times with a 3 min SOA. OFF target: transducer secured 9 mm above the fiber tip instead of 6 mm, so the maximum acoustic intensity lay 3 mm dorsal to the LC."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "pulse_duration_implied_ms": 80.0
+   }
   }
  ],
  "provenance": {
@@ -154,7 +245,13 @@
    "exposures[0].timing.sonication_duration_s": "515 kHz fundamental frequency, 0.65 W/cm<sup>2</sup> spatial peak pulse-average intensity (Isppa), 20% duty cycle (DC), 2.5 Hz pulse repetition frequency (PRF), 5 s pulse train duration (PTD)",
    "exposures[0].timing.pulse_repetition_frequency_hz": "three different PRFs were tested: 0.5, 1, and 2 Hz",
    "exposures[0].timing.pulse_duration_ms": "with the DC adjusted per PRF to keep the pulse duration at 80 ms",
-   "exposures[0].device.model": "a single-element ring transducer, the PhoCUS (photometrycoupled ultrasonic stimulation) device"
+   "exposures[0].device.model": "a single-element ring transducer, the PhoCUS (photometrycoupled ultrasonic stimulation) device",
+   "exposures[1].fundamental_frequency_khz": "515 kHz fundamental frequency, 0.65 W/cm<sup>2</sup> spatial peak pulse-average intensity (Isppa), 20% duty cycle (DC), 2.5 Hz pulse repetition frequency (PRF), 5 s pulse train duration (PTD)",
+   "exposures[1].timing.duty_cycle_pct": "515 kHz fundamental frequency, 0.65 W/cm<sup>2</sup> spatial peak pulse-average intensity (Isppa), 20% duty cycle (DC), 2.5 Hz pulse repetition frequency (PRF), 5 s pulse train duration (PTD)",
+   "exposures[1].timing.sonication_duration_s": "515 kHz fundamental frequency, 0.65 W/cm<sup>2</sup> spatial peak pulse-average intensity (Isppa), 20% duty cycle (DC), 2.5 Hz pulse repetition frequency (PRF), 5 s pulse train duration (PTD)",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "515 kHz fundamental frequency, 0.65 W/cm<sup>2</sup> spatial peak pulse-average intensity (Isppa), 20% duty cycle (DC), 2.5 Hz pulse repetition frequency (PRF), 5 s pulse train duration (PTD)",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "515 kHz fundamental frequency, 0.65 W/cm<sup>2</sup> spatial peak pulse-average intensity (Isppa), 20% duty cycle (DC), 2.5 Hz pulse repetition frequency (PRF), 5 s pulse train duration (PTD)",
+   "exposures[1].device.model": "a single-element ring transducer, the PhoCUS (photometrycoupled ultrasonic stimulation) device"
   },
   "flags": [
    {
@@ -188,6 +285,14 @@
    {
     "field": "sham_type",
     "reason": "OFF-target condition 3 mm dorsal still delivered about 61% of ON-target intensity at the LC."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].target",
+    "reason": "Control is a transducer height shift; the paper reports the OFF target condition still delivered about 61% of the ON-target intensity at the LC location, and gives no anatomical structure at the shifted focus, so the target id is other."
    }
   ],
   "human_edited": false,
@@ -208,7 +313,21 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   }
  }
 }

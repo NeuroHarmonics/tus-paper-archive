@@ -28,7 +28,7 @@ import json
 import subprocess
 import sys
 
-from common import ROOT
+from common import ROOT, display_authors
 
 
 def git(*args: str) -> str:
@@ -46,14 +46,19 @@ def latest_tag() -> str | None:
 
 
 def strip_derived(rec: dict) -> dict:
+    """The record's data for comparison: without `derived` (rebuilt), `schema_version` (a schema
+    bump touches every record) and `provenance` (a second read or ruling that changed no value is
+    not a correction). A record is corrected when a recorded value changed."""
     rec = json.loads(json.dumps(rec))
+    rec.pop("schema_version", None)
+    rec.pop("provenance", None)
     for ex in rec.get("exposures", []):
         ex.pop("derived", None)
     return rec
 
 
 def authors_short(authors):
-    fam = [a.get("family") or a.get("name") or "" for a in (authors or [])]
+    fam = [a.get("family") or a.get("name") or "" for a in display_authors(authors)]
     if not fam:
         return ""
     return fam[0] if len(fam) == 1 else f"{fam[0]} & {fam[1]}" if len(fam) == 2 else f"{fam[0]} et al."

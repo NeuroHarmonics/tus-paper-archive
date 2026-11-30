@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2024kosnoff",
  "doi": "10.1038/s41467-024-48576-8",
  "model_system": [
@@ -142,6 +142,98 @@
     },
     "duty_cycle_computed_pct": 60.0
    }
+  },
+  {
+   "label": "tFUS-GP: tFUS steered to the geometric periphery of V5 near the inferior temporal gyrus (active control)",
+   "target": {
+    "terms": [
+     "extrastriate_visual_cortex",
+     "inferior_temporal_cortex"
+    ],
+    "label": "geometric periphery of V5 near the inferior temporal gyrus (tFUS-GP)"
+   },
+   "device": {
+    "family": "sonic_concepts",
+    "manufacturer": "Verasonics, Kirkland, Washington, USA",
+    "model": "H275 (128-element random array)"
+   },
+   "fundamental_frequency_khz": 700,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 0.2,
+    "pulse_repetition_frequency_hz": 3000,
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": 0.5,
+    "protocol_description": "Spatial specificity control: ultrasound steered to the geometric periphery of V5 near the inferior temporal gyrus, an example tFUS-GP area 1.41 cm away from the V5 centre. The paper gives one set of ultrasound parameters for the experiment (140 cycles per pulse at 700 kHz, 1500 pulses per sonication at 3 kHz PRF, 500 ms sonications), recorded here; no pressure or intensity is stated for this site."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.duty_cycle_pct"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 60.0
+   }
   }
  ],
  "provenance": {
@@ -161,7 +253,13 @@
    "exposures[0].timing.sonication_duration_s": "This experiment was designed as a cross-over study, with the same subjects tested in four conditions in a predominantly randomized order: “non-modulated” (inactive tFUS), “decoupled-sham” tFUS (decoupled, but active, tFUS to account for audio-induced confounds), “US-control” (active tFUS targeted to a control brain location located by more than 1-cm away), and V5-targeted “tFUS” (estimated peak-to-peak pressure: 0.2 MPa, approximate focal beam diameter: 2 mm, approximate focal beam length: 2 mm (Fig. 6d), pulse-repetition frequency: 3 kHz, pulse duration: 200 µs, sonication duration: 500 ms (Fig. 6e). In some cases, the designated 3-hour experiment time did not allow for testing all four conditions and subjects were unable to be scheduled back. When it was apparent that time would become an issue, we prioritized testing tFUS-GC and Non-modulated conditions, given that this project was majorly to test whether tFUS neuromodu lation could enhance BCI performance. The partial data for these sessions were included in the analysis if they did not meet the other exclusion criteria.",
    "exposures[0].timing.protocol_description": "fragment in a water tank. (right) A visualization of the profiled 2 mm focal point scaled to a 93 mm brain and centered on V5 (red circle), as well as at an example tFUS-GP area 1.41 cm away (green x). e A typical trial epoch consists of 12 row/ column 200 ms line flashes and four 500-ms tFUS sonications. The first sonication begins 100 ms prior to the first BCI stimulation. The ultrasound parameters used for this experiment were as follows: a customized 128-element 700 kHz $f _ { 0 } ,$ pulsed for 140 cycles (cycles-per-pulse, CPP). Each sonication consists of 1500 pulses (pulse number, PN), repeated at a pulse-repetition frequency (PRF) of 3 kHz.",
    "exposures[0].device.manufacturer": "A 128-element random array ultrasound transducer H275 with 700 kHz fundamental frequency (Verasonics; Kirkland, Washington, USA) was characterized in a freewater tank through a hydrated human skull fragment (Ethnicity: Caucasian, Age: 58, Gender: Male, acquired from Skulls Unlimited International, Inc.) (Fig.",
-   "exposures[0].device.model": "Ex-vivo transcranial measurements. A 128-element random array ultrasound transducer H275 with 700 kHz fundamental frequency (Verasonics; Kirkland, Washington, USA) was characterized in a freewater tank through a hydrated human skull fragment (Ethnicity: Caucasian, Age: 58, Gender: Male, acquired from Skulls Unlimited International, Inc.) (Fig. 6d). A hydrophone was placed on one side of the skull, opposite the ultrasound transducer. The hydrophone was moved with a stepper motor to capture the transcranial pressure field in three dimensions. Estimated target pressure, derated spatial peak pulseaverage intensity $\\left( \\mathsf { I } _ { \\mathsf { S P P A } . 3 } \\right)$ , and derated spatial peak temporal-average intensity $( \\mathsf { I } _ { \\mathsf { S P T A } . 3 } )$ were calculated to ensure safety in compliance with the current available FDA guidelines<sup>72</sup>."
+   "exposures[0].device.model": "Ex-vivo transcranial measurements. A 128-element random array ultrasound transducer H275 with 700 kHz fundamental frequency (Verasonics; Kirkland, Washington, USA) was characterized in a freewater tank through a hydrated human skull fragment (Ethnicity: Caucasian, Age: 58, Gender: Male, acquired from Skulls Unlimited International, Inc.) (Fig. 6d). A hydrophone was placed on one side of the skull, opposite the ultrasound transducer. The hydrophone was moved with a stepper motor to capture the transcranial pressure field in three dimensions. Estimated target pressure, derated spatial peak pulseaverage intensity $\\left( \\mathsf { I } _ { \\mathsf { S P P A } . 3 } \\right)$ , and derated spatial peak temporal-average intensity $( \\mathsf { I } _ { \\mathsf { S P T A } . 3 } )$ were calculated to ensure safety in compliance with the current available FDA guidelines<sup>72</sup>.",
+   "exposures[1].fundamental_frequency_khz": "Ex-vivo transcranial measurements. A 128-element random array ultrasound transducer H275 with 700 kHz fundamental frequency (Verasonics; Kirkland, Washington, USA) was characterized in a freewater tank through a hydrated human skull fragment (Ethnicity: Caucasian, Age: 58, Gender: Male, acquired from Skulls Unlimited International, Inc.) (Fig. 6d). A hydrophone was placed on one side of the skull, opposite the ultrasound transducer. The hydrophone was moved with a stepper motor to capture the transcranial pressure field in three dimensions. Estimated target pressure, derated spatial peak pulseaverage intensity $\\left( \\mathsf { I } _ { \\mathsf { S P P A } . 3 } \\right)$ , and derated spatial peak temporal-average intensity $( \\mathsf { I } _ { \\mathsf { S P T A } . 3 } )$ were calculated to ensure safety in compliance with the current available FDA guidelines<sup>72</sup>.",
+   "exposures[1].timing.pulse_duration_ms": "This experiment was designed as a cross-over study, with the same subjects tested in four conditions in a predominantly randomized order: “non-modulated” (inactive tFUS), “decoupled-sham” tFUS (decoupled, but active, tFUS to account for audio-induced confounds), “US-control” (active tFUS targeted to a control brain location located by more than 1-cm away), and V5-targeted “tFUS” (estimated peak-to-peak pressure: 0.2 MPa, approximate focal beam diameter: 2 mm, approximate focal beam length: 2 mm (Fig. 6d), pulse-repetition frequency: 3 kHz, pulse duration: 200 µs, sonication duration: 500 ms (Fig. 6e). In some cases, the designated 3-hour experiment time did not allow for testing all four conditions and subjects were unable to be scheduled back. When it was apparent that time would become an issue, we prioritized testing tFUS-GC and Non-modulated conditions, given that this project was majorly to test whether tFUS neuromodu lation could enhance BCI performance. The partial data for these sessions were included in the analysis if they did not meet the other exclusion criteria.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "This experiment was designed as a cross-over study, with the same subjects tested in four conditions in a predominantly randomized order: “non-modulated” (inactive tFUS), “decoupled-sham” tFUS (decoupled, but active, tFUS to account for audio-induced confounds), “US-control” (active tFUS targeted to a control brain location located by more than 1-cm away), and V5-targeted “tFUS” (estimated peak-to-peak pressure: 0.2 MPa, approximate focal beam diameter: 2 mm, approximate focal beam length: 2 mm (Fig. 6d), pulse-repetition frequency: 3 kHz, pulse duration: 200 µs, sonication duration: 500 ms (Fig. 6e). In some cases, the designated 3-hour experiment time did not allow for testing all four conditions and subjects were unable to be scheduled back. When it was apparent that time would become an issue, we prioritized testing tFUS-GC and Non-modulated conditions, given that this project was majorly to test whether tFUS neuromodu lation could enhance BCI performance. The partial data for these sessions were included in the analysis if they did not meet the other exclusion criteria.",
+   "exposures[1].timing.sonication_duration_s": "This experiment was designed as a cross-over study, with the same subjects tested in four conditions in a predominantly randomized order: “non-modulated” (inactive tFUS), “decoupled-sham” tFUS (decoupled, but active, tFUS to account for audio-induced confounds), “US-control” (active tFUS targeted to a control brain location located by more than 1-cm away), and V5-targeted “tFUS” (estimated peak-to-peak pressure: 0.2 MPa, approximate focal beam diameter: 2 mm, approximate focal beam length: 2 mm (Fig. 6d), pulse-repetition frequency: 3 kHz, pulse duration: 200 µs, sonication duration: 500 ms (Fig. 6e). In some cases, the designated 3-hour experiment time did not allow for testing all four conditions and subjects were unable to be scheduled back. When it was apparent that time would become an issue, we prioritized testing tFUS-GC and Non-modulated conditions, given that this project was majorly to test whether tFUS neuromodu lation could enhance BCI performance. The partial data for these sessions were included in the analysis if they did not meet the other exclusion criteria.",
+   "exposures[1].device.manufacturer": "A 128-element random array ultrasound transducer H275 with 700 kHz fundamental frequency (Verasonics; Kirkland, Washington, USA) was characterized in a freewater tank through a hydrated human skull fragment (Ethnicity: Caucasian, Age: 58, Gender: Male, acquired from Skulls Unlimited International, Inc.) (Fig.",
+   "exposures[1].device.model": "Ex-vivo transcranial measurements. A 128-element random array ultrasound transducer H275 with 700 kHz fundamental frequency (Verasonics; Kirkland, Washington, USA) was characterized in a freewater tank through a hydrated human skull fragment (Ethnicity: Caucasian, Age: 58, Gender: Male, acquired from Skulls Unlimited International, Inc.) (Fig. 6d). A hydrophone was placed on one side of the skull, opposite the ultrasound transducer. The hydrophone was moved with a stepper motor to capture the transcranial pressure field in three dimensions. Estimated target pressure, derated spatial peak pulseaverage intensity $\\left( \\mathsf { I } _ { \\mathsf { S P P A } . 3 } \\right)$ , and derated spatial peak temporal-average intensity $( \\mathsf { I } _ { \\mathsf { S P T A } . 3 } )$ were calculated to ensure safety in compliance with the current available FDA guidelines<sup>72</sup>."
   },
   "flags": [
    {
@@ -175,6 +273,14 @@
    {
     "field": "randomised",
     "reason": "Paper describes the design as 'predominantly randomized order' with two conditions prioritized for scheduling reasons, so randomisation was not strict for all subjects."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "Timing values are the experiment-wide parameters stated for the tFUS conditions; the paper does not restate them for tFUS-GP specifically. Pressure and intensity at the GP site are not reported."
    }
   ],
   "human_edited": false,
@@ -195,7 +301,26 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "disagree",
+   "exposures[1].in_situ.isppa_w_cm2": "disagree",
+   "exposures[1].in_situ.ispta_w_cm2": "disagree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "exposures[1].in_situ.pressure_kpa": "both_defensible",
+   "exposures[1].in_situ.isppa_w_cm2": "both_defensible",
+   "exposures[1].in_situ.ispta_w_cm2": "both_defensible"
   }
  }
 }

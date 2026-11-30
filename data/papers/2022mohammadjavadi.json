@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2022mohammadjavadi",
  "doi": "10.1038/s41598-022-20554-4",
  "provenance": {
@@ -20,7 +20,14 @@
    "exposures[0].timing.sonication_duration_s": "Each pulse train had a duration of 300 ms and a pulse train repetition interval of 1 s, with a rectangular envelope over the pulse train.",
    "n_sessions_per_subject": "There were two experimental groups. An LGN TUS group consisted of 6 experiments on 5 animals; one animal underwent the experimental procedure twice with 12 days between the experiments.",
    "exposures[0].device.manufacturer": "A 1024 element, 550 kHz focused ultrasound transducer fitted with a membrane containing chilled, degassed water (ExAblate 2100, Insightec Ltd., Haifa, Israel) was afixed to the quadrature head coil, which kept it aligned in the MR space.",
-   "exposures[0].device.model": "A 1024 element, 550 kHz focused ultrasound transducer fitted with a membrane containing chilled, degassed water (ExAblate 2100, Insightec Ltd., Haifa, Israel) was afixed to the quadrature head coil, which kept it aligned in the MR space."
+   "exposures[0].device.model": "A 1024 element, 550 kHz focused ultrasound transducer fitted with a membrane containing chilled, degassed water (ExAblate 2100, Insightec Ltd., Haifa, Israel) was afixed to the quadrature head coil, which kept it aligned in the MR space.",
+   "exposures[1].fundamental_frequency_khz": "A 1024 element, 550 kHz focused ultrasound transducer fitted with a membrane containing chilled, degassed water (ExAblate 2100, Insightec Ltd., Haifa, Israel) was afixed to the quadrature head coil, which kept it aligned in the MR space.",
+   "exposures[1].timing.pulse_duration_ms": "The stimulus was delivered with a fundamental frequency of 550 kHz in pulses of duration 1 ms, with a pulse repetition interval of 2 ms (pulse repetition frequency, PRF = 500 Hz), with a rectangular envelope.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "The stimulus was delivered with a fundamental frequency of 550 kHz in pulses of duration 1 ms, with a pulse repetition interval of 2 ms (pulse repetition frequency, PRF = 500 Hz), with a rectangular envelope.",
+   "exposures[1].timing.duty_cycle_pct": "The ultrasound stimuli were 300 ms pulse trains of square waves of 50% duty cycle, repeated every second.",
+   "exposures[1].timing.sonication_duration_s": "Each pulse train had a duration of 300 ms and a pulse train repetition interval of 1 s, with a rectangular envelope over the pulse train.",
+   "exposures[1].device.manufacturer": "A 1024 element, 550 kHz focused ultrasound transducer fitted with a membrane containing chilled, degassed water (ExAblate 2100, Insightec Ltd., Haifa, Israel) was afixed to the quadrature head coil, which kept it aligned in the MR space.",
+   "exposures[1].device.model": "A 1024 element, 550 kHz focused ultrasound transducer fitted with a membrane containing chilled, degassed water (ExAblate 2100, Insightec Ltd., Haifa, Israel) was afixed to the quadrature head coil, which kept it aligned in the MR space."
   },
   "flags": [
    {
@@ -42,6 +49,14 @@
    {
     "field": "exposures[0].in_situ.pressure_kpa",
     "reason": "In-situ intensity/pressure were estimated retrospectively from ex vivo hydrophone measurements of transmission through each animal's excised skull cap, then combined with per-animal power settings; reported as a range across the 6 LGN experiments with means given in the quote."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "Timing parameters are the paper's general stimulus description, not restated for the control site; control-site intensity is given only as about 83% of the LGN value (simulation), so intensity fields are not_reported."
    }
   ],
   "human_edited": false,
@@ -62,7 +77,21 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "n_sessions_per_subject": "first"
@@ -104,7 +133,7 @@
  "safety_notes": "Ultrasound parameters were within the FDA-approved safety limit for Isppa (<190 W/cm2) but exceeded the Ispta limit (<720 mW/cm2) due to the high sonication repetition rate; bioheat simulation estimated a temperature rise of 1.3 +/- 0.9 degC at the LGN; the paper cites a companion histological study finding no evidence of microscopic tissue injury in these sheep even with longer sonication durations and multiple days of treatment.",
  "exposures": [
   {
-   "label": "MR-guided TUS of the lateral geniculate nucleus (LGN), with non-LGN (medial putamen/internal capsule) active control sonication",
+   "label": "MR-guided TUS of the lateral geniculate nucleus (LGN)",
    "target": {
     "terms": [
      "lateral_geniculate_nucleus"
@@ -178,6 +207,104 @@
       "flagged": false
      },
      "in_situ.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 50.0,
+    "duty_cycle_mismatch": false
+   }
+  },
+  {
+   "label": "TUS of non-LGN control site, 10 mm anterior to LGN (active control)",
+   "target": {
+    "terms": [
+     "putamen",
+     "internal_capsule"
+    ],
+    "label": "control non-LGN location (10 mm anterior to LGN, medial putamen and adjacent internal capsule)"
+   },
+   "device": {
+    "family": "insightec",
+    "manufacturer": "Insightec Ltd.",
+    "model": "ExAblate 2100 (1024-element phased array)"
+   },
+   "fundamental_frequency_khz": 550,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 1,
+    "pulse_repetition_frequency_hz": 500,
+    "duty_cycle_pct": 50,
+    "sonication_duration_s": 0.3,
+    "protocol_description": "Three 20-min blocks of non-LGN control spot sonication followed the two LGN blocks; each block cycled four interleaved 15 s conditions (no stimulus, light-only, TUS-only, light-plus-TUS). Pulse train parameters are those stated for the TUS stimulus in general (550 kHz, 1 ms pulses, PRF 500 Hz, 300 ms trains every 1 s); the paper estimates intensity at the control site as about 83% of that at the LGN."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
       "quote_verified": true,
       "second_pass": "agree",
       "tiebreak": null,

@@ -22,6 +22,7 @@ Your output is parsed by a script. Return the JSON object and nothing else.
 
 ```json
 {
+  "file": "the PDF filename you were given, copied exactly",
   "title": "verbatim title as printed, or null",
   "first_author_surname": "surname only, no initials, or null",
   "year": 1958,

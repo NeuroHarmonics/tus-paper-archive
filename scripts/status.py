@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
 """Print the current state of the archive.
 
-Every number here used to be written into the handoff documents by hand,
-where it went stale within days: one claimed 398 papers when there were 413,
-described citekeys in a format that had been replaced, and devoted three sections
-to an API problem that had since been designed away. A fact that a script can
-compute does not belong in prose.
+Every number is computed, so none is written into documents by hand.
 
   uv run scripts/status.py
 """
@@ -26,7 +22,6 @@ OOS = LIBRARY / "_out_of_scope"
 def main() -> int:
     man = (read_json(DATA / "manifest.json", {}) or {}).get("papers", {})
     cands = (read_json(DATA / "sweep-candidates.json", {}) or {}).get("candidates", {})
-    kd = (read_json(DATA / "key-documents.json", {}) or {}).get("documents", {})
     v = load_screening()
     held = {(p.get("doi") or "").lower() for p in man.values()}
 
@@ -34,7 +29,6 @@ def main() -> int:
     print(f"  papers in the manifest      {len(man)}")
     for cls, n in Counter(p.get("record_class") for p in man.values()).most_common():
         print(f"      {cls or 'unclassified':22} {n}")
-    print(f"  key documents (reading list){len(kd):>5}")
     print(f"  parked by a scope ruling    {sum(1 for x in v.values() if x.get('parked_class')):>5}"
           f"   (data/parked-regeneration.md)")
 
@@ -56,12 +50,10 @@ def main() -> int:
     print(f"  awaiting a decision         {len(unspec)}"
           f"   (data/needs-decision.md)")
 
-    # No want-list number here, deliberately. acquire.py owns that calculation --
-    # it dedups against held titles as well as DOIs, and re-applies the parts of
-    # the bar that need no judgement to verdicts made before the current criteria. A
-    # second implementation here disagreed with it (32 against 3) because it
-    # skipped both, and two copies of a rule is two rules. Reading the CSV
-    # instead is no better: it claimed 62 when 61 had already been filed.
+    # No want-list number here. acquire.py owns that calculation: it dedups
+    # against held titles as well as DOIs and re-applies the parts of the bar
+    # that need no judgement, so a second implementation would disagree with it,
+    # and wanted.csv goes stale as papers are filed.
     print("  want-list                   run acquire.py, then open data/wanted.html")
 
     print("\nEXTRACTION")

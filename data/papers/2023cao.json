@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2023cao",
  "doi": "10.1109/tbme.2022.3231343",
  "provenance": {
@@ -17,7 +17,14 @@
    "exposures[0].timing.sonication_duration_s": "US stimulation pulse parameters were shown the Fig. 2(b) with 2 ms pulse duration (PD), 250 Hz pulse repetition frequency (PRF), 200 ms total sonication duration (SD), and pulse interval (PI) 5 s.",
    "exposures[0].in_situ.pressure_kpa": "And the peak sparse pressure (pr) (with rat skull) is 0.32 MPa with pulse intensity integrals (PII) of 6.57 mJ/cm<sup>2</sup> (corresponding to spatial-peak pulse-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P P A } } \\right)$ of 3.28 $\\mathrm { w } / \\mathrm { c m } ^ { 2 }$ , and spatial-peak temporal-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P T A } } \\right)$ of 1.64 W/cm<sup>2</sup>).",
    "exposures[0].in_situ.isppa_w_cm2": "And the peak sparse pressure (pr) (with rat skull) is 0.32 MPa with pulse intensity integrals (PII) of 6.57 mJ/cm<sup>2</sup> (corresponding to spatial-peak pulse-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P P A } } \\right)$ of 3.28 $\\mathrm { w } / \\mathrm { c m } ^ { 2 }$ , and spatial-peak temporal-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P T A } } \\right)$ of 1.64 W/cm<sup>2</sup>).",
-   "exposures[0].in_situ.ispta_w_cm2": "And the peak sparse pressure (pr) (with rat skull) is 0.32 MPa with pulse intensity integrals (PII) of 6.57 mJ/cm<sup>2</sup> (corresponding to spatial-peak pulse-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P P A } } \\right)$ of 3.28 $\\mathrm { w } / \\mathrm { c m } ^ { 2 }$ , and spatial-peak temporal-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P T A } } \\right)$ of 1.64 W/cm<sup>2</sup>)."
+   "exposures[0].in_situ.ispta_w_cm2": "And the peak sparse pressure (pr) (with rat skull) is 0.32 MPa with pulse intensity integrals (PII) of 6.57 mJ/cm<sup>2</sup> (corresponding to spatial-peak pulse-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P P A } } \\right)$ of 3.28 $\\mathrm { w } / \\mathrm { c m } ^ { 2 }$ , and spatial-peak temporal-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P T A } } \\right)$ of 1.64 W/cm<sup>2</sup>).",
+   "exposures[1].fundamental_frequency_khz": "The same ultrasound parameters stimulated the WKY, SHR, US-NTS, and Sham groups.",
+   "exposures[1].timing.pulse_duration_ms": "The same ultrasound parameters stimulated the WKY, SHR, US-NTS, and Sham groups.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "The same ultrasound parameters stimulated the WKY, SHR, US-NTS, and Sham groups.",
+   "exposures[1].timing.sonication_duration_s": "The same ultrasound parameters stimulated the WKY, SHR, US-NTS, and Sham groups.",
+   "exposures[1].in_situ.pressure_kpa": "And the peak sparse pressure (pr) (with rat skull) is 0.32 MPa with pulse intensity integrals (PII) of 6.57 mJ/cm<sup>2</sup> (corresponding to spatial-peak pulse-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P P A } } \\right)$ of 3.28 $\\mathrm { w } / \\mathrm { c m } ^ { 2 }$ , and spatial-peak temporal-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P T A } } \\right)$ of 1.64 W/cm<sup>2</sup>).",
+   "exposures[1].in_situ.isppa_w_cm2": "And the peak sparse pressure (pr) (with rat skull) is 0.32 MPa with pulse intensity integrals (PII) of 6.57 mJ/cm<sup>2</sup> (corresponding to spatial-peak pulse-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P P A } } \\right)$ of 3.28 $\\mathrm { w } / \\mathrm { c m } ^ { 2 }$ , and spatial-peak temporal-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P T A } } \\right)$ of 1.64 W/cm<sup>2</sup>).",
+   "exposures[1].in_situ.ispta_w_cm2": "And the peak sparse pressure (pr) (with rat skull) is 0.32 MPa with pulse intensity integrals (PII) of 6.57 mJ/cm<sup>2</sup> (corresponding to spatial-peak pulse-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P P A } } \\right)$ of 3.28 $\\mathrm { w } / \\mathrm { c m } ^ { 2 }$ , and spatial-peak temporal-average intensities $\\left( \\mathrm { I } _ { \\mathrm { S P T A } } \\right)$ of 1.64 W/cm<sup>2</sup>)."
   },
   "flags": [
    {
@@ -35,6 +42,14 @@
    {
     "field": "exposures[0].free_field.pressure_kpa",
     "reason": "Only an in-situ (through-skull) acoustic measurement is reported; no free-field/water-only value is given in the text."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].timing",
+    "reason": "Numbers taken from the statement that the same parameters stimulated all groups; pressure at the motor cortex site not reported."
    }
   ],
   "human_edited": false,
@@ -55,10 +70,27 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "disagree",
+   "exposures[1].in_situ.isppa_w_cm2": "disagree",
+   "exposures[1].in_situ.ispta_w_cm2": "disagree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
-   "n_subjects": "second"
+   "n_subjects": "second",
+   "exposures[1].in_situ.pressure_kpa": "second",
+   "exposures[1].in_situ.isppa_w_cm2": "second",
+   "exposures[1].in_situ.ispta_w_cm2": "second"
   }
  },
  "model_system": [
@@ -66,7 +98,7 @@
  ],
  "species": "rat (spontaneously hypertensive rat, SHR; Wistar-Kyoto, WKY)",
  "conditions": [
-  "other"
+  "hypertension"
  ],
  "condition_other": "hypertension (spontaneously hypertensive rat model)",
  "n_subjects": [
@@ -165,6 +197,100 @@
       "quote_verified": true,
       "second_pass": "agree",
       "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 50.0
+   }
+  },
+  {
+   "label": "US stimulation of the motor cortex, Sham group (active control)",
+   "target": {
+    "terms": [
+     "motor_cortex"
+    ],
+    "label": "motor cortex region"
+   },
+   "device": {
+    "family": "not_reported",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 620,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": 320,
+    "isppa_w_cm2": 3.28,
+    "ispta_w_cm2": 1.64
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 2,
+    "pulse_repetition_frequency_hz": 250,
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": 0.2,
+    "protocol_description": "Sham group received US stimulation targeted at the motor cortex (0.2 mm of the bregma, 0.6 mm dextral of the dorsal midline) on the same schedule as the US-NTS group; the paper states the same ultrasound parameters were used for all groups."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "timing.duty_cycle_pct"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "in_situ.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "in_situ.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
       "flagged": false
      },
      "timing.pulse_duration_ms": {

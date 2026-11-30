@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2023webb",
  "doi": "10.1016/j.brs.2023.04.012",
  "model_system": [
@@ -46,7 +46,7 @@
     "label": "left or right lateral geniculate nucleus (LGN)"
    },
    "device": {
-    "family": "custom_built",
+    "family": "doppler_electronic",
     "manufacturer": "Doppler Electronic Technologies",
     "model": "256-element ultrasound transducer array (Remus phased-array system)"
    },
@@ -215,9 +215,13 @@
    {
     "field": "auditory_control",
     "reason": "The paper controls for auditory/vestibular confounds via post-offset-only analysis windows, hemisphere-specific effects, and an active (unfocused) sham rather than any of the listed auditory_control categories."
+   },
+   {
+    "field": "exposures[0].device.family",
+    "reason": "Was custom_built. The Remus 256-element array was made by Doppler Electronic Technologies, the same device 2022webb records under that maker; the family names the transducer's maker (2026-11-28)."
    }
   ],
-  "human_edited": false,
+  "human_edited": true,
   "notes": null,
   "second_pass": {
    "n_subjects": "agree",

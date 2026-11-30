@@ -1,0 +1,199 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2022yaoa",
+ "doi": "10.1016/j.neulet.2022.136825",
+ "model_system": [
+  "rodent"
+ ],
+ "species": "rat (Sprague Dawley)",
+ "conditions": [
+  "traumatic_brain_injury"
+ ],
+ "condition_other": null,
+ "n_subjects": [
+  18,
+  18
+ ],
+ "subject_unit": "animal",
+ "n_sessions_per_subject": 28,
+ "randomised": true,
+ "blinding": "not_reported",
+ "sham_type": [
+  "no_treatment_control"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "behaviour",
+  "histology_molecular"
+ ],
+ "readout_other": "Modified neurological severity score (mNSS); Y-maze spontaneous alternation; HE staining, immunohistochemistry, western blot, RT-PCR",
+ "readout_timing": "offline",
+ "anaesthesia": "anaesthetised",
+ "direction_of_effect": "not_assessed",
+ "direction_notes": "LITUS alone and combined with MSCs improved neurological and Y-maze scores and altered synaptic, neurotrophic and inflammatory markers relative to untreated TBI; neuromodulatory direction was not assessed.",
+ "adverse_events": "not_reported",
+ "safety_notes": "The vital signs of the rats were closely observed during the treatment period.",
+ "exposures": [
+  {
+   "label": "LITUS over the injury site (TBI + LITUS and TBI + MSCs + LITUS groups)",
+   "target": {
+    "terms": [
+     "parietal_lobe"
+    ],
+    "label": "the injured area / site of TBI (right parietal lobe)"
+   },
+   "device": {
+    "family": "other_manufacturer",
+    "manufacturer": "Dukang (Shijiazhuang, Hebei, China)",
+    "model": "DK-102 T"
+   },
+   "fundamental_frequency_khz": 800,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": 1.2,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 10,
+    "pulse_repetition_frequency_hz": 16.67,
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": "not_reported",
+    "protocol_description": "Pulse duration 10 ms and pulse repetition period 60 ms at 800 kHz, delivered to the injury site under isoflurane immediately after MSC injection; daily treatment for 28 days is stated in the conclusion; per-session duration not stated."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.duty_cycle_pct",
+     "timing.sonication_duration_s"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 16.67
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "The rats were divided into the following 5 groups of 18 rats each, according to the different treatment modalities, using a random number table: the sham group, the TBI group, the TBI + MSCs group, the TBI + LITUS group, and the TBI + MSCs + LITUS group.",
+   "n_sessions_per_subject": "In conclusion, an in situ MSCs injection combined with continuous daily LITUS treatment for 28 days",
+   "exposures[0].fundamental_frequency_khz": "The ultrasonic frequency of the device is 800 kHz, the pulse duration is 10 ms, and the pulse repetition period is 60 ms.",
+   "exposures[0].timing.pulse_duration_ms": "The ultrasonic frequency of the device is 800 kHz, the pulse duration is 10 ms, and the pulse repetition period is 60 ms.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "The ultrasonic frequency of the device is 800 kHz, the pulse duration is 10 ms, and the pulse repetition period is 60 ms.",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "The Isppa value was $1 . 2 \\mathrm { W / c m } ^ { 2 }$ .",
+   "exposures[0].device.manufacturer": "An ultrasonic stimulator (DK-102 T, Dukang, Shijiazhuang, Hebei, China)",
+   "exposures[0].device.model": "An ultrasonic stimulator (DK-102 T, Dukang, Shijiazhuang, Hebei, China)"
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "90 rats in 5 groups of 18; two groups received LITUS, so group sizes of the exposed groups are listed; total exposed not stated."
+   },
+   {
+    "field": "n_sessions_per_subject",
+    "reason": "Only the conclusion states daily LITUS for 28 days; Methods say treatment was given immediately after MSC injection without stating the number of sessions."
+   },
+   {
+    "field": "exposures[0].timing.pulse_repetition_frequency_hz",
+    "reason": "PRF converted from the stated pulse repetition period of 60 ms (1000/60 = 16.67 Hz)."
+   },
+   {
+    "field": "exposures[0].timing.duty_cycle_pct",
+    "reason": "Duty cycle and sonication duration not stated."
+   },
+   {
+    "field": "exposures[0].unspecified_domain.isppa_w_cm2",
+    "reason": "Isppa given without stating whether it is a free-field or in situ value."
+   },
+   {
+    "field": "exposures[0].target.terms",
+    "reason": "Target is the site of TBI (right parietal lobe bone window); probe placed on the injury site; terms chosen as parietal_lobe."
+   },
+   {
+    "field": "sham_type",
+    "reason": "The sham group underwent craniotomy without impact and no ultrasound; no sham ultrasound arm described."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}

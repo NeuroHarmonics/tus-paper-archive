@@ -1,0 +1,209 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2012wahab",
+ "doi": "10.1118/1.4729712",
+ "model_system": [
+  "invertebrate"
+ ],
+ "species": "earthworm (Lumbricus terrestris)",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": 6,
+ "subject_unit": "animal",
+ "n_sessions_per_subject": 1,
+ "randomised": "not_reported",
+ "blinding": "not_reported",
+ "sham_type": [
+  "none"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "invasive_electrophysiology"
+ ],
+ "readout_other": "giant axon action-potential amplitude and conduction velocity (oscilloscope, normalised to baseline)",
+ "readout_timing": "offline",
+ "anaesthesia": "anaesthetised",
+ "direction_of_effect": "inhibitory",
+ "direction_notes": "Action-potential amplitude and conduction velocity decreased with cumulative radiation-force impulse (amplitude to zero in 3 of 5 worms); an initial amplitude rise was not statistically significant.",
+ "adverse_events": "not_reported",
+ "safety_notes": "No recovery of the action potential within about 15 min after the experiments; thermal rise estimated at about 0.01 C and sonications judged well below the cavitation threshold.",
+ "exposures": [
+  {
+   "label": "825 kHz HIFU pulse trains on earthworm giant axon",
+   "target": {
+    "terms": [
+     "earthworm_neurons"
+    ],
+    "label": "the giant axon of a live earthworm"
+   },
+   "device": {
+    "family": "other_manufacturer",
+    "manufacturer": "King Acoustic Technologies",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 825,
+   "free_field": {
+    "pressure_kpa": [
+     100,
+     210,
+     420,
+     700
+    ],
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": 0.0025
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 0.05,
+    "pulse_repetition_frequency_hz": 100,
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": [
+     15,
+     30,
+     45,
+     60,
+     75
+    ],
+    "protocol_description": "Single electric pulse to the transducer every 0.01 s (ringing about 50 microseconds); four pressure levels combined with pulse-train durations of 15-75 s; 1-min rest after each train; 8 to 25 exposures per worm in one day."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.duty_cycle_pct"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "unspecified_domain.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 0.5
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "Sonication protocols described below were applied to six worms, though problems described below rendered the data from Worm 3 unusable.",
+   "n_sessions_per_subject": "Each worm was involved in only one experiment, and all exposures were completed on a single day.",
+   "exposures[0].fundamental_frequency_khz": "The HIFU transducer (King Acoustic Technologies, Washington, DC) was 10 cm in diameter and possessed a focal length of 9 cm. The resonant frequency of the transducer was 825 kHz.",
+   "exposures[0].device.manufacturer": "The HIFU transducer (King Acoustic Technologies, Washington, DC) was 10 cm in diameter and possessed a focal length of 9 cm. The resonant frequency of the transducer was 825 kHz.",
+   "exposures[0].device.family": "The HIFU transducer (King Acoustic Technologies, Washington, DC) was 10 cm in diameter and possessed a focal length of 9 cm. The resonant frequency of the transducer was 825 kHz.",
+   "exposures[0].free_field.pressure_kpa": "Four different energy levels were employed, corresponding to maximum focal pressures of approximately 0.1 MPa, 0.21 MPa, 0.42 MPa, and 0.7 MPa.",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "In the case of the highest energy pulse (maximum pressure 0.7 MPa), the time-averaged intensity for the pulse is about 25 $\\mathrm { W } / \\mathrm { m } ^ { 2 }$ $( 2 . 5 \\times 1 0 ^ { - 3 } \\mathrm { W } / \\mathrm { c m } ^ { 2 } )$ .",
+   "exposures[0].timing.pulse_duration_ms": "Ringing of the transducer following the single-pulse excitation resulted in a pressure trace that rose very rapidly and then decayed over a duration of approximately 50 microseconds.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "The HIFU transducer was driven by a pulser (Model 5800, Parametrics, Inc., Waltham, MA) that supplied a single electric pulse to the transducer every 0.01 s (100 Hz repetition rate).",
+   "exposures[0].timing.sonication_duration_s": "Pulse-train durations of 15s, 30s, 45s, 60s, and 75 s were used in the experiments."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "Stated as 'approximately 50 microseconds' (ringing decay of a single electrical pulse); recorded as 0.05 ms. Not a sine tone burst."
+   },
+   {
+    "field": "exposures[0].timing.duty_cycle_pct",
+    "reason": "Duty cycle described only as 'very low'; no number stated."
+   },
+   {
+    "field": "exposures[0].free_field.pressure_kpa",
+    "reason": "Maximum focal pressure; 'peak negative pressure' range 0.1-0.7 MPa also stated later. Measured in a tank of degassed water in the next sentence (hydrophone, about 15% accuracy)."
+   },
+   {
+    "field": "exposures[0].unspecified_domain.ispta_w_cm2",
+    "reason": "Time-averaged intensity for the highest-pressure level only (0.7 MPa); stated as 25 W/m2 = 2.5e-3 W/cm2; medium not stated."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "Six worms exposed; Worm 3 data discarded (bubble introduction), five analysed. Enrolled number recorded."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "disagree",
+   "exposures[0].in_situ.isppa_w_cm2": "disagree",
+   "exposures[0].in_situ.ispta_w_cm2": "disagree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "exposures[0].in_situ.pressure_kpa": "second",
+   "exposures[0].in_situ.isppa_w_cm2": "second",
+   "exposures[0].in_situ.ispta_w_cm2": "second"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2026mirg",
  "doi": "10.1038/s44384-025-00037-2",
  "model_system": [
@@ -137,6 +137,96 @@
      }
     }
    }
+  },
+  {
+   "label": "Sham ultrasound over frontal bone, PRF 1 kHz, PD 500 us, PNP 486.2 kPa, PTD 250 ms (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "frontal bone of the mouse skull"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "In-house lithium niobate transparent ultrasound transducer (TUT), 3 x 3 mm"
+   },
+   "fundamental_frequency_khz": 12000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": 486.2,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 0.5,
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": 0.25,
+    "protocol_description": "A sham ultrasound stimulus (PRF 1 kHz; PD 500 us; PNP 486.2 kPa; PTD 250 ms) was applied over the frontal bone of the mouse skull as an auditory-confound control, alongside a 1 kHz auditory stimulus (85 dB, 250 ms); neither evoked significant hemodynamic changes."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.duty_cycle_pct"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 50.0
+   }
   }
  ],
  "provenance": {
@@ -154,7 +244,13 @@
    "exposures[0].device.model": "A key aspect of our study is the use of a custom-made TUT",
    "exposures[0].device.manufacturer": "A key aspect of our study is the use of a custom-made TUT",
    "exposures[0].in_situ.pressure_kpa": "Similarly, in Fig. 3g–l, we examined the effect of increasing PNP from 230.8 to 486.2 kPa at PRF: 1000 Hz, $\\operatorname { P D } \\colon 5 0 0 \\mu s ,$ and PTD: 250 ms.",
-   "exposures[0].in_situ.isppa_w_cm2": "The maximum $\\mathrm { I _ { S P P A } }$ was 4.9 W/cm<sup>2</sup>, and the maximum MI was 0.12."
+   "exposures[0].in_situ.isppa_w_cm2": "The maximum $\\mathrm { I _ { S P P A } }$ was 4.9 W/cm<sup>2</sup>, and the maximum MI was 0.12.",
+   "exposures[1].timing.pulse_duration_ms": "a sham ultrasound stimulus (PRF: 1 kHz; PD: 500 μs; PNP: 486.2 kPa; PTD: 250 ms) over the frontal bone of the mouse skull (Supplementary Fig. 6)",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "a sham ultrasound stimulus (PRF: 1 kHz; PD: 500 μs; PNP: 486.2 kPa; PTD: 250 ms) over the frontal bone of the mouse skull (Supplementary Fig. 6)",
+   "exposures[1].timing.sonication_duration_s": "a sham ultrasound stimulus (PRF: 1 kHz; PD: 500 μs; PNP: 486.2 kPa; PTD: 250 ms) over the frontal bone of the mouse skull (Supplementary Fig. 6)",
+   "exposures[1].device.model": "A key aspect of our study is the use of a custom-made TUT",
+   "exposures[1].fundamental_frequency_khz": "Therefore, we fixed the ultrasonic stimulation frequency at 12 MHz for this study.",
+   "exposures[1].in_situ.pressure_kpa": "To address this, we applied a 1 kHz auditory stimulus (85 dB, 250 ms) and a sham ultrasound stimulus (PRF: 1 kHz; PD: 500 μs; PNP: 486.2 kPa; PTD: 250 ms) over the frontal bone of the mouse skull (Supplementary Fig. 6); neither evoked significant hemodynamic changes, suggesting that our observed responses arise via non-auditory pathways."
   },
   "flags": [
    {
@@ -188,6 +284,14 @@
    {
     "field": "sham_type",
     "reason": "Sham ultrasound with the same parameters delivered over the frontal bone, plus a 1 kHz auditory stimulus; shown in supplementary figure."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "The paper calls this a 'sham ultrasound stimulus' with stated PNP; whether the transducer emitted real output at the frontal bone is not explicit, and its frequency, device and pressure domain are not stated (device copied from exposure 0)."
    }
   ],
   "human_edited": false,
@@ -208,13 +312,30 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "disagree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "disagree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "disagree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "exposures[0].in_situ.pressure_kpa": "second",
    "exposures[0].in_situ.isppa_w_cm2": "second",
    "exposures[0].unspecified_domain.pressure_kpa": "second",
-   "exposures[0].unspecified_domain.isppa_w_cm2": "second"
+   "exposures[0].unspecified_domain.isppa_w_cm2": "second",
+   "exposures[1].fundamental_frequency_khz": "second",
+   "exposures[1].in_situ.pressure_kpa": "second",
+   "exposures[1].unspecified_domain.pressure_kpa": "second"
   }
  }
 }

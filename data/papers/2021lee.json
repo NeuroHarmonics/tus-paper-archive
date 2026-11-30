@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2021lee",
  "doi": "10.1109/tuffc.2020.3014183",
  "model_system": [
@@ -123,6 +123,83 @@
      }
     }
    }
+  },
+  {
+   "label": "FUS focus 5 mm off the median nerve (off target) (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "focus off the median nerve (nerve positioned 5 mm away)"
+   },
+   "device": {
+    "family": "sonic_concepts",
+    "manufacturer": "SonicConcepts, Bothell, WA, USA",
+    "model": "four element, 1.1-MHz FUS transducer (driven by Verasonics Vantage)"
+   },
+   "fundamental_frequency_khz": 1100,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "not_reported",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 0.005,
+    "protocol_description": "Off-target FUS sonications (focus 5 mm from the median nerve) were randomised with on-target FUS and no-FUS pulses among 14-15 heat pulses in one subject; off-target FUS parameters are not separately stated."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -138,7 +215,12 @@
    "exposures[0].fundamental_frequency_khz": "The other 128 elements were connected to an RF matching box for a four element, 1.1-MHz FUS transducer (SonicConcepts, Bothell, WA, USA).",
    "exposures[0].in_situ.pressure_kpa": "Varying levels of displacement for the five subjects were measured using a 5-ms FUS pulse (5.6- and 7.9-MPa peak rarefactional pressure).",
    "exposures[0].in_situ.isppa_w_cm2": "Derated peak negative pressures used in phantoms were under 10.9-MPa peak negative pressure $( \\mathrm { M I } = 1 0 . 1 $ $7 2 . 3  { \\mathrm { ~ \\textrm ~ { ~ ~ } ~ } }  { \\mathrm { W / c m ^ { 2 } } }  { I _ { \\mathrm { S P P A } } } )$ and under 7.9 MPa (MI 7.5, $2 9 . 4 \\ \\mathrm { W / c m ^ { 2 } } \\ I _ { \\mathrm { S P P A } } )$ in humans.",
-   "exposures[0].timing.sonication_duration_s": "Therefore, to generate an image at 41 mm from the transducer face (aperture of 9.94 mm), the TOF (71 μs) sets the extended FUS burst to be an integer multiple of the TOF. To reach a burst pulse duration of 5 ms, matching pulse durations seen in previous PNS neuromodulation studies, 70 bursts of ultrasound without interval between pulse trains were transmitted during the FUS push."
+   "exposures[0].timing.sonication_duration_s": "Therefore, to generate an image at 41 mm from the transducer face (aperture of 9.94 mm), the TOF (71 μs) sets the extended FUS burst to be an integer multiple of the TOF. To reach a burst pulse duration of 5 ms, matching pulse durations seen in previous PNS neuromodulation studies, 70 bursts of ultrasound without interval between pulse trains were transmitted during the FUS push.",
+   "exposures[1].device.manufacturer": "The other 128 elements were connected to an RF matching box for a four element, 1.1-MHz FUS transducer (SonicConcepts, Bothell, WA, USA).",
+   "exposures[1].device.model": "The other 128 elements were connected to an RF matching box for a four element, 1.1-MHz FUS transducer (SonicConcepts, Bothell, WA, USA).",
+   "exposures[1].target.label": "Fig. 10 illustrates a representative displacement image when the focus was off the median nerve (white outline).",
+   "exposures[1].fundamental_frequency_khz": "The other 128 elements were connected to an RF matching box for a four element, 1.1-MHz FUS transducer (SonicConcepts, Bothell, WA, USA).",
+   "exposures[1].timing.sonication_duration_s": "To investigate acute effects of FUS on sensory perception, a pulse duration of 5 ms was chosen to ensure FUS was applied during sensory stimulus conduction based on the average conduction velocity in a healthy human subject [51] and the approximate distance of the FUS focus to the thermal stimulus (approximately 5–6 cm)."
   },
   "flags": [
    {
@@ -168,6 +250,14 @@
    {
     "field": "exposures[0].timing.sonication_duration_s",
     "reason": "5 ms converted to 0.005 s."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].target",
+    "reason": "Off-target focus is 5 mm from the median nerve in the forearm; recorded as other. Parameters not restated for the off-target condition."
    }
   ],
   "human_edited": false,
@@ -188,11 +278,32 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "disagree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "disagree",
+   "exposures[1].in_situ.isppa_w_cm2": "disagree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "disagree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "disagree",
+   "exposures[1].timing.duty_cycle_pct": "disagree",
+   "exposures[1].timing.sonication_duration_s": "disagree"
   },
   "tiebreak": {
    "exposures[0].in_situ.pressure_kpa": "second",
-   "exposures[0].unspecified_domain.pressure_kpa": "second"
+   "exposures[0].unspecified_domain.pressure_kpa": "second",
+   "exposures[1].fundamental_frequency_khz": "second",
+   "exposures[1].in_situ.pressure_kpa": "both_defensible",
+   "exposures[1].in_situ.isppa_w_cm2": "both_defensible",
+   "exposures[1].timing.pulse_duration_ms": "second",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "second",
+   "exposures[1].timing.duty_cycle_pct": "second",
+   "exposures[1].timing.sonication_duration_s": "second"
   }
  }
 }

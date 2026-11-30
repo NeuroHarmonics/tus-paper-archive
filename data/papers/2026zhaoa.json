@@ -1,0 +1,198 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2026zhaoa",
+ "doi": "10.31083/jin49895",
+ "model_system": [
+  "rodent"
+ ],
+ "species": "rat (Sprague-Dawley)",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": 6,
+ "subject_unit": "animal",
+ "n_sessions_per_subject": 1,
+ "randomised": true,
+ "blinding": "single",
+ "sham_type": [
+  "inactive_transducer"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "invasive_electrophysiology",
+  "behaviour"
+ ],
+ "readout_other": "PVT local field potentials (power spectral density, sample entropy); cervical EMG; pinch-reflex recovery time",
+ "readout_timing": "offline",
+ "anaesthesia": "anaesthetised",
+ "direction_of_effect": "excitatory",
+ "direction_notes": "TUS shortened emergence time from etomidate anaesthesia and shifted LFPs towards the awake pattern (lower 4-8 Hz power, higher 30-200 Hz power, higher sample entropy).",
+ "adverse_events": "not_reported",
+ "safety_notes": null,
+ "exposures": [
+  {
+   "label": "TUS to paraventricular thalamus (PVT) in etomidate-anaesthetised rats",
+   "target": {
+    "terms": [
+     "thalamus"
+    ],
+    "label": "paraventricular nucleus of the thalamus (PVT)"
+   },
+   "device": {
+    "family": "not_reported",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": "not_reported",
+   "free_field": {
+    "pressure_kpa": 510,
+    "isppa_w_cm2": 8.67,
+    "ispta_w_cm2": 0.43
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 50,
+    "pulse_repetition_frequency_hz": 1,
+    "duty_cycle_pct": 5,
+    "sonication_duration_s": 300,
+    "protocol_description": "50 ms pulse duration, 1 Hz pulse repetition rate, 5% duty cycle, 5 minutes of stimulation, delivered once immediately after etomidate induction (15 mg/kg i.p.) via a 3D-printed conical collimator with coupling gel."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "fundamental_frequency_khz",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 5.0,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "Rats were randomly assigned to the TUS group (n = 6) or the Sham group (n = 6).",
+   "n_sessions_per_subject": "Rats assigned to the TUS group received 5 minutes of low-intensity transcranial ultrasound stimulation, immediately followed by continuous LFPs monitoring until full recovery of consciousness.",
+   "exposures[0].timing.pulse_duration_ms": "The stimulation protocol was configured with the following parameters: 50 ms pulse duration, 1 Hz pulse repetition rate, 5% duty cycle, and 5 minutes of stimulation.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "The stimulation protocol was configured with the following parameters: 50 ms pulse duration, 1 Hz pulse repetition rate, 5% duty cycle, and 5 minutes of stimulation.",
+   "exposures[0].timing.duty_cycle_pct": "The stimulation protocol was configured with the following parameters: 50 ms pulse duration, 1 Hz pulse repetition rate, 5% duty cycle, and 5 minutes of stimulation.",
+   "exposures[0].timing.sonication_duration_s": "The stimulation protocol was configured with the following parameters: 50 ms pulse duration, 1 Hz pulse repetition rate, 5% duty cycle, and 5 minutes of stimulation.",
+   "exposures[0].free_field.pressure_kpa": "Under these parameters, the system produced a peak negative pressure of 0.51 MPa, measured in free water, corresponding to a spatial peak pulse-average intensity (Isppa) of 8.67 W/cm<sup>2</sup> and a peak temporal-average intensity (Ispta) of 0.43 W/cm<sup>2</sup>",
+   "exposures[0].free_field.isppa_w_cm2": "Under these parameters, the system produced a peak negative pressure of 0.51 MPa, measured in free water, corresponding to a spatial peak pulse-average intensity (Isppa) of 8.67 W/cm<sup>2</sup> and a peak temporal-average intensity (Ispta) of 0.43 W/cm<sup>2</sup>",
+   "exposures[0].free_field.ispta_w_cm2": "Under these parameters, the system produced a peak negative pressure of 0.51 MPa, measured in free water, corresponding to a spatial peak pulse-average intensity (Isppa) of 8.67 W/cm<sup>2</sup> and a peak temporal-average intensity (Ispta) of 0.43 W/cm<sup>2</sup>"
+  },
+  "flags": [
+   {
+    "field": "exposures[0].fundamental_frequency_khz",
+    "reason": "Carrier frequency and transducer are not stated anywhere in the text."
+   },
+   {
+    "field": "exposures[0].timing.duty_cycle_pct",
+    "reason": "Stated 50 ms pulse at 1 Hz PRF is 5% duty cycle, consistent."
+   },
+   {
+    "field": "blinding",
+    "reason": "Only outcome assessment and data analysis stated as blinded; coded single."
+   },
+   {
+    "field": "exposures[0].in_situ",
+    "reason": "Water-measured values only; in_situ left null as the paper gives no tissue values but the transmission path included skull."
+   },
+   {
+    "field": "anaesthesia",
+    "reason": "Isoflurane for surgery and stereotaxic setup; experiment under etomidate; coded anaesthetised."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "disagree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "disagree",
+   "exposures[0].in_situ.isppa_w_cm2": "disagree",
+   "exposures[0].in_situ.ispta_w_cm2": "disagree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "n_subjects": "second",
+   "exposures[0].in_situ.pressure_kpa": "second",
+   "exposures[0].in_situ.isppa_w_cm2": "second",
+   "exposures[0].in_situ.ispta_w_cm2": "second"
+  }
+ }
+}

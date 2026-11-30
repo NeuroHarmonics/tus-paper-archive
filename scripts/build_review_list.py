@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Build a browsable list of every in-scope paper, for a human scope review.
 
-The point is scanning: 500+ titles grouped so that anything mis-scoped stands
-out. Each row shows the title, year, journal, record class, and the criterion it
+Titles are grouped so that anything mis-scoped stands out. Each row shows the title, year, journal, record class, and the criterion it
 was admitted under, with a link to the DOI and a tick box that persists.
 
   uv run scripts/build_review_list.py

@@ -16,13 +16,14 @@ import sys
 from pathlib import Path
 
 from common import DATA, LIBRARY, load_screening, read_json
+from common import INGEST
 
 
 def main() -> int:
     verdicts, seen = load_screening(), {}
 
     sw = (read_json(DATA / "sweep-candidates.json", {}) or {}).get("candidates", {})
-    ing = (read_json(DATA / "ingest.json", {}) or {}).get("records", {})
+    ing = (read_json(INGEST, {}) or {}).get("records", {})
     for r in ing.values():
         if r.get("doi"):
             seen[r["doi"]] = r

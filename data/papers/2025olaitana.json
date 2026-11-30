@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2025olaitana",
  "doi": "10.1101/2025.10.26.684693",
  "model_system": [
@@ -136,6 +136,86 @@
      }
     }
    }
+  },
+  {
+   "label": "LIFU to corpus callosum, anatomical control (active control)",
+   "target": {
+    "terms": [
+     "corpus_callosum"
+    ],
+    "label": "off-target region, the corpus callosum"
+   },
+   "device": {
+    "family": "olympus_panametrics",
+    "manufacturer": "Olympus-ims",
+    "model": "XMS-310-B"
+   },
+   "fundamental_frequency_khz": 10000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "not_reported",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": "not_reported",
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": 80,
+    "protocol_description": "The anatomical control group received the same LIFU stimulation as the treatment groups, but the transducer was aimed at an off-target region, the corpus callosum."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms",
+     "timing.pulse_repetition_frequency_hz",
+     "timing.duty_cycle_pct"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -151,7 +231,11 @@
    "exposures[0].timing.duty_cycle_pct": "<table><tr><td rowspan=\"2\">Coupling Parameter</td><td rowspan=\"2\">Abbreviation</td><td rowspan=\"2\">PRF (Hz)</td><td rowspan=\"2\">Duty Cycle (DC)</td><td rowspan=\"2\">PRI (ms)</td><td rowspan=\"2\">PI (ms)</td><td>Expected</td></tr><tr><td>Impact</td></tr><tr><td>Theta-Beta (8:16 Hz)</td><td>BT</td><td>8</td><td>50%</td><td>125</td><td>62.5</td><td>Inhibition</td></tr><tr><td>Delta-Beta (2:16 Hz)</td><td>BD</td><td>2</td><td>12.5%</td><td>500</td><td>62.5</td><td>Inhibition</td></tr><tr><td>Theta-High Beta (7:28 Hz)</td><td>HBT</td><td>7</td><td>25%</td><td>142.86</td><td>35.7</td><td>Excitation</td></tr><tr><td>Theta-Gamma (5:50 Hz)</td><td>GT</td><td>5</td><td>10%</td><td>200</td><td>20</td><td>Excitation</td></tr><tr><td>Theta-High Gamma (7:70 Hz)</td><td>HGT</td><td>7</td><td>10%</td><td>142.86</td><td>14.29</td><td>Excitation</td></tr><tr><td>Gamma Only (50 Hz)</td><td></td><td>50</td><td>100%</td><td>20</td><td>0</td><td>Excitation</td></tr></table>",
    "exposures[0].timing.sonication_duration_s": "The experimental arrangement—with the LIFU transducer aimed at the PLC and recording electrode in the NAcc—is described in detail in the methods section (Figure 1A). Three 80-second LIFU trains (8:16 Hz), each separated by 30 minutes, were applied between electrically stimulated dopamine release.",
    "n_sessions_per_subject": "Representative FSCV color plots and concentration-time traces illustrate persistent augmentation of dopamine release across all three LIFU sessions (Fig. 3A).",
-   "exposures[0].timing.pulse_duration_ms": "<table><tr><td rowspan=\"2\">Coupling Parameter</td><td rowspan=\"2\">Abbreviation</td><td rowspan=\"2\">PRF (Hz)</td><td rowspan=\"2\">Duty Cycle (DC)</td><td rowspan=\"2\">PRI (ms)</td><td rowspan=\"2\">PI (ms)</td><td>Expected</td></tr><tr><td>Impact</td></tr><tr><td>Theta-Beta (8:16 Hz)</td><td>BT</td><td>8</td><td>50%</td><td>125</td><td>62.5</td><td>Inhibition</td></tr><tr><td>Delta-Beta (2:16 Hz)</td><td>BD</td><td>2</td><td>12.5%</td><td>500</td><td>62.5</td><td>Inhibition</td></tr><tr><td>Theta-High Beta (7:28 Hz)</td><td>HBT</td><td>7</td><td>25%</td><td>142.86</td><td>35.7</td><td>Excitation</td></tr><tr><td>Theta-Gamma (5:50 Hz)</td><td>GT</td><td>5</td><td>10%</td><td>200</td><td>20</td><td>Excitation</td></tr><tr><td>Theta-High Gamma (7:70 Hz)</td><td>HGT</td><td>7</td><td>10%</td><td>142.86</td><td>14.29</td><td>Excitation</td></tr><tr><td>Gamma Only (50 Hz)</td><td></td><td>50</td><td>100%</td><td>20</td><td>0</td><td>Excitation</td></tr></table>"
+   "exposures[0].timing.pulse_duration_ms": "<table><tr><td rowspan=\"2\">Coupling Parameter</td><td rowspan=\"2\">Abbreviation</td><td rowspan=\"2\">PRF (Hz)</td><td rowspan=\"2\">Duty Cycle (DC)</td><td rowspan=\"2\">PRI (ms)</td><td rowspan=\"2\">PI (ms)</td><td>Expected</td></tr><tr><td>Impact</td></tr><tr><td>Theta-Beta (8:16 Hz)</td><td>BT</td><td>8</td><td>50%</td><td>125</td><td>62.5</td><td>Inhibition</td></tr><tr><td>Delta-Beta (2:16 Hz)</td><td>BD</td><td>2</td><td>12.5%</td><td>500</td><td>62.5</td><td>Inhibition</td></tr><tr><td>Theta-High Beta (7:28 Hz)</td><td>HBT</td><td>7</td><td>25%</td><td>142.86</td><td>35.7</td><td>Excitation</td></tr><tr><td>Theta-Gamma (5:50 Hz)</td><td>GT</td><td>5</td><td>10%</td><td>200</td><td>20</td><td>Excitation</td></tr><tr><td>Theta-High Gamma (7:70 Hz)</td><td>HGT</td><td>7</td><td>10%</td><td>142.86</td><td>14.29</td><td>Excitation</td></tr><tr><td>Gamma Only (50 Hz)</td><td></td><td>50</td><td>100%</td><td>20</td><td>0</td><td>Excitation</td></tr></table>",
+   "exposures[1].fundamental_frequency_khz": "A 10 MHz miniature case immersion transducer (XMS-310-B; Olympus-ims, Waltham, MA) with a 2 mm element diameter and 6 mm focal length was used.",
+   "exposures[1].device.manufacturer": "A 10 MHz miniature case immersion transducer (XMS-310-B; Olympus-ims, Waltham, MA) with a 2 mm element diameter and 6 mm focal length was used.",
+   "exposures[1].device.model": "A 10 MHz miniature case immersion transducer (XMS-310-B; Olympus-ims, Waltham, MA) with a 2 mm element diameter and 6 mm focal length was used.",
+   "exposures[1].timing.sonication_duration_s": "Both protocols employed a 10 MHz carrier frequency delivered in 80-second trains, differentiated by pulse repetition intervals to generate their respective oscillatory configurations (Figure 2A)."
   },
   "flags": [
    {
@@ -173,6 +257,14 @@
    {
     "field": "n_sessions_per_subject",
     "reason": "Each animal received three trains in one experiment; session count not stated."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].timing",
+    "reason": "Paper says the control received the same LIFU stimulation as the treatment groups, which used several PRF/duty-cycle patterns; no single control pattern is stated, so timing is not_reported."
    }
   ],
   "human_edited": false,
@@ -193,12 +285,27 @@
    "exposures[0].timing.pulse_duration_ms": "disagree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "disagree"
   },
   "tiebreak": {
    "n_subjects": "unresolvable",
    "n_sessions_per_subject": "second",
-   "exposures[0].timing.pulse_duration_ms": "second"
+   "exposures[0].timing.pulse_duration_ms": "second",
+   "exposures[1].timing.sonication_duration_s": "second"
   }
  }
 }

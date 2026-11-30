@@ -1,0 +1,220 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2024yoon",
+ "doi": "10.1016/j.brs.2024.11.007",
+ "model_system": [
+  "human_patient"
+ ],
+ "species": "human",
+ "conditions": [
+  "traumatic_brain_injury",
+  "other"
+ ],
+ "condition_other": "post-traumatic migraine-type headache in veterans with mild TBI",
+ "n_subjects": 2,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": 5,
+ "randomised": "not_reported",
+ "blinding": "not_reported",
+ "sham_type": [
+  "none"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "clinical_scale",
+  "other_mri",
+  "behaviour"
+ ],
+ "readout_other": "Brief Pain Inventory; MIDAS; PCL-5; MoCA; MRI (DWI, SWI, T2/FLAIR, MP-RAGE) before and after",
+ "readout_timing": "offline",
+ "anaesthesia": null,
+ "direction_of_effect": "mixed_or_unclear",
+ "direction_notes": "Patient B showed substantial improvement in headache severity and disability while patient A showed modest or no improvement; symptoms returned to baseline at 1-month follow-up.",
+ "adverse_events": "observed",
+ "safety_notes": "No moderate to severe adverse effects; patient B reported a mild, transient headache during LIFU; no acute intracranial abnormalities on MRI.",
+ "exposures": [
+  {
+   "label": "Bilateral caudate head LIFU (two parameter sets, one per patient)",
+   "target": {
+    "terms": [
+     "caudate_nucleus"
+    ],
+    "label": "bilateral head of caudate nuclei"
+   },
+   "device": {
+    "family": "brainsonix",
+    "manufacturer": "Brainsonix",
+    "model": "BX Pulsar 1002"
+   },
+   "fundamental_frequency_khz": 650,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": [
+     0.52697,
+     0.71902
+    ]
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": [
+     2,
+     5
+    ],
+    "pulse_repetition_frequency_hz": [
+     250,
+     10
+    ],
+    "duty_cycle_pct": [
+     50,
+     5
+    ],
+    "sonication_duration_s": 30,
+    "protocol_description": "Ten 30 s sonications over 10 minutes with 30 s off between sonications, daily for 5 days; patient A: PW 2 ms, PRF 250 Hz, DF 0.5; patient B: PW 5 ms, PRF 10 Hz, DF 0.05."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "Two veterans, a 25-year-old male and a 37-year-old female, with a history of mTBI and persistent migraine-type PTH underwent daily LIFU treatment for 5 consecutive days",
+   "n_sessions_per_subject": "Two veterans, a 25-year-old male and a 37-year-old female, with a history of mTBI and persistent migraine-type PTH underwent daily LIFU treatment for 5 consecutive days",
+   "exposures[0].fundamental_frequency_khz": "Both employed a 650 kHz carrier wave",
+   "exposures[0].timing.pulse_duration_ms": "The first patient, the 25-year-old male, received a pulse width (PW) of 2 ms, a pulse repetition frequency (PRF) of 250 Hz, and a duty factor (DF) of 0.5, giving an ISPTA.3 of 526.97 mW/cm<sup>2</sup>. For the second patient, the 37-year-old female, the LIFU parameters were PW of 5 ms, PRF of 10 Hz, and DF of 0.05 with an ISPTA.3 of 719.02 mW/cm",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "The first patient, the 25-year-old male, received a pulse width (PW) of 2 ms, a pulse repetition frequency (PRF) of 250 Hz, and a duty factor (DF) of 0.5, giving an ISPTA.3 of 526.97 mW/cm<sup>2</sup>. For the second patient, the 37-year-old female, the LIFU parameters were PW of 5 ms, PRF of 10 Hz, and DF of 0.05 with an ISPTA.3 of 719.02 mW/cm",
+   "exposures[0].timing.duty_cycle_pct": "The first patient, the 25-year-old male, received a pulse width (PW) of 2 ms, a pulse repetition frequency (PRF) of 250 Hz, and a duty factor (DF) of 0.5, giving an ISPTA.3 of 526.97 mW/cm<sup>2</sup>. For the second patient, the 37-year-old female, the LIFU parameters were PW of 5 ms, PRF of 10 Hz, and DF of 0.05 with an ISPTA.3 of 719.02 mW/cm",
+   "exposures[0].timing.sonication_duration_s": "with each sonication having a duration of 30s",
+   "exposures[0].device.model": "device: Brainsonix BX Pulsar 1002",
+   "exposures[0].device.manufacturer": "device: Brainsonix BX Pulsar 1002",
+   "exposures[0].in_situ.ispta_w_cm2": "The first patient, the 25-year-old male, received a pulse width (PW) of 2 ms, a pulse repetition frequency (PRF) of 250 Hz, and a duty factor (DF) of 0.5, giving an ISPTA.3 of 526.97 mW/cm<sup>2</sup>."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].timing.duty_cycle_pct",
+    "reason": "Paper gives duty factor as 0.5 and 0.05; recorded as 50 and 5 % (unit conversion)."
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "Two patients received different parameter sets, listed in patient order (A then B)."
+   },
+   {
+    "field": "exposures[0].unspecified_domain.ispta_w_cm2",
+    "reason": "Given as ISPTA.3 (derated) in mW/cm2, converted to W/cm2; domain not otherwise stated; paper notes output was not verified by hydrophone."
+   },
+   {
+    "field": "exposures[0].free_field.pressure_kpa",
+    "reason": "No pressure reported."
+   },
+   {
+    "field": "exposures[0].target.terms",
+    "reason": "Only the left caudate was sonicated in session 1; sessions 2 to 5 targeted bilateral caudate heads."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "Case series of two patients; table values for MIDAS in patient A (68) differ from text (69)."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "disagree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "disagree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "exposures[0].in_situ.ispta_w_cm2": "second",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "second"
+  }
+ }
+}

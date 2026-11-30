@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2018legonb",
  "doi": "10.1038/s41598-018-28320-1",
  "model_system": [
@@ -127,6 +127,95 @@
     },
     "duty_cycle_computed_pct": 36.0
    }
+  },
+  {
+   "label": "Vertex (CZ) active control condition, reaction time experiment (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "the vertex of the head as determined using international 10-20 EEG electrode placement site CZ"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": 17.12,
+    "ispta_w_cm2": 6.16
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 0.36,
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": 0.5,
+    "protocol_description": "Active control condition in the reaction time experiment: tFUS delivered with identical parameters and timing to the vertex of the head (CZ, international 10-20 placement), 100 msec before the visual stimulus; same transducer and parameters as the M1 condition."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.duty_cycle_pct"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "free_field.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 36.0
+   }
   }
  ],
  "provenance": {
@@ -143,7 +232,13 @@
    "exposures[0].in_situ.pressure_kpa": "Thus, it is possible that our waveform combined with our relatively low intracranial modeled pressure of \\~120 kPa is not suficient for neural excitation.",
    "exposures[0].timing.pulse_duration_ms": "Channel 2 was set to deliver 180 cycles per pulse, and channel 1 was set to deliver 500 pulses, resulting in a 500 msec duration.",
    "exposures[0].timing.pulse_repetition_frequency_hz": "Channel 1 was set to deliver tFUS at a pulse repetition frequency (PRF) at 1 kHz and channel 2 was set to drive the transducer at 500 kHz in burst mode while using channel 1 as the trigger for channel 2.",
-   "exposures[0].timing.sonication_duration_s": "Channel 2 was set to deliver 180 cycles per pulse, and channel 1 was set to deliver 500 pulses, resulting in a 500 msec duration."
+   "exposures[0].timing.sonication_duration_s": "Channel 2 was set to deliver 180 cycles per pulse, and channel 1 was set to deliver 500 pulses, resulting in a 500 msec duration.",
+   "exposures[1].fundamental_frequency_khz": "For all experiments we used a custom-made single element focused transducer with a center frequency of 0.5 MHz, 30 mm aperture and 22 mm focal length.",
+   "exposures[1].free_field.isppa_w_cm2": "The calculated spatial peak pulse average intensity $( \\mathrm { I _ { s p p a } } )$ in free water was 17.12 W/cm<sup>2</sup> with a corresponding spatial peak temporal average $( \\hat { \\mathrm { { I } } } _ { \\mathrm { { s p t a } } } )$ of 6.16 W/cm<sup>2</sup>.",
+   "exposures[1].free_field.ispta_w_cm2": "The calculated spatial peak pulse average intensity $( \\mathrm { I _ { s p p a } } )$ in free water was 17.12 W/cm<sup>2</sup> with a corresponding spatial peak temporal average $( \\hat { \\mathrm { { I } } } _ { \\mathrm { { s p t a } } } )$ of 6.16 W/cm<sup>2</sup>.",
+   "exposures[1].timing.pulse_duration_ms": "Channel 2 was set to deliver 180 cycles per pulse, and channel 1 was set to deliver 500 pulses, resulting in a 500 msec duration.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "Channel 1 was set to deliver tFUS at a pulse repetition frequency (PRF) at 1 kHz and channel 2 was set to drive the transducer at 500 kHz in burst mode while using channel 1 as the trigger for channel 2.",
+   "exposures[1].timing.sonication_duration_s": "Channel 2 was set to deliver 180 cycles per pulse, and channel 1 was set to deliver 500 pulses, resulting in a 500 msec duration."
   },
   "flags": [
    {
@@ -161,6 +256,18 @@
    {
     "field": "auditory_control",
     "reason": "Paper describes provision of ear protection to mask any audible transducer buzzing rather than a listed auditory-control vocabulary mechanism; recorded as 'other'."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].target",
+    "reason": "Vertex (CZ) is not an anatomical structure in the target vocabulary; recorded as other. The modelled intracranial pressure of about 120 kPa is for M1 and is not copied to this exposure."
+   },
+   {
+    "field": "exposures[1].free_field.isppa_w_cm2",
+    "reason": "Free-water intensity and waveform are stated for all experiments with the same transducer; the active control used identical parameters per the Experiment 3 methods: Real and sham neuromodulation were delivered to the APB hotspot and an active control condition was also collected where tFUS was delivered with identical parameters and timing to the vertex of the head as determined using international 10–20 EEG electrode placement site CZ."
    }
   ],
   "human_edited": false,
@@ -181,7 +288,21 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "exposures[0].in_situ.pressure_kpa": "first"

@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Validate a screener's output against the batch it was given, before it counts.
 
-A screening wave is the one place in this pipeline where a model writes directly
-into the permanent record, so its output is checked rather than trusted. The
-failures this catches:
+Screener output is checked rather than trusted. The failures this catches:
 
-  - extra or missing keys, from an agent working to a stale output contract;
+  - missing keys, from an agent working to a stale output contract;
   - a verdict with no `doi`, which names no paper and cannot be applied;
   - fewer verdicts than the batch has papers, with nothing to say which were
     dropped, or verdicts for papers that are not in the batch at all.
@@ -80,20 +78,18 @@ def main() -> int:
         # chemogenetics study in an ultrasound journal, an MRI segmentation
         # paper. Those are correct E1s and must not be rejected.
         #
-        # The real error mode is narrower: 56 exclusions in wave 2 cited E1 for
-        # ultrasound IMAGING papers -- fetal lung, cortical bone, prostate --
-        # where ultrasound plainly was applied and the failure is intent (E4) or
-        # target (E2). Those say so in their own reason text, so that is what is
-        # checked. A file is not failed for an E1 whose reason is consistent.
+        # The error is narrower: an E1 for an ultrasound imaging paper, where
+        # ultrasound was applied and the failure is intent (E4) or target (E2).
+        # Those say so in their own reason text, so that is what is checked. A
+        # file is not failed for an E1 whose reason is consistent.
         IMAGING = re.compile(r"imag|diagnos|detect|sonograph|elastograph|B-mode"
                              r"|screening ultrasound|measur\w* .{0,20}thickness", re.I)
         e1 = [r for r in rows if isinstance(r, dict) and r.get("criterion") == "E1"]
         mislabelled = [r for r in e1 if IMAGING.search(r.get("reason") or "")]
         if mislabelled and args.fix:
-            # Repaired in code because it has recurred in four consecutive waves
-            # despite the prompt naming it explicitly. The condition is exact --
-            # criterion E1 and a reason that itself describes imaging -- so there
-            # is nothing to judge, and doing it by hand four times was the error.
+            # Repaired in code because it recurs despite the prompt naming it.
+            # The condition is exact (criterion E1 and a reason that describes
+            # imaging), so there is nothing to judge.
             for r in mislabelled:
                 r["criterion"] = "E4"
                 r["reason"] = (r.get("reason", "").rstrip(".") +

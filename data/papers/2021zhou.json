@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2021zhou",
  "doi": "10.1109/tbme.2021.3071807",
  "model_system": [
@@ -134,6 +134,101 @@
     "duty_cycle_computed_pct": 50.0,
     "duty_cycle_mismatch": false
    }
+  },
+  {
+   "label": "Ultrasound stimulation of primary visual cortex (V1) in chronic MPTP mouse model (active control)",
+   "target": {
+    "terms": [
+     "primary_visual_cortex"
+    ],
+    "label": "primary visual cortex (V1)"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 3800,
+   "free_field": {
+    "pressure_kpa": 190,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": 0.43
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 0.5,
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": 50,
+    "sonication_duration_s": 1,
+    "protocol_description": "V1 (non-STN region) was stimulated as a control in the MPTP+V1+US group (and in healthy mice for c-Fos), with US parameters stated to be consistent with those used for the STN group; the collimator was redesigned so the focus was about 0.5 mm from the skull."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 50.0,
+    "duty_cycle_mismatch": false
+   }
   }
  ],
  "provenance": {
@@ -153,7 +248,14 @@
    "exposures[0].timing.duty_cycle_pct": "The ultrasound wave was delivered to the STN with 1 kHz PRF, 50% DC, 1 s SD, and 4 s ISI, and significantly induced neuronal activity in the STN.",
    "exposures[0].timing.sonication_duration_s": "The ultrasound wave was delivered to the STN with 1 kHz PRF, 50% DC, 1 s SD, and 4 s ISI, and significantly induced neuronal activity in the STN.",
    "exposures[0].free_field.pressure_kpa": "The negative acoustic pressure in free space was 190 kPa and the spatial-peak temporal-average intensity $\\mathrm { ( I _ { s p t a } ) }$ was 430 mW/cm<sup>2</sup> (corresponding with MI of 0.17).",
-   "exposures[0].free_field.ispta_w_cm2": "The negative acoustic pressure in free space was 190 kPa and the spatial-peak temporal-average intensity $\\mathrm { ( I _ { s p t a } ) }$ was 430 mW/cm<sup>2</sup> (corresponding with MI of 0.17)."
+   "exposures[0].free_field.ispta_w_cm2": "The negative acoustic pressure in free space was 190 kPa and the spatial-peak temporal-average intensity $\\mathrm { ( I _ { s p t a } ) }$ was 430 mW/cm<sup>2</sup> (corresponding with MI of 0.17).",
+   "exposures[1].fundamental_frequency_khz": "Five days after collimator installation, STN+US and V1+US mice received 30 min of ultrasound stimulation, the US parameters were consistent with those used for the MPTP+STN+PD mice.",
+   "exposures[1].free_field.pressure_kpa": "Five days after collimator installation, STN+US and V1+US mice received 30 min of ultrasound stimulation, the US parameters were consistent with those used for the MPTP+STN+PD mice.",
+   "exposures[1].free_field.ispta_w_cm2": "Five days after collimator installation, STN+US and V1+US mice received 30 min of ultrasound stimulation, the US parameters were consistent with those used for the MPTP+STN+PD mice.",
+   "exposures[1].timing.pulse_duration_ms": "Five days after collimator installation, STN+US and V1+US mice received 30 min of ultrasound stimulation, the US parameters were consistent with those used for the MPTP+STN+PD mice.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "Five days after collimator installation, STN+US and V1+US mice received 30 min of ultrasound stimulation, the US parameters were consistent with those used for the MPTP+STN+PD mice.",
+   "exposures[1].timing.duty_cycle_pct": "Five days after collimator installation, STN+US and V1+US mice received 30 min of ultrasound stimulation, the US parameters were consistent with those used for the MPTP+STN+PD mice.",
+   "exposures[1].timing.sonication_duration_s": "Five days after collimator installation, STN+US and V1+US mice received 30 min of ultrasound stimulation, the US parameters were consistent with those used for the MPTP+STN+PD mice."
   },
   "flags": [
    {
@@ -175,6 +277,14 @@
    {
     "field": "exposures[0].device.manufacturer",
     "reason": "Transducer was custom-fabricated in-house (PZT-8 ceramic, housing 3D-printed); no overall device manufacturer/model is given beyond the piezoelectric ceramic material source (Siansonic)."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].timing",
+    "reason": "Parameters copied from the STN exposure on the strength of the statement that V1 parameters were consistent with STN; the paper gives the statement for the c-Fos groups only and the V1 collimator geometry differed."
    }
   ],
   "human_edited": false,
@@ -195,7 +305,21 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
   },
   "tiebreak": {
    "n_subjects": "neither"

@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """Collapse preprint / version-of-record pairs into a single paper record.
 
-A preprint and its published version are one paper. We want the preprint in the
-archive as soon as it appears, then merged when the journal version lands --
-keeping one entry, not two.
+A preprint and its published version are one paper. The preprint enters the
+archive when it appears and is merged into the journal version when that is
+held, leaving one entry.
 
 Detection, in order of authority:
   1. Crossref `relation.has-preprint` on the PUBLISHED record. This is the
      reliable direction: a bioRxiv DOI usually advertises no relation at all,
-     while the journal record points back at it. 29 of our published records
-     carry this.
+     while the journal record points back at it.
   2. Crossref `relation.is-preprint-of` on the preprint, when present.
   3. Fallback: near-identical title + same first author + close year. Proposed
      for review, never merged automatically -- errata and conference abstracts
-     also share a parent's title, and merging those would be wrong (C16, C19).
+     also share a parent's title, and must not be merged into it.
 
 The version of record wins: it supplies the citekey, year and bibliographic
 fields, and the preprint DOI is retained on the record.
@@ -26,9 +25,9 @@ fields, and the preprint DOI is retained on the record.
 
 --similar finds the pairs no metadata links: a held preprint and a held paper that
 share most authors and much of their title and abstract. A journal often retitles
-the paper, so neither Crossref, bioRxiv nor a title match connects the two; five
-such pairs were published in v2026.09.0. Two papers by one group can look alike,
-so each pair is read before it is merged with --confirm PREPRINT=PUBLISHED.
+the paper, so neither Crossref, bioRxiv nor a title match connects the two. Two
+papers by one group can look alike, so each pair is read before it is merged
+with --confirm PREPRINT=PUBLISHED.
 
 Merging needs both halves held. --find-published looks for the half we do not
 hold: for each preprint record it asks Crossref afresh (the cache is as old as
@@ -84,6 +83,18 @@ def is_preprint_record(rec: dict) -> bool:
                                             "10.31234/", "10.2139/"))
 
 
+def get_retrying(c: "httpx.Client", url: str, **kw) -> "httpx.Response":
+    """GET, retrying a rate limit (429) or a server error (5xx) with backoff. The last
+    response is returned whatever its status, so the caller still raises on an error."""
+    for wait in (2, 5, 15, 30, 0):
+        r = c.get(url, **kw)
+        if r.status_code != 429 and r.status_code < 500:
+            return r
+        if wait:
+            time.sleep(float(r.headers.get("retry-after") or wait))
+    return r
+
+
 def find_published(papers: dict) -> int:
     """Report a version of record for each preprint record that has one."""
     held = {(p.get("doi") or "").lower() for p in papers.values()}
@@ -95,14 +106,14 @@ def find_published(papers: dict) -> int:
             hits: dict[str, str] = {}
             # An HTTP error is reported, never read as "not published".
             try:
-                r = c.get(f"https://api.crossref.org/works/{p['doi']}")
+                r = get_retrying(c, f"https://api.crossref.org/works/{p['doi']}")
                 if r.status_code != 404:
                     r.raise_for_status()
                     rel = r.json()["message"].get("relation") or {}
                     for item in rel.get("is-preprint-of", []) or []:
                         if (vid := (item.get("id") or "").lower()).startswith("10."):
                             hits[vid] = "crossref_relation"
-                r = c.get("https://api.crossref.org/works", params={
+                r = get_retrying(c, "https://api.crossref.org/works", params={
                     "rows": 5, "filter": "type:journal-article",
                     "query.bibliographic": p.get("title") or "", "query.author": first_author(p)})
                 r.raise_for_status()
@@ -113,7 +124,8 @@ def find_published(papers: dict) -> int:
                     if sim >= TITLE_SIM and first_author(p) and first_author(p) in fams:
                         hits.setdefault(w["DOI"].lower(), f"title_sim={sim:.2f}+first_author")
             except (httpx.HTTPError, ValueError, KeyError) as e:
-                print(f"  {ck}: lookup failed ({type(e).__name__}); not checked")
+                code = getattr(getattr(e, "response", None), "status_code", "")
+                print(f"  {ck}: lookup failed ({type(e).__name__} {code}); not checked")
                 continue
             for vor, why in hits.items():
                 found += 1
@@ -199,8 +211,8 @@ def main() -> int:
             da, db = a.get("doi"), b.get("doi")
             if not da or not db or da in seen or db in seen:
                 continue
-            # An erratum or conference abstract legitimately shares its parent's
-            # title (C16, C19). Never propose merging those.
+            # An erratum or conference abstract shares its parent's title and
+            # must not be merged into it, so never propose merging those.
             if {a.get("record_class"), b.get("record_class")} & {
                     "erratum", "conference_abstract", "letter_commentary"}:
                 continue

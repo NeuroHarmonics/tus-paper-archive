@@ -17,7 +17,7 @@ a pipeline: your output is parsed by a script, not read by a person.
    year, journal and usually an abstract.
 3. For each record: apply the four conditions, then the exclusions, then the worked examples.
    A worked example in `INCLUSION.md` always wins over your own reasoning.
-4. Write the JSON array described below to the output path you are given. Write the file  
+4. Write the JSON array described below to the output path you are given. Write the file;
    do not print the verdicts as your reply. Your reply should be one line: how many you
    screened and the split.
 
@@ -44,7 +44,7 @@ A JSON array, one object per paper, written to the given path:
     "record_class": "primary_study" | "review" | "systematic_review" | "meta_analysis"
       | "conference_abstract" | "methods_tool" | "simulation_only" | "case_report"
       | "letter_commentary" | "consensus_guideline" | "erratum" | "protocol" | "book" | "other",
-    "criterion": "E1".."E9" for an exclusion, null when relevant,
+    "criterion": "E1".."E10" for an exclusion, null when relevant,
     "reason": "one sentence naming the condition or exclusion that decided it",
     "resolved_by": "agent",
     "under_current_criteria": true
@@ -64,7 +64,7 @@ A JSON array, one object per paper, written to the given path:
 **If you cannot decide, return `unspecified`.** That is a correct, useful answer: a human
 resolves it and may sharpen the bar. Guessing is the one thing you must not do: a wrong
 `relevant` puts a bad record into a published database, and a wrong `not_relevant` buries a
-paper in an exclusion ledger that is never re-examined.
+paper in an exclusion ledger that is rarely re-examined.
 
 Return `unspecified` when:
 - the text is too thin to apply the bar (a title alone, when scope turns on method detail);
@@ -87,6 +87,8 @@ examples in `INCLUSION.md` carry precedent.
   differentiation or neurite outgrowth is out, as is a cut, crushed or conduit-bridged
   nerve, a spinal cord lesion or a stem cell culture. Protective, anti-inflammatory and
   disease-modifying aims are in, whatever the endpoints. Glia are neural tissue.
+- **E10, the full text must be in English.** A paper written in another language is out
+  even when its abstract is in English; a title in square brackets is PubMed's mark for one.
 - **Reanalyses are E3.** A paper reanalysing an exposure already reported elsewhere, or
   pooling published exposures, adds no new exposure. Added participants or sessions do.
 - **Research letters are in** when they report the authors' own exposure; only a letter

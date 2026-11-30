@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2018lee",
  "doi": "10.1186/s12868-018-0459-3",
  "model_system": [
@@ -135,6 +135,92 @@
     "duty_cycle_computed_pct": 50.0,
     "duty_cycle_mismatch": false
    }
+  },
+  {
+   "label": "Off-target locations: lateral or caudal to the motor target, including unilateral auditory areas (active control)",
+   "target": {
+    "terms": [
+     "other",
+     "auditory_cortex"
+    ],
+    "label": "off-target locations (lateral or caudal to the target, few millimeters away and including unilateral auditory areas)"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "in-house-built miniature wearable FUS transducer (PZT ceramic element, American Piezo Ceramics)"
+   },
+   "fundamental_frequency_khz": 600,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "not_reported",
+    "pulse_duration_ms": 1,
+    "pulse_repetition_frequency_hz": 500,
+    "duty_cycle_pct": 50,
+    "sonication_duration_s": 0.3,
+    "protocol_description": "tFUS was intentionally delivered to off-target locations (lateral or caudal to the target, few millimeters away and including unilateral auditory areas) to examine the spatial specificity in stimulation; no responses were detected. The paper states no separate sonication parameters for these locations."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 50.0,
+    "duty_cycle_mismatch": false
+   }
   }
  ],
  "provenance": {
@@ -155,7 +241,12 @@
    "exposures[0].in_situ.isppa_w_cm2": "The range of acoustic intensities used for the experiment was 2.3–14.9 W/cm2 Isppa for the awake sessions, 7.5–14.9 W/cm2 Isppa for the ketamine/xylazine sessions, and 9.0–14.9 W/cm2 Isppa for the isoflurane sessions.",
    "exposures[0].in_situ.pressure_kpa": "such signs were not observed in the present study with 14.9 W/cm2 Isppa (7.5 W/cm2 Ispta, 0.67 MPa, MI of 0.86).",
    "exposures[0].in_situ.ispta_w_cm2": "such signs were not observed in the present study with 14.9 W/cm2 Isppa (7.5 W/cm2 Ispta, 0.67 MPa, MI of 0.86).",
-   "sham_type": "Also, tFUS was intentionally delivered to of-target locations (lateral or caudal to the target, few millimeters away and including unilateral auditory areas) to examine the spatial specificity in stimulation."
+   "sham_type": "Also, tFUS was intentionally delivered to of-target locations (lateral or caudal to the target, few millimeters away and including unilateral auditory areas) to examine the spatial specificity in stimulation.",
+   "exposures[1].fundamental_frequency_khz": "A fundamental frequency (FF) of 600  kHz was used to actuate the miniature transducer, and the acoustic intensity profile of the FUS transducer was characterized along the sonication direction as well as on the transversal plane at the focus (Fig. 1b).",
+   "exposures[1].timing.pulse_duration_ms": "Based on our previous studies [37], we used the acoustic parameters (Fig. 1f) as follows: pulse repetition frequency (PRF) of 500 Hz, tone burst duration (TBD) of 1 ms (i.e., a duty cycle of 50%), and sonication duration of 300 ms, with a 5–10  s inter-stimulation interval (ISI), with varying acoustic output (see below).",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "Based on our previous studies [37], we used the acoustic parameters (Fig. 1f) as follows: pulse repetition frequency (PRF) of 500 Hz, tone burst duration (TBD) of 1 ms (i.e., a duty cycle of 50%), and sonication duration of 300 ms, with a 5–10  s inter-stimulation interval (ISI), with varying acoustic output (see below).",
+   "exposures[1].timing.duty_cycle_pct": "Based on our previous studies [37], we used the acoustic parameters (Fig. 1f) as follows: pulse repetition frequency (PRF) of 500 Hz, tone burst duration (TBD) of 1 ms (i.e., a duty cycle of 50%), and sonication duration of 300 ms, with a 5–10  s inter-stimulation interval (ISI), with varying acoustic output (see below).",
+   "exposures[1].timing.sonication_duration_s": "Based on our previous studies [37], we used the acoustic parameters (Fig. 1f) as follows: pulse repetition frequency (PRF) of 500 Hz, tone burst duration (TBD) of 1 ms (i.e., a duty cycle of 50%), and sonication duration of 300 ms, with a 5–10  s inter-stimulation interval (ISI), with varying acoustic output (see below)."
   },
   "flags": [
    {
@@ -173,6 +264,14 @@
    {
     "field": "exposures[0].free_field.isppa_w_cm2",
     "reason": "Stated in the transducer characterization section as the device's maximum output capability; not explicitly labeled as a free-field (water tank) versus in-situ (post-skull) measurement, but appears in the context of the pre-derating device characterization, distinct from the sonication-parameters section that explicitly discusses skull derating."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].device",
+    "reason": "Device copied from exposure 0 because the same wearable transducer and headgear were used; the paper states no parameters (frequency, timing, intensity) for the off-target sonications."
    }
   ],
   "human_edited": false,
@@ -193,10 +292,30 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "disagree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "disagree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "disagree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "disagree",
+   "exposures[1].timing.duty_cycle_pct": "disagree",
+   "exposures[1].timing.sonication_duration_s": "disagree"
   },
   "tiebreak": {
-   "exposures[0].free_field.isppa_w_cm2": "second"
+   "exposures[0].free_field.isppa_w_cm2": "second",
+   "exposures[1].fundamental_frequency_khz": "second",
+   "exposures[1].timing.pulse_duration_ms": "second",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "second",
+   "exposures[1].timing.duty_cycle_pct": "second",
+   "exposures[1].timing.sonication_duration_s": "second",
+   "exposures[1].in_situ.isppa_w_cm2": "first"
   }
  }
 }

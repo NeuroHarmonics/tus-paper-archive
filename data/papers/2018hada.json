@@ -1,0 +1,168 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2018hada",
+ "doi": "10.1017/cjn.2018.331",
+ "model_system": [
+  "ex_vivo_tissue"
+ ],
+ "species": "rat (Sprague-Dawley)",
+ "conditions": [
+  "stroke"
+ ],
+ "condition_other": null,
+ "n_subjects": "not_reported",
+ "subject_unit": "preparation",
+ "n_sessions_per_subject": null,
+ "randomised": null,
+ "blinding": null,
+ "sham_type": [
+  "no_treatment_control"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "histology_molecular"
+ ],
+ "readout_other": "slice water content; western blot of phospho-NR2A (Y1325)",
+ "readout_timing": "offline",
+ "anaesthesia": null,
+ "direction_of_effect": "not_assessed",
+ "direction_notes": "LIUS before OGD or NMDA reduced slice water content and NMDAR NR2A tyrosine phosphorylation in an intensity-dependent manner (largest at 100 mW/cm2); neural activity was not measured.",
+ "adverse_events": null,
+ "safety_notes": null,
+ "exposures": [
+  {
+   "label": "LIUS to hippocampal slices",
+   "target": {
+    "terms": [
+     "brain_slice",
+     "hippocampus"
+    ],
+    "label": "rat hippocampal slices"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "self-manufactured (not named)",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 1000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": null,
+    "reported_as": null,
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": [
+     0.03,
+     0.05,
+     0.1
+    ]
+   },
+   "timing": {
+    "waveform": "continuous",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 1200,
+    "protocol_description": "Continuous-mode 1 MHz ultrasound at 30, 50 or 100 mW/cm2 for 20 minutes applied to slices in culture dishes on the transducer before OGD or NMDA incubation (1 hour)."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-30"
+  },
+  "source_quotes": {
+   "exposures[0].fundamental_frequency_khz": "Briefly, a self-manufactured ultrasound generator that produces ultrasonic waves of 1 MHz frequency was set to continuous mode.",
+   "exposures[0].timing.sonication_duration_s": "The hippocampal slices in their cell culture dishes were placed on ultrasound transducers and stimulated by ultrasound with acoustic intensities of 30, 50, or $1 0 0 \\mathrm { m W } / \\mathrm { c m } ^ { 2 }$ for 20 minutes before further drug or OGD treatment (Figure 1C).",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "The hippocampal slices in their cell culture dishes were placed on ultrasound transducers and stimulated by ultrasound with acoustic intensities of 30, 50, or $1 0 0 \\mathrm { m W } / \\mathrm { c m } ^ { 2 }$ for 20 minutes before further drug or OGD treatment (Figure 1C).",
+   "exposures[0].device.family": "Briefly, a self-manufactured ultrasound generator that produces ultrasonic waves of 1 MHz frequency was set to continuous mode.",
+   "exposures[0].device.manufacturer": "Briefly, a self-manufactured ultrasound generator that produces ultrasonic waves of 1 MHz frequency was set to continuous mode.",
+   "exposures[0].device.model": "Briefly, a self-manufactured ultrasound generator that produces ultrasonic waves of 1 MHz frequency was set to continuous mode."
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "Number of rats not stated; n = 10 slices per group in the figure legends."
+   },
+   {
+    "field": "exposures[0].unspecified_domain.ispta_w_cm2",
+    "reason": "Called 'acoustic intensities'; domain and intensity type not stated (continuous mode, so recorded as Ispta by default)."
+   },
+   {
+    "field": "exposures[0].device.family",
+    "reason": "Described as a self-manufactured generator; transducer maker not named."
+   },
+   {
+    "field": "conditions",
+    "reason": "Ischaemia modelled by oxygen and glucose deprivation and NMDA-induced edema in slices; mapped to stroke."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}

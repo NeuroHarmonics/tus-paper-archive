@@ -1,0 +1,174 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2026yana",
+ "doi": "10.3390/life16111782",
+ "model_system": [
+  "human_patient"
+ ],
+ "species": "human",
+ "conditions": [
+  "other"
+ ],
+ "condition_other": "autism spectrum disorder with hyperactive/impulsive symptoms and comorbid ADHD",
+ "n_subjects": 9,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": 20,
+ "randomised": false,
+ "blinding": "none",
+ "sham_type": [
+  "none"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "cerebral_haemodynamics",
+  "clinical_scale"
+ ],
+ "readout_other": "fNIRS (ETG-4100) functional connectivity; ATEC; RBS-R; CARS-2; SRS-2",
+ "readout_timing": "offline",
+ "anaesthesia": null,
+ "direction_of_effect": "mixed_or_unclear",
+ "direction_notes": "Single-arm pilot; ATEC and RBS-R scores fell over time but cannot be attributed to tFUS. No significant corrected FC changes; exploratory global and interhemispheric FC dipped after tFUS and rebounded at 1-month follow-up.",
+ "adverse_events": "none_observed",
+ "safety_notes": "Therapist observation during sessions and caregiver structured interviews at baseline, post, 1- and 3-month follow-up; no serious adverse events, no scalp heat or headaches.",
+ "exposures": [
+  {
+   "label": "L-DLPFC tFUS, 20 sessions over 4 weeks",
+   "target": {
+    "terms": [
+     "dorsolateral_prefrontal_cortex"
+    ],
+    "label": "left dorsolateral prefrontal cortex (L-DLPFC)"
+   },
+   "device": {
+    "family": "neurofus",
+    "manufacturer": "Sonic Concepts (sold by Brainbox)",
+    "model": "DPX-500-4CH transducer with NeuroFus PRO TPO-203"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "simulation",
+    "reported_as": "single_value",
+    "pressure_kpa": 595,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": "not_reported",
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": "not_reported",
+    "protocol_description": "One 30-min tFUS session per day, 5 days per week for 4 weeks (20 sessions), delivered in a blocked design with neuronavigation; pulse timing parameters are shown only in Figure 1."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms",
+     "timing.pulse_repetition_frequency_hz",
+     "timing.duty_cycle_pct",
+     "timing.sonication_duration_s"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "Table 2. Clinical-scale scores obtained from each evaluation stage (N = 9).",
+   "n_sessions_per_subject": "Participants received one 30 min tFUS session per day, 5 days per week for 4 consecutive weeks, for a total of 20 stimulation sessions.",
+   "exposures[0].fundamental_frequency_khz": "The four-element DPX-500-4CH transducer coupled with the NeuroFus PRO TPO-203 system (Sonic Concepts, Brainbox Ltd., Cardiff, UK; fundamental frequency: 500 kHz) was utilized.",
+   "exposures[0].in_situ.pressure_kpa": "The simulated in situ peak negative pressure (PNP) at the L-DLPFC target was 0.595 MPa at 500 kHz.",
+   "exposures[0].device.manufacturer": "The four-element DPX-500-4CH transducer coupled with the NeuroFus PRO TPO-203 system (Sonic Concepts, Brainbox Ltd., Cardiff, UK; fundamental frequency: 500 kHz) was utilized.",
+   "exposures[0].device.model": "The four-element DPX-500-4CH transducer coupled with the NeuroFus PRO TPO-203 system (Sonic Concepts, Brainbox Ltd., Cardiff, UK; fundamental frequency: 500 kHz) was utilized."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].timing",
+    "reason": "Pulse duration, PRF, duty cycle and sonication duration are shown only in Figure 1; the text gives only the 30-min session length. Waveform 'pulsed' inferred from the text's 'pulsed ultrasound waves' and the Figure 1 legend."
+   },
+   {
+    "field": "exposures[0].free_field",
+    "reason": "Text says all intensity values are free-field measurements but reports no intensity value in the text."
+   },
+   {
+    "field": "exposures[0].in_situ.reported_as",
+    "reason": "Simulation was subject-specific but a single PNP value (0.595 MPa) is given; unclear whether it is a mean."
+   },
+   {
+    "field": "exposures[0].in_situ.pressure_kpa",
+    "reason": "0.595 MPa peak negative pressure converted to 595 kPa."
+   },
+   {
+    "field": "conditions",
+    "reason": "ASD has no vocabulary term; recorded as other."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}

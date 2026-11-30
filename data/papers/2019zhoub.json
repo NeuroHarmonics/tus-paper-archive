@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2019zhoub",
  "doi": "10.34133/2019/1748489",
  "provenance": {
@@ -27,7 +27,15 @@
    "exposures[0].timing.duty_cycle_pct": "Transcranial ultrasound (3.8 MHz fundamental frequency, 50% duty cycle, 1 kHz pulse repetition frequency (PRF), 0.5 ms tone burst duration (TBD), 1 s sonication duration (SD), 4 s inter-stimulation interval (ISI), 30 min per day, and total 7 days) was applied to the STN or GP in awake, freely moving mice",
    "exposures[1].timing.duty_cycle_pct": "Transcranial ultrasound (3.8 MHz fundamental frequency, 50% duty cycle, 1 kHz pulse repetition frequency (PRF), 0.5 ms tone burst duration (TBD), 1 s sonication duration (SD), 4 s inter-stimulation interval (ISI), 30 min per day, and total 7 days) was applied to the STN or GP in awake, freely moving mice",
    "exposures[0].timing.sonication_duration_s": "Transcranial ultrasound (3.8 MHz fundamental frequency, 50% duty cycle, 1 kHz pulse repetition frequency (PRF), 0.5 ms tone burst duration (TBD), 1 s sonication duration (SD), 4 s inter-stimulation interval (ISI), 30 min per day, and total 7 days) was applied to the STN or GP in awake, freely moving mice",
-   "exposures[1].timing.sonication_duration_s": "Transcranial ultrasound (3.8 MHz fundamental frequency, 50% duty cycle, 1 kHz pulse repetition frequency (PRF), 0.5 ms tone burst duration (TBD), 1 s sonication duration (SD), 4 s inter-stimulation interval (ISI), 30 min per day, and total 7 days) was applied to the STN or GP in awake, freely moving mice"
+   "exposures[1].timing.sonication_duration_s": "Transcranial ultrasound (3.8 MHz fundamental frequency, 50% duty cycle, 1 kHz pulse repetition frequency (PRF), 0.5 ms tone burst duration (TBD), 1 s sonication duration (SD), 4 s inter-stimulation interval (ISI), 30 min per day, and total 7 days) was applied to the STN or GP in awake, freely moving mice",
+   "exposures[2].fundamental_frequency_khz": "The ultrasound parameters (Figure 1(g)) used here were as sollows: 3.8 MHz fundamental frequency, 1 kHz PRF, 50% DC, 1 s SD, and 4 s ISI for 30 min daily (Figure 1(g)).",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "The ultrasound parameters (Figure 1(g)) used here were as sollows: 3.8 MHz fundamental frequency, 1 kHz PRF, 50% DC, 1 s SD, and 4 s ISI for 30 min daily (Figure 1(g)).",
+   "exposures[2].timing.duty_cycle_pct": "The ultrasound parameters (Figure 1(g)) used here were as sollows: 3.8 MHz fundamental frequency, 1 kHz PRF, 50% DC, 1 s SD, and 4 s ISI for 30 min daily (Figure 1(g)).",
+   "exposures[2].timing.sonication_duration_s": "The ultrasound parameters (Figure 1(g)) used here were as sollows: 3.8 MHz fundamental frequency, 1 kHz PRF, 50% DC, 1 s SD, and 4 s ISI for 30 min daily (Figure 1(g)).",
+   "exposures[2].free_field.pressure_kpa": "The negative acoustic pressure was 0.19 MPa with a spatial-peak temporal-average intensity $( \\mathrm { { I } _ { \\mathrm { { s p t a } } } ) }$ of $4 3 0 \\mathrm { m W } / \\mathrm { c m } ^ { 2 }$ in free space.",
+   "exposures[2].free_field.ispta_w_cm2": "The negative acoustic pressure was 0.19 MPa with a spatial-peak temporal-average intensity $( \\mathrm { { I } _ { \\mathrm { { s p t a } } } ) }$ of $4 3 0 \\mathrm { m W } / \\mathrm { c m } ^ { 2 }$ in free space.",
+   "exposures[2].in_situ.pressure_kpa": "After passing through the mouse skull, the negative peak acoustic pressure was 0.10 MPa, and the $\\mathrm { { I } _ { \\mathrm { { s p t a } } } }$ was 180 $\\mathrm { m W } / { \\mathrm { c m } } ^ { 2 }$ .",
+   "exposures[2].in_situ.ispta_w_cm2": "After passing through the mouse skull, the negative peak acoustic pressure was 0.10 MPa, and the $\\mathrm { { I } _ { \\mathrm { { s p t a } } } }$ was 180 $\\mathrm { m W } / { \\mathrm { c m } } ^ { 2 }$ ."
   },
   "flags": [
    {
@@ -37,6 +45,14 @@
    {
     "field": "sham_type",
     "reason": "Groups I/II sham involved wearing an inactive (powered-off) transducer (inactive_transducer); a separate supplementary experiment stimulated V1 with real ultrasound as a control target (active_control_site)."
+   },
+   {
+    "field": "exposures[2]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[2]",
+    "reason": "V1 control is described in one sentence; frequency, timing, intensity and device for it are not stated and are recorded as not_reported (device copied from the STN and GP exposures, whose maker is also not reported)."
    }
   ],
   "human_edited": false,
@@ -71,10 +87,33 @@
    "exposures[1].timing.pulse_duration_ms": "agree",
    "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[1].timing.duty_cycle_pct": "agree",
-   "exposures[1].timing.sonication_duration_s": "agree"
+   "exposures[1].timing.sonication_duration_s": "agree",
+   "exposures[2].fundamental_frequency_khz": "disagree",
+   "exposures[2].free_field.pressure_kpa": "disagree",
+   "exposures[2].free_field.isppa_w_cm2": "agree",
+   "exposures[2].free_field.ispta_w_cm2": "disagree",
+   "exposures[2].in_situ.pressure_kpa": "disagree",
+   "exposures[2].in_situ.isppa_w_cm2": "agree",
+   "exposures[2].in_situ.ispta_w_cm2": "disagree",
+   "exposures[2].unspecified_domain.pressure_kpa": "agree",
+   "exposures[2].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[2].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[2].timing.pulse_duration_ms": "disagree",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "disagree",
+   "exposures[2].timing.duty_cycle_pct": "disagree",
+   "exposures[2].timing.sonication_duration_s": "disagree"
   },
   "tiebreak": {
-   "n_subjects": "first"
+   "n_subjects": "first",
+   "exposures[2].fundamental_frequency_khz": "second",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "second",
+   "exposures[2].timing.duty_cycle_pct": "second",
+   "exposures[2].timing.sonication_duration_s": "second",
+   "exposures[2].free_field.pressure_kpa": "second",
+   "exposures[2].free_field.ispta_w_cm2": "second",
+   "exposures[2].in_situ.pressure_kpa": "second",
+   "exposures[2].in_situ.ispta_w_cm2": "second",
+   "exposures[2].timing.pulse_duration_ms": "both_defensible"
   }
  },
  "model_system": [
@@ -317,6 +356,105 @@
     },
     "duty_cycle_computed_pct": 50.0,
     "duty_cycle_mismatch": false
+   }
+  },
+  {
+   "label": "UDBS of primary visual cortex in MPTP mice (active control)",
+   "target": {
+    "terms": [
+     "primary_visual_cortex"
+    ],
+    "label": "primary visual cortex (V1)"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 3800,
+   "free_field": {
+    "pressure_kpa": 190,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": 0.43
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": 100,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": 0.18
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "not_reported",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": 50,
+    "sonication_duration_s": 1,
+    "protocol_description": "V1 was chosen as a control target; ultrasound stimulation of V1 had little impact on the time to climb down the pole in the pole test (Supplementary Figure 9). Stimulation parameters for V1 are not stated."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "in_situ.isppa_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "free_field.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "in_situ.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     }
+    },
+    "pulse_duration_implied_ms": 0.5
    }
   }
  ]

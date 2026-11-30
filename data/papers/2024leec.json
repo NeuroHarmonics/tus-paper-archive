@@ -1,0 +1,337 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2024leec",
+ "doi": "10.1038/s41928-024-01240-x",
+ "model_system": [
+  "rodent"
+ ],
+ "species": "rat (Sprague-Dawley)",
+ "conditions": [
+  "epilepsy",
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": [
+  5,
+  6,
+  3
+ ],
+ "subject_unit": "animal",
+ "n_sessions_per_subject": 1,
+ "randomised": "not_reported",
+ "blinding": "not_reported",
+ "sham_type": [
+  "no_treatment_control"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "invasive_electrophysiology"
+ ],
+ "readout_other": "16-channel ECoG with shape-morphing cortex-adhesive sensor; HFO detection; seizure spike-wave power",
+ "readout_timing": "both",
+ "anaesthesia": "both",
+ "direction_of_effect": "inhibitory",
+ "direction_notes": "HFO-triggered 40 Hz PRF tFUS to right CA3 suppressed spike-wave amplitude and delta-to-beta power in kainic acid seizures compared with sham episodes.",
+ "adverse_events": "not_reported",
+ "safety_notes": null,
+ "exposures": [
+  {
+   "label": "tFUS to left visual cortex (acute recording test)",
+   "target": {
+    "terms": [
+     "visual_cortex"
+    ],
+    "label": "Rat's left visual cortex"
+   },
+   "device": {
+    "family": "not_reported",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": "not_reported",
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": 2.5,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": 50,
+    "sonication_duration_s": 0.2,
+    "protocol_description": "1 kHz PRF, 50% duty cycle, 2.5 W/cm2 Isppa, 200 ms sonication duration for 100 trials, in anaesthetised rats during ECoG recording."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "fundamental_frequency_khz",
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "unspecified_domain.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "pulse_duration_implied_ms": 0.5
+   }
+  },
+  {
+   "label": "Closed-loop tFUS to right CA3 (seizure control)",
+   "target": {
+    "terms": [
+     "CA3"
+    ],
+    "label": "right CA3 region"
+   },
+   "device": {
+    "family": "not_reported",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": "not_reported",
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": [
+     283,
+     322
+    ],
+    "isppa_w_cm2": [
+     1,
+     1.3
+    ],
+    "ispta_w_cm2": [
+     0.05,
+     0.15
+    ]
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": [
+     0.95,
+     3.75
+    ],
+    "pulse_repetition_frequency_hz": 40,
+    "duty_cycle_pct": [
+     3.8,
+     15
+    ],
+    "sonication_duration_s": 180,
+    "protocol_description": "HFO-triggered closed-loop tFUS to the right CA3 for up to 3 min: default 40 Hz PRF, 5% duty, 1 W/cm2 Isppa, 0.05 W/cm2 Ispta; dose modulated by raising duty cycle 5 to 15% at fixed 283 kPa or lowering it 5 to 3.8% while raising pressure 283 to 322 kPa; minimum 30 s once triggered."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "fundamental_frequency_khz",
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "unspecified_domain.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "first",
+      "flagged": true
+     },
+     "unspecified_domain.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "first",
+      "flagged": true
+     },
+     "unspecified_domain.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "first",
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "first",
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "first",
+      "flagged": true
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-28"
+  },
+  "source_quotes": {
+   "n_subjects": "Male Sprague-Dawley rats aged 6–8 weeks old were separated for acute in vivo neural recording performance test $\\left( n = 5 \\right)$ , seizure-preceding epilepsy control test $\\left( n = 6 \\right)$ , closed-loop dose-regulating seizure control $\\left( n = 3 \\right)$",
+   "n_sessions_per_subject": "Animals were subjected to a single therapy session",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "left visual cortex (anteroposterior −5.5, mediolateral −3.5) was stimulated by a mounted transducer with a sonication protocol of 1 kHz PRF, 50% duty cycle, $2 . 5 \\mathsf { W } \\mathsf { c m } ^ { - 2 } \\mathsf { I } _ { \\mathsf { s p p a } } , 2 0 0$ ms sonication duration for 100 trials.",
+   "exposures[0].timing.duty_cycle_pct": "left visual cortex (anteroposterior −5.5, mediolateral −3.5) was stimulated by a mounted transducer with a sonication protocol of 1 kHz PRF, 50% duty cycle, $2 . 5 \\mathsf { W } \\mathsf { c m } ^ { - 2 } \\mathsf { I } _ { \\mathsf { s p p a } } , 2 0 0$ ms sonication duration for 100 trials.",
+   "exposures[0].timing.sonication_duration_s": "left visual cortex (anteroposterior −5.5, mediolateral −3.5) was stimulated by a mounted transducer with a sonication protocol of 1 kHz PRF, 50% duty cycle, $2 . 5 \\mathsf { W } \\mathsf { c m } ^ { - 2 } \\mathsf { I } _ { \\mathsf { s p p a } } , 2 0 0$ ms sonication duration for 100 trials.",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "left visual cortex (anteroposterior −5.5, mediolateral −3.5) was stimulated by a mounted transducer with a sonication protocol of 1 kHz PRF, 50% duty cycle, $2 . 5 \\mathsf { W } \\mathsf { c m } ^ { - 2 } \\mathsf { I } _ { \\mathsf { s p p a } } , 2 0 0$ ms sonication duration for 100 trials.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "For every experiment, the stimulation protocol was set to the default protocol (40 Hz PRF, 5% duty cycle, 1 W cm<sup>−</sup> $^ 2 \\mathsf { I } _ { \\mathsf { s p p a } } ,$ 0.05 W cm",
+   "exposures[1].timing.duty_cycle_pct": "duty cycle was systemically increased from 5 to 15% with a step size of 5% (pulse duration was increased from 1.25 to 3.75 ms), while acoustic pressure was fixed to 283 kPa. This resulted in a change in $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p t a } }$ from 0.05 to 0.15 W cm<sup>−2</sup> with a step size of 0.05 W $\\mathsf { c m } ^ { - 2 }$ , while $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p p a } }$ was fixed at 1 W cm<sup>−2</sup>. For the $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p p a } }$ modulation session, duty cycle was systemically decreased from 5 to 3.8% with a step size of 0.6% (pulse duration was decreased from 1.25 to 0.95 ms), while acoustic pressure was increased from 283 to 322 kPa. This resulted in a change in $\\boldsymbol { \\mathbf { I } } _ { \\mathsf { s p p a } }$ from 1 to 1.3 W cm",
+   "exposures[1].timing.pulse_duration_ms": "duty cycle was systemically increased from 5 to 15% with a step size of 5% (pulse duration was increased from 1.25 to 3.75 ms), while acoustic pressure was fixed to 283 kPa. This resulted in a change in $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p t a } }$ from 0.05 to 0.15 W cm<sup>−2</sup> with a step size of 0.05 W $\\mathsf { c m } ^ { - 2 }$ , while $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p p a } }$ was fixed at 1 W cm<sup>−2</sup>. For the $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p p a } }$ modulation session, duty cycle was systemically decreased from 5 to 3.8% with a step size of 0.6% (pulse duration was decreased from 1.25 to 0.95 ms), while acoustic pressure was increased from 283 to 322 kPa. This resulted in a change in $\\boldsymbol { \\mathbf { I } } _ { \\mathsf { s p p a } }$ from 1 to 1.3 W cm",
+   "exposures[1].unspecified_domain.pressure_kpa": "duty cycle was systemically increased from 5 to 15% with a step size of 5% (pulse duration was increased from 1.25 to 3.75 ms), while acoustic pressure was fixed to 283 kPa. This resulted in a change in $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p t a } }$ from 0.05 to 0.15 W cm<sup>−2</sup> with a step size of 0.05 W $\\mathsf { c m } ^ { - 2 }$ , while $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p p a } }$ was fixed at 1 W cm<sup>−2</sup>. For the $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p p a } }$ modulation session, duty cycle was systemically decreased from 5 to 3.8% with a step size of 0.6% (pulse duration was decreased from 1.25 to 0.95 ms), while acoustic pressure was increased from 283 to 322 kPa. This resulted in a change in $\\boldsymbol { \\mathbf { I } } _ { \\mathsf { s p p a } }$ from 1 to 1.3 W cm",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "duty cycle was systemically increased from 5 to 15% with a step size of 5% (pulse duration was increased from 1.25 to 3.75 ms), while acoustic pressure was fixed to 283 kPa. This resulted in a change in $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p t a } }$ from 0.05 to 0.15 W cm<sup>−2</sup> with a step size of 0.05 W $\\mathsf { c m } ^ { - 2 }$ , while $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p p a } }$ was fixed at 1 W cm<sup>−2</sup>. For the $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p p a } }$ modulation session, duty cycle was systemically decreased from 5 to 3.8% with a step size of 0.6% (pulse duration was decreased from 1.25 to 0.95 ms), while acoustic pressure was increased from 283 to 322 kPa. This resulted in a change in $\\boldsymbol { \\mathbf { I } } _ { \\mathsf { s p p a } }$ from 1 to 1.3 W cm",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "duty cycle was systemically increased from 5 to 15% with a step size of 5% (pulse duration was increased from 1.25 to 3.75 ms), while acoustic pressure was fixed to 283 kPa. This resulted in a change in $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p t a } }$ from 0.05 to 0.15 W cm<sup>−2</sup> with a step size of 0.05 W $\\mathsf { c m } ^ { - 2 }$ , while $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p p a } }$ was fixed at 1 W cm<sup>−2</sup>. For the $\\boldsymbol { \\mathrm { I } } _ { \\mathsf { s p p a } }$ modulation session, duty cycle was systemically decreased from 5 to 3.8% with a step size of 0.6% (pulse duration was decreased from 1.25 to 0.95 ms), while acoustic pressure was increased from 283 to 322 kPa. This resulted in a change in $\\boldsymbol { \\mathbf { I } } _ { \\mathsf { s p p a } }$ from 1 to 1.3 W cm",
+   "exposures[1].timing.sonication_duration_s": "to automatically terminate the operation after 3 min of stimulation"
+  },
+  "flags": [
+   {
+    "field": "exposures[0].fundamental_frequency_khz",
+    "reason": "Carrier frequency of the transducer not stated in the main text or Methods."
+   },
+   {
+    "field": "exposures[1].fundamental_frequency_khz",
+    "reason": "Carrier frequency of the transducer not stated in the main text or Methods."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "Group sizes for tFUS experiments (acute n=5, seizure control n=6, closed-loop n=3) listed; long-term implantation (n=5) and biocompatibility (n=16) groups had no stated tFUS and were excluded; total not stated."
+   },
+   {
+    "field": "exposures[1].timing.duty_cycle_pct",
+    "reason": "Duty cycle, pulse duration, pressure and intensities vary in the closed-loop dose modulation; listed as ranges spanning 3.8 to 15 %; default was 5 % and 1.25 ms."
+   },
+   {
+    "field": "exposures[1].unspecified_domain.pressure_kpa",
+    "reason": "Pressures 283 kPa (default) to 322 kPa; domain not stated."
+   },
+   {
+    "field": "exposures[1].unspecified_domain.isppa_w_cm2",
+    "reason": "Intensity domain not stated; Isppa 1 to 1.3 W/cm2, Ispta 0.05 to 0.15 W/cm2 across presets."
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "Pulse duration not stated for acute test."
+   },
+   {
+    "field": "sham_type",
+    "reason": "Sham episode was 3 min of recording without neurostimulation in the same animal before the tFUS episode."
+   },
+   {
+    "field": "anaesthesia",
+    "reason": "Acute test under ketamine-xylazine; seizure experiments in awake animals after isoflurane induction."
+   },
+   {
+    "field": "exposures[1].target.terms",
+    "reason": "Target was the right CA3 hippocampal region (anteroposterior -3.8, mediolateral 3.3)."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "disagree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "disagree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "disagree",
+   "exposures[1].timing.pulse_duration_ms": "disagree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "disagree",
+   "exposures[1].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "exposures[1].unspecified_domain.pressure_kpa": "first",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "first",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "first",
+   "exposures[1].timing.pulse_duration_ms": "first",
+   "exposures[1].timing.duty_cycle_pct": "first"
+  }
+ }
+}

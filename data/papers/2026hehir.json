@@ -1,0 +1,209 @@
+{
+ "schema_version": "1.1",
+ "citekey": "2026hehir",
+ "doi": "10.64898/2026.11.25.769300",
+ "model_system": [
+  "rodent"
+ ],
+ "species": "mouse (Thy1-GCaMP6s GP4.3 x CBA/CaJ)",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": [
+  8,
+  4
+ ],
+ "subject_unit": "animal",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": "not_reported",
+ "blinding": "not_reported",
+ "sham_type": [
+  "undescribed"
+ ],
+ "auditory_control": [
+  "other"
+ ],
+ "readouts": [
+  "other",
+  "histology_molecular"
+ ],
+ "readout_other": "Widefield Ca2+ imaging of tone-evoked responses (GCaMP6s); ABR screening; OCT angiography; Evans blue and CD31 staining",
+ "readout_timing": "offline",
+ "anaesthesia": "anaesthetised",
+ "direction_of_effect": "bidirectional",
+ "direction_notes": "At 0.625 W/cm2 gain in the 50th to 70th percentile brackets fell below 1.0 (0.82); at 1.2 W/cm2 gain exceeded 1.0 throughout (trough 1.16).",
+ "adverse_events": "none_observed",
+ "safety_notes": "At 1.2 W/cm2 no Evans blue extravasation, vascular perturbation or astrocytic scarring, and no change in microvasculature on OCT-A.",
+ "exposures": [
+  {
+   "label": "FUS at A1 functional centroid, low and high intensity",
+   "target": {
+    "terms": [
+     "primary_auditory_cortex"
+    ],
+    "label": "mouse primary auditory cortex (A1) tone-evoked centroid"
+   },
+   "device": {
+    "family": "sonic_concepts",
+    "manufacturer": "Sonic Concepts",
+    "model": "custom 16-channel phased-array H-405; TPO-205-07 driver"
+   },
+   "fundamental_frequency_khz": 750,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": [
+     0.625,
+     1.2
+    ],
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 5,
+    "pulse_repetition_frequency_hz": 100,
+    "duty_cycle_pct": 50,
+    "sonication_duration_s": 20,
+    "protocol_description": "5-ms bursts at 100 Hz, 50% duty cycle, 20 s total, steered to each animal's tone-evoked centroid; intensities 0.625 or 1.2 W/cm2 in separate animals; effects measured offline over 40 min in 10-min windows."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 50.0,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-30"
+  },
+  "source_quotes": {
+   "n_subjects": "Small points are individual animals; large markers and error bars are mean ± SD; the dashed line marks a gain of 1.0. Colored asterisks, gain compared with 1.0 (one-sample t-test); black brackets, 0.625 compared with 1.2 $\\mathrm { W } / \\mathrm { c m } ^ { 2 }$ at that location (two-sample t-test). (B) P values of paired t-tests between all pairs of brackets within each intensity (lower-left triangle, 0.625 W/cm<sup>2</sup>; upper-right triangle, 1.2 W/cm<sup>2</sup>); color saturation encodes P, and pale cells have $\\mathrm { P \\ge 0 . 0 5 }$ . The number of pairs with $\\mathrm { P } < 0 . 0 5$ is given above each matrix; about 1.8 of 36 are expected by chance. (C) Euclidean coordinates, as in Fig. 2B, for 250- μm rings out to 1.25 mm (about 0.5 of 10 pairs expected by chance). $( ^ { * } \\mathrm { P } < 0 . 0 5 , ^ { * * } \\mathrm { P } < 0 . 0 1$ ， \\*\\*\\* $\\mathrm { P } < 0 . 0 0 1 $ ). $0 . 6 2 5 \\mathrm { W } / \\mathrm { c m } ^ { 2 }$ , n = 8 animals; 1.2 W/cm<sup>2</sup>, n = 4.",
+   "exposures[0].fundamental_frequency_khz": "For neuromodulation, pulsed 750-kHz FUS was applied at 5-ms burst length and 100-Hz pulse repetition rate (50% duty cycle) for a total treatment duration of 20 s, at a nominal $I _ { \\mathrm { s p p a } }$ of either 0.625 or 1.2 $\\mathrm { W } / \\mathrm { c m } ^ { 2 } .$ . High-intensity marker doses (>200 W/cm<sup>2</sup>) confirmed target locations via post-hoc histological assessment of vascular integrity and BBB permeabilization.",
+   "exposures[0].timing.pulse_duration_ms": "For neuromodulation, pulsed 750-kHz FUS was applied at 5-ms burst length and 100-Hz pulse repetition rate (50% duty cycle) for a total treatment duration of 20 s, at a nominal $I _ { \\mathrm { s p p a } }$ of either 0.625 or 1.2 $\\mathrm { W } / \\mathrm { c m } ^ { 2 } .$ . High-intensity marker doses (>200 W/cm<sup>2</sup>) confirmed target locations via post-hoc histological assessment of vascular integrity and BBB permeabilization.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "For neuromodulation, pulsed 750-kHz FUS was applied at 5-ms burst length and 100-Hz pulse repetition rate (50% duty cycle) for a total treatment duration of 20 s, at a nominal $I _ { \\mathrm { s p p a } }$ of either 0.625 or 1.2 $\\mathrm { W } / \\mathrm { c m } ^ { 2 } .$ . High-intensity marker doses (>200 W/cm<sup>2</sup>) confirmed target locations via post-hoc histological assessment of vascular integrity and BBB permeabilization.",
+   "exposures[0].timing.duty_cycle_pct": "For neuromodulation, pulsed 750-kHz FUS was applied at 5-ms burst length and 100-Hz pulse repetition rate (50% duty cycle) for a total treatment duration of 20 s, at a nominal $I _ { \\mathrm { s p p a } }$ of either 0.625 or 1.2 $\\mathrm { W } / \\mathrm { c m } ^ { 2 } .$ . High-intensity marker doses (>200 W/cm<sup>2</sup>) confirmed target locations via post-hoc histological assessment of vascular integrity and BBB permeabilization.",
+   "exposures[0].timing.sonication_duration_s": "For neuromodulation, pulsed 750-kHz FUS was applied at 5-ms burst length and 100-Hz pulse repetition rate (50% duty cycle) for a total treatment duration of 20 s, at a nominal $I _ { \\mathrm { s p p a } }$ of either 0.625 or 1.2 $\\mathrm { W } / \\mathrm { c m } ^ { 2 } .$ . High-intensity marker doses (>200 W/cm<sup>2</sup>) confirmed target locations via post-hoc histological assessment of vascular integrity and BBB permeabilization.",
+   "exposures[0].free_field.isppa_w_cm2": "For neuromodulation, pulsed 750-kHz FUS was applied at 5-ms burst length and 100-Hz pulse repetition rate (50% duty cycle) for a total treatment duration of 20 s, at a nominal $I _ { \\mathrm { s p p a } }$ of either 0.625 or 1.2 $\\mathrm { W } / \\mathrm { c m } ^ { 2 } .$ . High-intensity marker doses (>200 W/cm<sup>2</sup>) confirmed target locations via post-hoc histological assessment of vascular integrity and BBB permeabilization.",
+   "exposures[0].device.manufacturer": "A custom 16-channel phased-array transducer (H-405, Sonic Concepts, Inc., Bothell, WA) steered the acoustic focus; target coordinates were converted to per-element phase adjustments with custom MATLAB code.",
+   "exposures[0].device.model": "A custom 16-channel phased-array transducer (H-405, Sonic Concepts, Inc., Bothell, WA) steered the acoustic focus; target coordinates were converted to per-element phase adjustments with custom MATLAB code."
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "Group sizes by intensity (0.625 W/cm2 n = 8; 1.2 W/cm2 n = 4); total animals not stated. A control group of n = 3 appears in Table S1."
+   },
+   {
+    "field": "exposures[0].free_field.isppa_w_cm2",
+    "reason": "Nominal Isppa; the text says intensity was calibrated with a hydrophone in degassed water, so placed in free_field. No pressure given."
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "'Burst length' 5 ms with 100 Hz PRF and 50% duty cycle: consistent with burst = pulse."
+   },
+   {
+    "field": "sham_type",
+    "reason": "Sham trials are mentioned in the PCA methods but how sham was produced is not described."
+   },
+   {
+    "field": "auditory_control",
+    "reason": "Measurement was offline to avoid the auditory confound of active sonication; no separate auditory control described."
+   },
+   {
+    "field": "exposures[0].target.terms",
+    "reason": "Mouse primary auditory cortex; high-intensity marker doses (223 W/cm2, 100% duty cycle) were used only for histological fiducials and are not an exposure here."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}

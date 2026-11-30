@@ -1,15 +1,10 @@
 #!/usr/bin/env python3
 """Fill in abstracts for sweep candidates that have none.
 
-Screening a paper on its title alone is guesswork, and a screener told to guess
-returns `unspecified`, which costs a model call and answers nothing. 5,519 of
-23,328 candidates had no abstract, and 4,597 of those came from PubMed alone --
-because the harvester reads PubMed through esummary, which does not carry
-abstracts, and sets the field to None.
-
-Europe PMC has them, keyed by the PMID we already hold, and its EXT_ID query
-takes 40 ids at a time. That is ~115 requests to make 4,597 records screenable,
-against ~115 model calls to have an agent shrug at them one batch at a time.
+A paper is not screened on its title alone, so a candidate without an abstract
+waits. Most such candidates come from PubMed, because the harvester reads PubMed
+through esummary, which carries no abstract. Europe PMC has them, keyed by the
+PMID already held, and its EXT_ID query takes 40 ids at a time.
 
   uv run scripts/enrich_abstracts.py            # dry run
   uv run scripts/enrich_abstracts.py --apply
@@ -24,10 +19,9 @@ import time
 
 import httpx
 
-from common import DATA, read_json, write_json
+from common import DATA, MAILTO, read_json, write_json
 
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
-MAILTO = "brad@neuroharmonics.com"
 BATCH = 40
 
 
@@ -100,7 +94,7 @@ def main() -> int:
             if (abst := strip_tags(w.get("abstractText"))):
                 rec["abstract"] = abst
                 filled += 1
-            # Fill the other gaps while we are here; esummary is thin.
+            # Fill the other gaps too; esummary is thin.
             rec.setdefault("journal", (w.get("journalInfo") or {}).get("journal", {}).get("title"))
             if w.get("isOpenAccess") == "Y":
                 rec["is_oa"] = True

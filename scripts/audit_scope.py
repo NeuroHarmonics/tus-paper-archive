@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
 """Flag included papers whose title advertises an excluded application.
 
-A backstop against the failure this catches for real: the screener matched I1a
-("ultrasound applied to neural tissue" -- which MRgFUS thalamotomy literally is)
-and never applied E3. Fifteen ablation, BBB-opening and nanoparticle papers
-reached the want-list, and four reached the library.
+A backstop for screener verdicts that see ultrasound applied to the brain and
+miss that the intent is ablation, barrier opening or delivery (E4).
 
 Deterministic and cheap, so it can run on every ingest and every monthly sweep.
-It does not decide anything -- it forces a second look, because a model that has
-already answered "relevant" will not spontaneously reconsider.
+It decides nothing; it forces a second look.
 
   uv run scripts/audit_scope.py                   # audit manifest + want-list
   uv run scripts/audit_scope.py --json out.json   # machine-readable
@@ -22,17 +19,17 @@ import json
 import re
 import sys
 
-from common import DATA, read_json
+from pathlib import Path
+
+from common import DATA, read_json, text_language, text_path
 
 # Each pattern names an INCLUSION.md rule. Title-level evidence only: strong
-# enough to demand review, never strong enough to decide on its own (E6/E7-note).
+# enough to demand review, never strong enough to decide on its own
+# (INCLUSION.md: screening is on the methods, not the title).
 SIGNALS: list[tuple[str, str, str]] = [
     ("E4", "MRgFUS / ablation / functional neurosurgery",
      r"\bMRgFUS\b|MR[- ]guided focused ultrasound"
-     # "magnetic resonance-guided" spelled out was missing, so
-     # "Transcranial magnetic resonance-guided focused ultrasound for temporal
-     # lobe epilepsy" passed the audit twice after it had already been ruled
-     # out of scope by title.
+     # The spelled-out form, which titles use as often as the abbreviation.
      r"|magnetic resonance[- ]guided"
      r"|thalamotom|capsulotom|pallidotom"
      r"|subthalamotom|\bablat|incisionless|lesioning|functional neurosurgery"
@@ -88,6 +85,19 @@ def main() -> int:
                 "screened_as": (p.get("screening") or {}).get("criterion"),
             })
 
+        # E10 is deterministic: a held paper whose full text is not in English is out.
+        pdf = (p.get("files") or {}).get("pdf")
+        tp = text_path(Path(pdf).stem) if pdf else None
+        if tp and tp.exists():
+            lang = text_language(tp.read_text(errors="ignore"))
+            if lang != "en":
+                findings.append({
+                    "where": "library", "citekey": ck, "doi": p.get("doi"),
+                    "year": p.get("year"), "title": p.get("title"),
+                    "rule": "E10", "signal": f"full text is not in English ({lang})",
+                    "screened_as": (p.get("screening") or {}).get("criterion"),
+                })
+
     wanted = DATA / "wanted.csv"
     if wanted.exists():
         with wanted.open(encoding="utf-8") as fh:
@@ -101,8 +111,7 @@ def main() -> int:
 
     # Papers reviewed against the bar and deliberately kept. Without this the
     # audit fires on the same known false positives forever and can never gate
-    # the monthly run. Each entry records WHY, so the decision is auditable and
-    # a future reader is not left guessing.
+    # the monthly run. Each entry records why it was kept.
     ack = read_json(DATA / "scope-audit-acknowledged.json", {}) or {}
     new = [f for f in findings if f["doi"] not in ack]
     suppressed = len(findings) - len(new)

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Regression tests for identification heuristics.
 
-Every case here is a bug that actually occurred while ingesting the initial 252
-papers, with the real paper named. They are cheap to run and they guard the part
-of the pipeline where a silent error becomes permanently wrong metadata.
+Every case here is a bug that occurred in this pipeline, with the real paper
+named. They are cheap to run and they guard the part of the pipeline where a
+silent error becomes permanently wrong metadata.
 
   uv run scripts/test_identify.py
 """
@@ -261,9 +261,6 @@ def test_doi_dash_normalisation() -> None:
     HYPHEN BULLET. A screener normalised it on sight, its verdict then matched no
     paper in the batch, and the whole file was rejected for a mismatch that was
     our data's fault rather than the model's.
-
-    Third dash failure in this codebase: a scope pattern that wanted an ASCII
-    hyphen, a cover-title comparison, and now a DOI key.
     """
     from common import clean_doi
 
@@ -281,10 +278,9 @@ def test_prescreen_never_drops_a_held_paper() -> None:
     """The deterministic pre-screen must not exclude anything already in scope.
 
     It excludes a candidate only when neither title nor abstract mentions
-    ultrasound in any form. Run against all held papers, 9 of 355 fail that test
-    on their title -- Harvey 1929 ("THE EFFECT OF HIGH FREQUENCY SOUND WAVES..."),
-    Khalighinejad 2020, Legon 2026 and others whose titles name the circuit
-    rather than the method.
+    ultrasound in any form. Some held papers fail that test on their title
+    (Harvey 1929, "THE EFFECT OF HIGH FREQUENCY SOUND WAVES...", and others
+    whose titles name the circuit rather than the method).
 
     Every one of them is a paper we hold no abstract for, and the rule fires only
     when an abstract is present. That guard is the whole safety margin, so it is
@@ -306,8 +302,7 @@ def test_prescreen_never_drops_a_held_paper() -> None:
         if not ULTRASOUND.search(f"{rec.get('title') or ''} {abstract}"):
             would_drop.append(ck)
     check("held papers wrongly excluded", len(would_drop), 0)
-    # Rule 2: "ultrasound-guided" is ultrasound as the camera. 2,125 candidates
-    # say it; none of the papers we hold does.
+    # Rule 2: "ultrasound-guided" is ultrasound as the camera.
     from prescreen import GUIDED
     guided_hits = [ck for ck, rec in man.items()
                    if GUIDED.search(rec.get("title") or "")]

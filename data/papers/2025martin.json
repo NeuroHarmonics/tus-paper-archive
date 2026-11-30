@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2025martin",
  "doi": "10.1038/s41467-025-63020-1",
  "model_system": [
@@ -154,6 +154,125 @@
      }
     }
    }
+  },
+  {
+   "label": "TUS to MDN (active control site; online and offline experiments)",
+   "target": {
+    "terms": [
+     "mediodorsal_nucleus"
+    ],
+    "label": "MDN"
+   },
+   "device": {
+    "family": "sonic_concepts",
+    "manufacturer": "Sonic Concepts (custom transducer elements)",
+    "model": "Custom 256-element helmet array"
+   },
+   "fundamental_frequency_khz": 555,
+   "free_field": {
+    "pressure_kpa": 2250,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "simulation",
+    "reported_as": "mean_or_range_across_subjects",
+    "pressure_kpa": 775,
+    "isppa_w_cm2": 20,
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "theta_burst",
+    "pulse_duration_ms": [
+     300,
+     20
+    ],
+    "pulse_repetition_frequency_hz": [
+     0.333,
+     5
+    ],
+    "duty_cycle_pct": 10,
+    "sonication_duration_s": [
+     15,
+     80
+    ],
+    "protocol_description": "Offline experiment: theta-burst TUS (20 ms pulses every 200 ms, 5 Hz, 10% duty cycle, 80 s) delivered once to the MDN as an active control site in four participants. In the online experiment, three participants also had control runs targeting the MDN; their pulse timing is not stated separately."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
   }
  ],
  "provenance": {
@@ -177,7 +296,17 @@
    "blinding": "Experimental design. We employed a single-blind, pseudo-randomised, sham-controlled block design to investigate the effects of transcranial ultrasound stimulation (TUS) on the visual system. During the experiment, participants fixated on a central point while a visual checkerboard stimulus was presented (see “Visual stimulus” section).",
    "adverse_events": "After each session, participants were asked to report any changes in visual perception. No changes were reported by any of the participants.",
    "exposures[0].device.model": "We introduce an advanced transcranial ultrasound stimulation (TUS) system for precise deep brain neuromodulation, featuring a 256-element helmetshaped transducer array (555 kHz), stereotactic positioning, individualised planning, and real-time fMRI monitoring.",
-   "n_sessions_per_subject": "Ofthe seven participants, four completed all seven visits, two took part in visits 1–5, and one took part in visits 1–4."
+   "n_sessions_per_subject": "Ofthe seven participants, four completed all seven visits, two took part in visits 1–5, and one took part in visits 1–4.",
+   "exposures[1].fundamental_frequency_khz": "The system is based around a semi-ellipsoidal helmet housing 256 individually-controllable transducer elements operating at a frequency of 555 kHz.",
+   "exposures[1].device.manufacturer": "Each element is made from an air-backed piezocomposite material with an acoustic matching layer enclosed in a custom-designed plastic housing (Sonic Concepts).",
+   "exposures[1].device.model": "We introduce an advanced transcranial ultrasound stimulation (TUS) system for precise deep brain neuromodulation, featuring a 256-element helmetshaped transducer array (555 kHz), stereotactic positioning, individualised planning, and real-time fMRI monitoring.",
+   "exposures[1].free_field.pressure_kpa": "<table><tr><td></td><td>Spatial Peak Pressure Amplitude</td><td>Position of Spatial Peak Pressure</td><td>Axial Focal Size (-3dB)</td><td>Lateral Focal Size (-3dB)</td><td>Axial Focal Size (-6dB)</td><td>Lateral Focal Size (-6dB)</td></tr><tr><td>Geometric centre</td><td>2.88 ± 0.06 MPa</td><td>[0, 0, 0] mm</td><td>3.4 mm</td><td>[1.3, 1.3] mm</td><td>4.9 mm</td><td>[1.8, 1.7] mm</td></tr><tr><td>Left LGN</td><td> $2 . 5 8 \\pm 0 . 0 6 ~ \\mathsf { M P a }$ </td><td>[-9, 23, -13] mm</td><td>1.8 mm</td><td>[1.4, 1.6] mm</td><td>2.6 mm</td><td>[2.0, 2.3] mm</td></tr><tr><td>MDN</td><td> $2 . 2 5 \\pm 0 . 1 1 ~ \\mathsf { M P a }$ </td><td>[2, 1, -5] mm</td><td>3.8 m</td><td>[1.2, 1.5] mm</td><td>5.1 mm</td><td>[1.7, 1.9] mm</td></tr></table>",
+   "exposures[1].in_situ.pressure_kpa": "<table><tr><td></td><td>Spatial Peak Pressure Amplitude</td><td>Mean position of Spatial Peak Pressure</td><td>Axial Focal Size (-3dB)</td><td>Lateral Focal Size (-3dB)</td><td>Axial Focal Size (-6dB)</td><td>Lateral Focal Size (-6dB)</td></tr><tr><td>Left LGN</td><td> $7 7 5 \\pm 1 6 3 \\mathsf { k P a }$ </td><td>[-9, 23, -13] mm</td><td>2.2 mm</td><td>[1.5, 1.5] mm</td><td>3.1 mm</td><td>[2.2, 2.2] mm</td></tr><tr><td>MDN</td><td> $7 7 5 \\pm 1 6 3 \\mathsf { k P a }$ </td><td>[2, 1, -5] mm</td><td>3.0 mm</td><td>[1.5, 1.4] mm</td><td>4.1 mm</td><td>[2.0, 1.9] mm</td></tr></table>",
+   "exposures[1].in_situ.isppa_w_cm2": "The target was selected as described in Target identification, and the target acoustic pressure for all experiments and participants was set to 775 kPa. This corresponds to 20 W/cm<sup>2</sup> pulse average intensity assuming a characteristic impedance of 1.5 MRayls. In [X, Y, Z] helmet coordinates (see Fig. S2a), the mean position ofthe left LGN was at [−9, 23, −13] mm, the mean position of the MDN was [–5,1,2] mm, and the mean distance from the LGN to the MDN was 23 mm (Fig. S9). Across all participants and targets, the simulations predicted an in situ pressure amplitude at the target of 775 kPa, a maximum temperature increase in the brain ofless than 0.2 °C, and a mechanical index ${ \\sf M I } _ { \\sf T C }$ of less than 1.9, in accordance with the ITRUSST consensus on biophysical safety<sup>57</sup>.",
+   "exposures[1].timing.duty_cycle_pct": "During the stimulation session, participants fixated on a blank white screen while TUS was applied using a theta burst protocol. The stimulation lasted for a total of 80 s, with 20 ms of stimulation repeated every 200 ms (pulse repetition frequency: 5 Hz; duty cycle: 10%; 1 ms ramp-up and rampdown).",
+   "exposures[1].timing.sonication_duration_s": "<table><tr><td colspan=\"2\"></td><td>Duration</td><td>Ramp Duration</td><td>Ramp Shape</td><td>Repetition Interval / Frequency</td></tr><tr><td rowspan=\"3\">Experiment 1 Pulse</td><td></td><td>300 ms</td><td>10 ms</td><td>Cosine on voltage</td><td>3 s</td></tr><tr><td>Pulse Train</td><td>15 s</td><td></td><td></td><td>24 s</td></tr><tr><td>Pulse Train Repeat</td><td>8 min*</td><td></td><td></td><td></td></tr><tr><td>Experiment 2 Pulse</td><td></td><td>20 ms</td><td>1 ms</td><td>Cosine on voltage</td><td>0.2 s / 5 Hz</td></tr><tr><td></td><td>Pulse Train</td><td>80 s</td><td></td><td></td><td></td></tr></table>",
+   "exposures[1].timing.pulse_duration_ms": "<table><tr><td colspan=\"2\"></td><td>Duration</td><td>Ramp Duration</td><td>Ramp Shape</td><td>Repetition Interval / Frequency</td></tr><tr><td rowspan=\"3\">Experiment 1 Pulse</td><td></td><td>300 ms</td><td>10 ms</td><td>Cosine on voltage</td><td>3 s</td></tr><tr><td>Pulse Train</td><td>15 s</td><td></td><td></td><td>24 s</td></tr><tr><td>Pulse Train Repeat</td><td>8 min*</td><td></td><td></td><td></td></tr><tr><td>Experiment 2 Pulse</td><td></td><td>20 ms</td><td>1 ms</td><td>Cosine on voltage</td><td>0.2 s / 5 Hz</td></tr><tr><td></td><td>Pulse Train</td><td>80 s</td><td></td><td></td><td></td></tr></table>",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "<table><tr><td colspan=\"2\"></td><td>Duration</td><td>Ramp Duration</td><td>Ramp Shape</td><td>Repetition Interval / Frequency</td></tr><tr><td rowspan=\"3\">Experiment 1 Pulse</td><td></td><td>300 ms</td><td>10 ms</td><td>Cosine on voltage</td><td>3 s</td></tr><tr><td>Pulse Train</td><td>15 s</td><td></td><td></td><td>24 s</td></tr><tr><td>Pulse Train Repeat</td><td>8 min*</td><td></td><td></td><td></td></tr><tr><td>Experiment 2 Pulse</td><td></td><td>20 ms</td><td>1 ms</td><td>Cosine on voltage</td><td>0.2 s / 5 Hz</td></tr><tr><td></td><td>Pulse Train</td><td>80 s</td><td></td><td></td><td></td></tr></table>"
   },
   "flags": [
    {
@@ -211,6 +340,14 @@
    {
     "field": "sham_type",
     "reason": "Includes both the online experiment's device-powered-but-inactive sham and the active-control-site (MDN) condition used in both experiments."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "Free-field 2.25 MPa and in situ 775 kPa are read from the MDN rows of the supplementary tables (quote is the whole table); timing is the offline theta-burst protocol; online MDN control timing is not stated separately."
    }
   ],
   "human_edited": false,
@@ -231,11 +368,28 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "disagree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "disagree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "disagree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "disagree"
   },
   "tiebreak": {
    "n_sessions_per_subject": "second",
-   "exposures[0].timing.pulse_repetition_frequency_hz": "both_defensible"
+   "exposures[0].timing.pulse_repetition_frequency_hz": "both_defensible",
+   "exposures[1].timing.pulse_duration_ms": "second",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "second",
+   "exposures[1].timing.sonication_duration_s": "second"
   }
  }
 }

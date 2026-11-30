@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "citekey": "2021suarezcastellanos",
  "doi": "10.1088/1741-2552/abdfb1",
  "model_system": [
@@ -135,6 +135,99 @@
      }
     }
    }
+  },
+  {
+   "label": "FUS pulses applied away from the brain slice / away from the hippocampal structure (active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "away from brain slice"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "Meggitt A/S, Kvistgaard, Denmark",
+    "model": "custom single-element focused transducer, PZ26 element"
+   },
+   "fundamental_frequency_khz": 1780,
+   "free_field": {
+    "pressure_kpa": 6300,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": null,
+    "reported_as": null,
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 0.16,
+    "pulse_repetition_frequency_hz": 1,
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": 0.00016,
+    "protocol_description": "Control experiment: single FUS pulses (6.3 MPa, 160 µs, PRF = 1 Hz) were applied away from the brain slice (focus centered away from the hippocampal structure) and compared with pulses centered on the MEA matrix and hippocampus; no LFP was recorded in the off-target case."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "timing.duty_cycle_pct"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "disagree",
+      "tiebreak": "both_defensible",
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 0.016
+   }
   }
  ],
  "provenance": {
@@ -151,7 +244,14 @@
    "exposures[0].device.manufacturer": "The ultrasound stimulation system consisted of a custom-made single-element focused transducer (PZ26, Meggitt A/S, Kvistgaard, Denmark), with resonant frequency of 1.78 MHz, thickness of 1.25 mm, diameter of 15 mm and radius of curvature of 15 mm (Figure 2).",
    "exposures[0].device.model": "The ultrasound stimulation system consisted of a custom-made single-element focused transducer (PZ26, Meggitt A/S, Kvistgaard, Denmark), with resonant frequency of 1.78 MHz, thickness of 1.25 mm, diameter of 15 mm and radius of curvature of 15 mm (Figure 2).",
    "exposures[0].timing.pulse_duration_ms": "FUS pressures applied throughout the study and reported spatial-average RMS acoustic pressures at the -3 dB focal spot $( p _ { s a r } ,$ Preston, 1991), unless otherwise stated, ranged from 2.5 to 8 MPa, the pulse-repetition frequency (PRF) varied from 0.2 to 1 Hz, and the pulse duration varied from 160 to 200 µs (Figure 3b).",
-   "exposures[0].timing.pulse_repetition_frequency_hz": "FUS pressures applied throughout the study and reported spatial-average RMS acoustic pressures at the -3 dB focal spot $( p _ { s a r } ,$ Preston, 1991), unless otherwise stated, ranged from 2.5 to 8 MPa, the pulse-repetition frequency (PRF) varied from 0.2 to 1 Hz, and the pulse duration varied from 160 to 200 µs (Figure 3b)."
+   "exposures[0].timing.pulse_repetition_frequency_hz": "FUS pressures applied throughout the study and reported spatial-average RMS acoustic pressures at the -3 dB focal spot $( p _ { s a r } ,$ Preston, 1991), unless otherwise stated, ranged from 2.5 to 8 MPa, the pulse-repetition frequency (PRF) varied from 0.2 to 1 Hz, and the pulse duration varied from 160 to 200 µs (Figure 3b).",
+   "exposures[1].fundamental_frequency_khz": "The ultrasound stimulation system consisted of a custom-made single-element focused transducer (PZ26, Meggitt A/S, Kvistgaard, Denmark), with resonant frequency of 1.78 MHz, thickness of 1.25 mm, diameter of 15 mm and radius of curvature of 15 mm (Figure 2).",
+   "exposures[1].free_field.pressure_kpa": "The control experiment consisted in analyzing the signals recorded on a brain slice when FUS pulses (6.3 MPa, 160 µs, PRF = 1 Hz) were applied while centered on the MEA matrix (and thus the hippocampal structure), and when FUS pulses were applied away from brain slice.",
+   "exposures[1].timing.pulse_duration_ms": "The control experiment consisted in analyzing the signals recorded on a brain slice when FUS pulses (6.3 MPa, 160 µs, PRF = 1 Hz) were applied while centered on the MEA matrix (and thus the hippocampal structure), and when FUS pulses were applied away from brain slice.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "The control experiment consisted in analyzing the signals recorded on a brain slice when FUS pulses (6.3 MPa, 160 µs, PRF = 1 Hz) were applied while centered on the MEA matrix (and thus the hippocampal structure), and when FUS pulses were applied away from brain slice.",
+   "exposures[1].timing.sonication_duration_s": "The control experiment consisted in analyzing the signals recorded on a brain slice when FUS pulses (6.3 MPa, 160 µs, PRF = 1 Hz) were applied while centered on the MEA matrix (and thus the hippocampal structure), and when FUS pulses were applied away from brain slice.",
+   "exposures[1].device.manufacturer": "The ultrasound stimulation system consisted of a custom-made single-element focused transducer (PZ26, Meggitt A/S, Kvistgaard, Denmark), with resonant frequency of 1.78 MHz, thickness of 1.25 mm, diameter of 15 mm and radius of curvature of 15 mm (Figure 2).",
+   "exposures[1].device.model": "The ultrasound stimulation system consisted of a custom-made single-element focused transducer (PZ26, Meggitt A/S, Kvistgaard, Denmark), with resonant frequency of 1.78 MHz, thickness of 1.25 mm, diameter of 15 mm and radius of curvature of 15 mm (Figure 2)."
   },
   "flags": [
    {
@@ -177,6 +277,18 @@
    {
     "field": "exposures[0].timing.waveform",
     "reason": "set to pulsed by the tie-break: the ruled timing has a pulse repetition or duty cycle"
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "active control site added as its own exposure (2026-11 rule)"
+   },
+   {
+    "field": "exposures[1].timing.sonication_duration_s",
+    "reason": "Single FUS pulse per trial, so sonication duration is entered as the 160 µs pulse length, following exposures[0]."
+   },
+   {
+    "field": "exposures[1].target",
+    "reason": "Control focus was away from the brain slice (also described as away from the hippocampal structure); no anatomical target id fits, recorded as other."
    }
   ],
   "human_edited": false,
@@ -197,7 +309,21 @@
    "exposures[0].timing.pulse_duration_ms": "agree",
    "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
    "exposures[0].timing.duty_cycle_pct": "agree",
-   "exposures[0].timing.sonication_duration_s": "agree"
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "disagree"
   },
   "tiebreak": {
    "exposures[0].in_situ.pressure_kpa": "second",
@@ -205,7 +331,8 @@
    "exposures[0].timing.pulse_repetition_frequency_hz": "second",
    "exposures[0].timing.duty_cycle_pct": "second",
    "exposures[0].in_situ.isppa_w_cm2": "first",
-   "exposures[0].in_situ.ispta_w_cm2": "first"
+   "exposures[0].in_situ.ispta_w_cm2": "first",
+   "exposures[1].timing.sonication_duration_s": "both_defensible"
   }
  }
 }
