@@ -1,0 +1,188 @@
+{
+ "schema_version": "1.2",
+ "citekey": "1968farmer",
+ "doi": "10.1093/ptj/48.11.1233",
+ "model_system": [
+  "human_healthy",
+  "human_patient"
+ ],
+ "species": "human",
+ "conditions": [
+  "healthy",
+  "other"
+ ],
+ "condition_other": "hospital patients and staff whose symptoms were not related to peripheral nerve involvement",
+ "n_subjects": 34,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": "not_reported",
+ "blinding": "not_reported",
+ "sham_type": [
+  "none"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "emg_mep"
+ ],
+ "readout_other": "ulnar motor nerve conduction velocity (elbow to wrist) and muscle action potential amplitude, abductor digiti quinti",
+ "readout_timing": "offline",
+ "anaesthesia": null,
+ "direction_of_effect": "bidirectional",
+ "direction_notes": "Conduction velocity rose at about 0.5 and 3 watts/cm2 and fell at 1 to 2 watts/cm2; muscle action potential amplitude fell in 18 of 22 subjects at 1.5 watts/cm2 and above.",
+ "adverse_events": "not_reported",
+ "safety_notes": null,
+ "exposures": [
+  {
+   "label": "Ultrasound over the ulnar nerve, forearm, 0.5 to 3 W/cm2 for five minutes",
+   "target": {
+    "terms": [
+     "ulnar_nerve"
+    ],
+    "label": "ulnar nerve pathway on the flexor surface of the forearm between the elbow and the wrist"
+   },
+   "device": {
+    "family": "other_manufacturer",
+    "manufacturer": "Burdick",
+    "model": "UT-400"
+   },
+   "fundamental_frequency_khz": 870,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": [
+     0.5,
+     1,
+     1.5,
+     2,
+     3
+    ]
+   },
+   "timing": {
+    "waveform": "continuous",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 300,
+    "protocol_description": "Continuous wave at 870 kilocycles applied over the ulnar nerve for five minutes at each of 0.5, 1, 1.5, 2 and 3 watts/cm2; conduction velocity was measured before and after."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "unspecified_domain.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "neither",
+      "flagged": true
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-12-30"
+  },
+  "source_quotes": {
+   "n_subjects": "The subjects for this study were thirty-four volunteer patients and staff members at the U.S. Public Health Service Hospital, Staten Island, New York. Five were females and twenty-nine were males; the youngest was twenty years and the oldest seventy-six years of age.",
+   "exposures[0].fundamental_frequency_khz": "The equipment consisted of a single channel electromyograph \\* with a Polaroid camera and a clinical ultrasound unit.† The total output of the ultrasound unit was 21 watts. The effective radiating area was 7 cm², with an effective intensity of 3 watts/cm² and a frequency of 870 kilocycles continuous wave.",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "After the administration of 1.5 watts/cm² a decrease of 2.07 m/sec occurred, also significant at the 1 per cent level (Table 3).",
+   "exposures[0].timing.sonication_duration_s": "CHANGES IN CONDUCTION VELOCITY FOLLOWING ULTRASOUND APPLICATION TO ULNAR NERVE AT 3 WATTS/cm² FOR FIVE MINUTES",
+   "exposures[0].device.manufacturer": "† Burdick UT-400.",
+   "exposures[0].device.model": "† Burdick UT-400."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].unspecified_domain.ispta_w_cm2",
+    "reason": "The paper gives 'effective intensity' in watts/cm2 for a clinical unit without saying which metric or whether measured in water; recorded as a range [0.5, 3] of five levels (0.5, 1, 1.5, 2, 3), and the quote shows only 0.5, 1, 2 and 3. Metric column chosen arbitrarily."
+   },
+   {
+    "field": "exposures[0].timing.sonication_duration_s",
+    "reason": "Paper says 'five minutes'; converted to 300 s."
+   },
+   {
+    "field": "exposures[0].fundamental_frequency_khz",
+    "reason": "Paper states 870 kilocycles; converted to kHz."
+   },
+   {
+    "field": "conditions",
+    "reason": "Subjects were hospital patients and staff; classed as normal controls if symptoms were unrelated to peripheral nerves. Therapeutic physiotherapy ultrasound over a peripheral nerve, not brain stimulation."
+   },
+   {
+    "field": "direction_of_effect",
+    "reason": "Direction depended on intensity."
+   }
+  ],
+  "human_edited": false,
+  "notes": "1968 scan; journal issue front matter ignored.",
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "disagree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "disagree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "exposures[0].unspecified_domain.isppa_w_cm2": "first",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "neither"
+  }
+ }
+}

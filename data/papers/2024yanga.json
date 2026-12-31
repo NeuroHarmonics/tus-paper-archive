@@ -1,0 +1,191 @@
+{
+ "schema_version": "1.2",
+ "citekey": "2024yanga",
+ "doi": "10.1016/j.intimp.2023.111317",
+ "model_system": [
+  "rodent"
+ ],
+ "species": "rat (Sprague-Dawley)",
+ "conditions": [
+  "myocardial_infarction",
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": [
+  10,
+  10
+ ],
+ "subject_unit": "animal",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": true,
+ "blinding": "not_reported",
+ "sham_type": [
+  "inactive_transducer"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "invasive_electrophysiology",
+  "autonomic_physiology",
+  "histology_molecular"
+ ],
+ "readout_other": "left stellate ganglion neural recording; heart rate variability; echocardiography; in vivo programmed burst pacing; immunofluorescence, western blot, RT-qPCR",
+ "readout_timing": "offline",
+ "anaesthesia": "anaesthetised",
+ "direction_of_effect": "inhibitory",
+ "direction_notes": "In heart-failure rats, LIPUS over the PVN reduced left stellate ganglion activity, sympathetic HRV indices, microglial activation, neuroinflammation and ventricular arrhythmia susceptibility.",
+ "adverse_events": "not_reported",
+ "safety_notes": null,
+ "exposures": [
+  {
+   "label": "LIPUS to hypothalamic PVN",
+   "target": {
+    "terms": [
+     "paraventricular_nucleus"
+    ],
+    "label": "hypothalamic paraventricular nucleus (PVN)"
+   },
+   "device": {
+    "family": "other_manufacturer",
+    "manufacturer": "Chongqing Haifu Medical Technology Co., China",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 1000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": 0.03
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 10,
+    "duty_cycle_pct": 20,
+    "sonication_duration_s": 1200,
+    "protocol_description": "1.0 MHz, pulse repeat frequency 10 Hz, duty cycle 20 %, output intensity 30 mW/cm2; 20 min a day under inhalation anaesthesia around 15:00 for 8 weeks after the end of the LAD surgery."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": true
+     }
+    },
+    "pulse_duration_implied_ms": 20.0
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-6",
+   "date": "2026-12-30"
+  },
+  "source_quotes": {
+   "n_subjects": "The rats were averagely randomized into four groups: control rats received sham operation (CTL group, n = 10), control rats received LIPUS treatment (CTL + LIPUS group, n = 10), HF rats (HF group, n = 10) and HF rats received LIPUS treatment (HF + LIPUS group, n = 10).",
+   "exposures[0].fundamental_frequency_khz": "The parameters of LIPUS were based on previous studies [3] and our pilot experiment: frequency of the ultrasound, 1.0 MHz; repeat frequency of the pulse, 10 Hz; duty cycle, 20 %; and output intensity, 30 ${ \\mathrm { m W / c m } } ^ { 2 } .$",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "The parameters of LIPUS were based on previous studies [3] and our pilot experiment: frequency of the ultrasound, 1.0 MHz; repeat frequency of the pulse, 10 Hz; duty cycle, 20 %; and output intensity, 30 ${ \\mathrm { m W / c m } } ^ { 2 } .$",
+   "exposures[0].timing.duty_cycle_pct": "The parameters of LIPUS were based on previous studies [3] and our pilot experiment: frequency of the ultrasound, 1.0 MHz; repeat frequency of the pulse, 10 Hz; duty cycle, 20 %; and output intensity, 30 ${ \\mathrm { m W / c m } } ^ { 2 } .$",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "The parameters of LIPUS were based on previous studies [3] and our pilot experiment: frequency of the ultrasound, 1.0 MHz; repeat frequency of the pulse, 10 Hz; duty cycle, 20 %; and output intensity, 30 ${ \\mathrm { m W / c m } } ^ { 2 } .$",
+   "exposures[0].timing.sonication_duration_s": "LIPUS treatment was performed on the rats in the CTL + LIPUS and HF + LIPUS groups daily (20 min a day under inhalation anaesthesia) around 15:00 for 8-weeks after the end of the LAD surgery (Fig. 1C).",
+   "exposures[0].device.manufacturer": "LIPUS (Chongqing Haifu Medical Technology Co., China) was placed at the skull surface of the hypothalamic paraventricular nucleus (PVN) (Fig. 1A-B)."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].unspecified_domain.ispta_w_cm2",
+    "reason": "Paper says only 'output intensity 30 mW/cm2'; spatial/temporal averaging and measurement domain are not stated. Recorded as ISPTA."
+   },
+   {
+    "field": "exposures[0].device.manufacturer",
+    "reason": "System described as a function generator, amplifier and an array of five transducers with a custom-designed focusing cone, alongside the Chongqing Haifu attribution."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "Two LIPUS groups (CTL+LIPUS and HF+LIPUS), n = 10 each as randomised; a survival curve is reported, so fewer may have completed treatment."
+   },
+   {
+    "field": "n_sessions_per_subject",
+    "reason": "Daily for 8 weeks; total number of sessions not stated."
+   },
+   {
+    "field": "exposures[0].target.label",
+    "reason": "Authors state they cannot be sure the large device stimulated the PVN accurately."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}

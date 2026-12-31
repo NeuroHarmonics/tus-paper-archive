@@ -1,0 +1,320 @@
+{
+ "schema_version": "1.2",
+ "citekey": "2026attalla",
+ "doi": "10.64898/2026.12.05.26369693",
+ "model_system": [
+  "human_patient"
+ ],
+ "species": "human",
+ "conditions": [
+  "chronic_pain"
+ ],
+ "condition_other": null,
+ "n_subjects": 33,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": "not_reported",
+ "blinding": "single",
+ "sham_type": [
+  "unfocused_or_detuned"
+ ],
+ "auditory_control": [
+  "post_hoc_check"
+ ],
+ "readouts": [
+  "clinical_scale",
+  "eeg_meg",
+  "fmri"
+ ],
+ "readout_other": "daily at-home pain numerical rating scale; VAS pain; resting EEG (frontal delta power); resting-state fMRI connectivity of the centromedian seed",
+ "readout_timing": "offline",
+ "anaesthesia": null,
+ "direction_of_effect": "mixed_or_unclear",
+ "direction_notes": "CM stimulation reduced pain more and earlier than VPL (day 1 difference -13%), and reduced frontal delta power in four responders; fMRI in two responders showed increased CM-SCAN connectivity during pain relief.",
+ "adverse_events": "observed",
+ "safety_notes": "No serious adverse events; six of 33 participants reported mild transient events (low mood, temple pain, burning scalp, eye spasm, two headaches); pre/post MRI in three participants showed no abnormality.",
+ "exposures": [
+  {
+   "label": "CM stimulation",
+   "target": {
+    "terms": [
+     "centromedian_nucleus"
+    ],
+    "label": "centromedian nucleus (CM) functionally defined by its connectivity to SCAN"
+   },
+   "device": {
+    "family": "attune",
+    "manufacturer": "Attune Neurosciences",
+    "model": "ATTN201"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 60,
+    "pulse_repetition_frequency_hz": 1,
+    "duty_cycle_pct": 6,
+    "sonication_duration_s": 40,
+    "protocol_description": "1 Hz PRF, 6% duty cycle, 40 s on / 20 s off pulse trains repeated for 30 minutes per hemisphere (60 minutes total), switching from left to right hemisphere at 30 minutes; fixed element drive voltage across targets."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 6.0,
+    "duty_cycle_mismatch": false
+   }
+  },
+  {
+   "label": "VPL stimulation",
+   "target": {
+    "terms": [
+     "ventral_posterolateral_nucleus"
+    ],
+    "label": "ventroposterolateral nucleus (VPL)"
+   },
+   "device": {
+    "family": "attune",
+    "manufacturer": "Attune Neurosciences",
+    "model": "ATTN201"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 60,
+    "pulse_repetition_frequency_hz": 1,
+    "duty_cycle_pct": 6,
+    "sonication_duration_s": 40,
+    "protocol_description": "1 Hz PRF, 6% duty cycle, 40 s on / 20 s off pulse trains repeated for 30 minutes per hemisphere (60 minutes total), switching from left to right hemisphere at 30 minutes; fixed element drive voltage across targets."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 6.0,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-12-30"
+  },
+  "source_quotes": {
+   "n_subjects": "We recruited 33 participants with self-reported chronic pain and a numerical rating scale (NRS) pain intensity score of ≥ 3 for at least 3 months.",
+   "exposures[0].fundamental_frequency_khz": "FUS was delivered using the Attune ATTN201 system, operating at 500 kHz with bilateral 64-element transducer arrays.",
+   "exposures[0].timing.pulse_duration_ms": "The ultrasound parameters consisted of a 500 kHz fundamental frequency, a pulse repetition frequency of 1 Hz, pulse duration of 0.06 seconds, and pulse train duration of 40 seconds",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "The ultrasound parameters consisted of a 500 kHz fundamental frequency, a pulse repetition frequency of 1 Hz, pulse duration of 0.06 seconds, and pulse train duration of 40 seconds",
+   "exposures[0].timing.sonication_duration_s": "The ultrasound parameters consisted of a 500 kHz fundamental frequency, a pulse repetition frequency of 1 Hz, pulse duration of 0.06 seconds, and pulse train duration of 40 seconds",
+   "exposures[0].timing.duty_cycle_pct": "Session sonications were composed of 1 Hz pulse repetition frequency, 6% duty cycle, applied in 40 s on / 20 s off cycles for 30 minutes per hemisphere (60 minutes total).",
+   "exposures[0].device.manufacturer": "The Attune Neurosciences ATTN201 wearable ultrasound system with two 64 element bilateral arrays was used for delivering ultrasound.",
+   "exposures[0].device.model": "The Attune Neurosciences ATTN201 wearable ultrasound system with two 64 element bilateral arrays was used for delivering ultrasound.",
+   "exposures[1].fundamental_frequency_khz": "FUS was delivered using the Attune ATTN201 system, operating at 500 kHz with bilateral 64-element transducer arrays.",
+   "exposures[1].timing.pulse_duration_ms": "The ultrasound parameters consisted of a 500 kHz fundamental frequency, a pulse repetition frequency of 1 Hz, pulse duration of 0.06 seconds, and pulse train duration of 40 seconds",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "The ultrasound parameters consisted of a 500 kHz fundamental frequency, a pulse repetition frequency of 1 Hz, pulse duration of 0.06 seconds, and pulse train duration of 40 seconds",
+   "exposures[1].timing.sonication_duration_s": "The ultrasound parameters consisted of a 500 kHz fundamental frequency, a pulse repetition frequency of 1 Hz, pulse duration of 0.06 seconds, and pulse train duration of 40 seconds",
+   "exposures[1].timing.duty_cycle_pct": "Session sonications were composed of 1 Hz pulse repetition frequency, 6% duty cycle, applied in 40 s on / 20 s off cycles for 30 minutes per hemisphere (60 minutes total).",
+   "exposures[1].device.manufacturer": "The Attune Neurosciences ATTN201 wearable ultrasound system with two 64 element bilateral arrays was used for delivering ultrasound.",
+   "exposures[1].device.model": "The Attune Neurosciences ATTN201 wearable ultrasound system with two 64 element bilateral arrays was used for delivering ultrasound."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].timing.sonication_duration_s",
+    "reason": "40 s is the pulse train duration; trains repeat every 60 s for 30 minutes per hemisphere. Pulse duration 0.06 s converted to 60 ms."
+   },
+   {
+    "field": "exposures[0].free_field.pressure_kpa",
+    "reason": "No pressure or intensity values in the text; simulated values are only in Supplemental Table 1 which is not in the text (MI 1.39 reported). Same for exposures[1]."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "33 recruited; 29 completed all three conditions; 33 contributed at least one active arm."
+   },
+   {
+    "field": "n_sessions_per_subject",
+    "reason": "Three conditions plus a repeat CM session in a 4-participant substudy and optional exploratory sites in 9 participants; no single stated number."
+   },
+   {
+    "field": "randomised",
+    "reason": "Condition order is described as counterbalanced, not randomised."
+   },
+   {
+    "field": "sham_type",
+    "reason": "Unfocused condition is real output with randomised element delays; the VPL arm is also an active comparator. Blinding: participants blind to condition, investigators not blind."
+   },
+   {
+    "field": "auditory_control",
+    "reason": "Loudness and sensation ratings collected after sessions and compared across conditions."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
+  }
+ }
+}

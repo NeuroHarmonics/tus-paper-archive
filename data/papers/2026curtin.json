@@ -1,0 +1,513 @@
+{
+ "schema_version": "1.2",
+ "citekey": "2026curtin",
+ "doi": "10.1073/pnas.2601066123",
+ "model_system": [
+  "human_healthy"
+ ],
+ "species": "human",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": 18,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": [
+  2,
+  3
+ ],
+ "randomised": true,
+ "blinding": "not_reported",
+ "sham_type": [
+  "active_control_site"
+ ],
+ "auditory_control": [
+  "masking_sound"
+ ],
+ "readouts": [
+  "emg_mep",
+  "other_mri"
+ ],
+ "readout_other": "TMS-evoked MEPs (FDI, ADM): single-pulse corticomotor excitability, SICI, SICF; diffusion MRI tractography",
+ "readout_timing": "offline",
+ "anaesthesia": null,
+ "direction_of_effect": "excitatory",
+ "direction_notes": "Left CST TUS increased corticomotor excitability and I-wave facilitation (SICF), most at 50 min; left M1 TUS reduced intracortical inhibition (SICI); right CST TUS produced no detectable change.",
+ "adverse_events": "observed",
+ "safety_notes": "Two participants reported a mild transient heating sensation in a self-report questionnaire 24 h after the final session; simulations kept MI and thermal rise within ITRUSST limits.",
+ "exposures": [
+  {
+   "label": "left CST",
+   "target": {
+    "terms": [
+     "corticospinal_tract",
+     "internal_capsule"
+    ],
+    "label": "left CST"
+   },
+   "device": {
+    "family": "neurofus",
+    "manufacturer": "Sonic Concepts (sold by Brainbox)",
+    "model": "NeuroFUS TPO system with CTX-500-101 four-element annular transducer"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": 20,
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "simulation",
+    "reported_as": "mean_or_range_across_subjects",
+    "pressure_kpa": 490,
+    "isppa_w_cm2": 8.08,
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 20,
+    "pulse_repetition_frequency_hz": 5,
+    "duty_cycle_pct": 10,
+    "sonication_duration_s": 80,
+    "protocol_description": "Repetitive TUS consisted of a 5 Hz train of pulses (20 ms every 200 ms; 10% duty cycle) delivered for 80 s (400 pulses total), once per session, with white-noise masking via bone-conduction headphones. TMS measures were taken at baseline and 5, 20, 35 and 50 min after sonication."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.ispta_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "in_situ.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 10.0,
+    "duty_cycle_mismatch": false
+   }
+  },
+  {
+   "label": "left M1 hand area (active control)",
+   "target": {
+    "terms": [
+     "primary_motor_cortex"
+    ],
+    "label": "left M1 hand area"
+   },
+   "device": {
+    "family": "neurofus",
+    "manufacturer": "Sonic Concepts (sold by Brainbox)",
+    "model": "NeuroFUS TPO system with CTX-500-101 four-element annular transducer"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": 20,
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "simulation",
+    "reported_as": "mean_or_range_across_subjects",
+    "pressure_kpa": 410,
+    "isppa_w_cm2": 5.55,
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 20,
+    "pulse_repetition_frequency_hz": 5,
+    "duty_cycle_pct": 10,
+    "sonication_duration_s": 80,
+    "protocol_description": "Repetitive TUS consisted of a 5 Hz train of pulses (20 ms every 200 ms; 10% duty cycle) delivered for 80 s (400 pulses total), once per session, with white-noise masking via bone-conduction headphones. TMS measures were taken at baseline and 5, 20, 35 and 50 min after sonication."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.ispta_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "in_situ.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 10.0,
+    "duty_cycle_mismatch": false
+   }
+  },
+  {
+   "label": "right CST (active control)",
+   "target": {
+    "terms": [
+     "corticospinal_tract",
+     "internal_capsule"
+    ],
+    "label": "right CST"
+   },
+   "device": {
+    "family": "neurofus",
+    "manufacturer": "Sonic Concepts (sold by Brainbox)",
+    "model": "NeuroFUS TPO system with CTX-500-101 four-element annular transducer"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": 20,
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "simulation",
+    "reported_as": "mean_or_range_across_subjects",
+    "pressure_kpa": 520,
+    "isppa_w_cm2": 9.08,
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 20,
+    "pulse_repetition_frequency_hz": 5,
+    "duty_cycle_pct": 10,
+    "sonication_duration_s": 80,
+    "protocol_description": "Repetitive TUS consisted of a 5 Hz train of pulses (20 ms every 200 ms; 10% duty cycle) delivered for 80 s (400 pulses total), once per session, with white-noise masking via bone-conduction headphones. TMS measures were taken at baseline and 5, 20, 35 and 50 min after sonication."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.ispta_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "in_situ.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 10.0,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-12-30"
+  },
+  "source_quotes": {
+   "n_subjects": "We recruited 18 healthy adults.",
+   "exposures[0].device.manufacturer": "TUS was delivered using the NeuroFUS TPO system (Sonic Concepts Inc.) with a four-element annular transducer (CTX-500-101; diameter = 64 mm; central frequency = 500 kHz, steering range: 25 to 60 mm).",
+   "exposures[0].device.model": "TUS was delivered using the NeuroFUS TPO system (Sonic Concepts Inc.) with a four-element annular transducer (CTX-500-101; diameter = 64 mm; central frequency = 500 kHz, steering range: 25 to 60 mm).",
+   "exposures[0].fundamental_frequency_khz": "TUS was delivered using the NeuroFUS TPO system (Sonic Concepts Inc.) with a four-element annular transducer (CTX-500-101; diameter = 64 mm; central frequency = 500 kHz, steering range: 25 to 60 mm).",
+   "exposures[0].free_field.isppa_w_cm2": "The free-field spatial-peak pulse-average intensity (ISPPA) was fixed at 20 W/cm , measured in water before skull transmission.",
+   "exposures[0].in_situ.pressure_kpa": "<tr><td>Maximum pressure in brain, MPa</td><td> $0 . 4 9 \\pm 0 . 0 3$ </td><td> $0 . 4 1 \\pm 0 . 0 3$ </td><td> $0 . 5 2 \\pm 0 . 0 3$ </td><td> $\\pmb { P } < \\pmb { 0 . 0 0 1 }$ </td></tr>",
+   "exposures[0].in_situ.isppa_w_cm2": "<tr><td>Maximum ISPPA in brain, W/cm²</td><td> $8 . 0 8 \\pm 0 . 8 6$ </td><td> $5 . 5 5 \\pm 0 . 8 5$ </td><td> $9 . 0 8 \\pm 0 . 9 1$ </td><td> $\\pmb { P } < \\pmb { 0 . 0 0 1 }$ </td></tr>",
+   "exposures[0].timing.pulse_duration_ms": "Stimulation comprised a 5 Hz pulse repetition frequency with 20 ms pulse duration (pulse repetition interval = 200 ms), applied for 80 s (400 pulses total).",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "Stimulation comprised a 5 Hz pulse repetition frequency with 20 ms pulse duration (pulse repetition interval = 200 ms), applied for 80 s (400 pulses total).",
+   "exposures[0].timing.sonication_duration_s": "Stimulation comprised a 5 Hz pulse repetition frequency with 20 ms pulse duration (pulse repetition interval = 200 ms), applied for 80 s (400 pulses total).",
+   "exposures[0].timing.duty_cycle_pct": "Repetitive TUS consisted of a 5 Hz train of pulses (20 ms every 200 ms; 10% duty cycle) at a fundamental frequency of 500 kHz, delivered for 80 s at a spatial-peak pulse-average intensity in water of",
+   "exposures[1].device.manufacturer": "TUS was delivered using the NeuroFUS TPO system (Sonic Concepts Inc.) with a four-element annular transducer (CTX-500-101; diameter = 64 mm; central frequency = 500 kHz, steering range: 25 to 60 mm).",
+   "exposures[1].device.model": "TUS was delivered using the NeuroFUS TPO system (Sonic Concepts Inc.) with a four-element annular transducer (CTX-500-101; diameter = 64 mm; central frequency = 500 kHz, steering range: 25 to 60 mm).",
+   "exposures[1].fundamental_frequency_khz": "TUS was delivered using the NeuroFUS TPO system (Sonic Concepts Inc.) with a four-element annular transducer (CTX-500-101; diameter = 64 mm; central frequency = 500 kHz, steering range: 25 to 60 mm).",
+   "exposures[1].free_field.isppa_w_cm2": "The free-field spatial-peak pulse-average intensity (ISPPA) was fixed at 20 W/cm , measured in water before skull transmission.",
+   "exposures[1].in_situ.pressure_kpa": "<tr><td>Maximum pressure in brain, MPa</td><td> $0 . 4 9 \\pm 0 . 0 3$ </td><td> $0 . 4 1 \\pm 0 . 0 3$ </td><td> $0 . 5 2 \\pm 0 . 0 3$ </td><td> $\\pmb { P } < \\pmb { 0 . 0 0 1 }$ </td></tr>",
+   "exposures[1].in_situ.isppa_w_cm2": "<tr><td>Maximum ISPPA in brain, W/cm²</td><td> $8 . 0 8 \\pm 0 . 8 6$ </td><td> $5 . 5 5 \\pm 0 . 8 5$ </td><td> $9 . 0 8 \\pm 0 . 9 1$ </td><td> $\\pmb { P } < \\pmb { 0 . 0 0 1 }$ </td></tr>",
+   "exposures[1].timing.pulse_duration_ms": "Stimulation comprised a 5 Hz pulse repetition frequency with 20 ms pulse duration (pulse repetition interval = 200 ms), applied for 80 s (400 pulses total).",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "Stimulation comprised a 5 Hz pulse repetition frequency with 20 ms pulse duration (pulse repetition interval = 200 ms), applied for 80 s (400 pulses total).",
+   "exposures[1].timing.sonication_duration_s": "Stimulation comprised a 5 Hz pulse repetition frequency with 20 ms pulse duration (pulse repetition interval = 200 ms), applied for 80 s (400 pulses total).",
+   "exposures[1].timing.duty_cycle_pct": "Repetitive TUS consisted of a 5 Hz train of pulses (20 ms every 200 ms; 10% duty cycle) at a fundamental frequency of 500 kHz, delivered for 80 s at a spatial-peak pulse-average intensity in water of",
+   "exposures[2].device.manufacturer": "TUS was delivered using the NeuroFUS TPO system (Sonic Concepts Inc.) with a four-element annular transducer (CTX-500-101; diameter = 64 mm; central frequency = 500 kHz, steering range: 25 to 60 mm).",
+   "exposures[2].device.model": "TUS was delivered using the NeuroFUS TPO system (Sonic Concepts Inc.) with a four-element annular transducer (CTX-500-101; diameter = 64 mm; central frequency = 500 kHz, steering range: 25 to 60 mm).",
+   "exposures[2].fundamental_frequency_khz": "TUS was delivered using the NeuroFUS TPO system (Sonic Concepts Inc.) with a four-element annular transducer (CTX-500-101; diameter = 64 mm; central frequency = 500 kHz, steering range: 25 to 60 mm).",
+   "exposures[2].free_field.isppa_w_cm2": "The free-field spatial-peak pulse-average intensity (ISPPA) was fixed at 20 W/cm , measured in water before skull transmission.",
+   "exposures[2].in_situ.pressure_kpa": "<tr><td>Maximum pressure in brain, MPa</td><td> $0 . 4 9 \\pm 0 . 0 3$ </td><td> $0 . 4 1 \\pm 0 . 0 3$ </td><td> $0 . 5 2 \\pm 0 . 0 3$ </td><td> $\\pmb { P } < \\pmb { 0 . 0 0 1 }$ </td></tr>",
+   "exposures[2].in_situ.isppa_w_cm2": "<tr><td>Maximum ISPPA in brain, W/cm²</td><td> $8 . 0 8 \\pm 0 . 8 6$ </td><td> $5 . 5 5 \\pm 0 . 8 5$ </td><td> $9 . 0 8 \\pm 0 . 9 1$ </td><td> $\\pmb { P } < \\pmb { 0 . 0 0 1 }$ </td></tr>",
+   "exposures[2].timing.pulse_duration_ms": "Stimulation comprised a 5 Hz pulse repetition frequency with 20 ms pulse duration (pulse repetition interval = 200 ms), applied for 80 s (400 pulses total).",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "Stimulation comprised a 5 Hz pulse repetition frequency with 20 ms pulse duration (pulse repetition interval = 200 ms), applied for 80 s (400 pulses total).",
+   "exposures[2].timing.sonication_duration_s": "Stimulation comprised a 5 Hz pulse repetition frequency with 20 ms pulse duration (pulse repetition interval = 200 ms), applied for 80 s (400 pulses total).",
+   "exposures[2].timing.duty_cycle_pct": "Repetitive TUS consisted of a 5 Hz train of pulses (20 ms every 200 ms; 10% duty cycle) at a fundamental frequency of 500 kHz, delivered for 80 s at a spatial-peak pulse-average intensity in water of",
+   "n_sessions_per_subject": "Sessions 2 to 4 delivered TUS to the left CST, the left M1 hand area, or the contralateral (right) CST."
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "18 recruited; 3 did not complete (2 MRI only, 1 one TUS session); analysed sample of 15 recorded. Right CST session attended by only 10 of 15."
+   },
+   {
+    "field": "n_sessions_per_subject",
+    "reason": "Up to four visits (one MRI-only plus up to three TUS sessions); the number of TUS sessions per participant is not stated as a single figure, so not recorded."
+   },
+   {
+    "field": "randomised",
+    "reason": "Left CST and left M1 order counterbalanced via pseudorandomised schedule; right CST always scheduled last, so not fully randomised."
+   },
+   {
+    "field": "sham_type",
+    "reason": "No sham; two active comparison sites (left M1, right CST) used instead."
+   },
+   {
+    "field": "exposures[0].in_situ.pressure_kpa",
+    "reason": "Simulated maximum in-brain pressure, mean of participants (table gives mean ± SD in MPa, converted to kPa)."
+   },
+   {
+    "field": "exposures[0].free_field.pressure_kpa",
+    "reason": "Free-field pressure not stated; only free-field ISPPA (20 W/cm2) given."
+   },
+   {
+    "field": "exposures[1].in_situ.pressure_kpa",
+    "reason": "Simulated maximum in-brain pressure, mean of participants (table gives mean ± SD in MPa, converted to kPa)."
+   },
+   {
+    "field": "exposures[1].free_field.pressure_kpa",
+    "reason": "Free-field pressure not stated; only free-field ISPPA (20 W/cm2) given."
+   },
+   {
+    "field": "exposures[2].in_situ.pressure_kpa",
+    "reason": "Simulated maximum in-brain pressure, mean of participants (table gives mean ± SD in MPa, converted to kPa)."
+   },
+   {
+    "field": "exposures[2].free_field.pressure_kpa",
+    "reason": "Free-field pressure not stated; only free-field ISPPA (20 W/cm2) given."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "disagree",
+   "n_sessions_per_subject": "disagree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "agree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree",
+   "exposures[2].fundamental_frequency_khz": "agree",
+   "exposures[2].free_field.pressure_kpa": "agree",
+   "exposures[2].free_field.isppa_w_cm2": "agree",
+   "exposures[2].free_field.ispta_w_cm2": "agree",
+   "exposures[2].in_situ.pressure_kpa": "agree",
+   "exposures[2].in_situ.isppa_w_cm2": "agree",
+   "exposures[2].in_situ.ispta_w_cm2": "agree",
+   "exposures[2].unspecified_domain.pressure_kpa": "agree",
+   "exposures[2].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[2].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[2].timing.pulse_duration_ms": "agree",
+   "exposures[2].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[2].timing.duty_cycle_pct": "agree",
+   "exposures[2].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "n_subjects": "second",
+   "n_sessions_per_subject": "second"
+  }
+ }
+}

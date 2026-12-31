@@ -421,6 +421,7 @@ def record_screening(rows, run: str, ledger: dict[str, dict] | None = None, writ
 
     A row for a DOI already present replaces it, and the old verdict is kept under `history`
     unless it is the same run and verdict. Rows without a doi or a verdict are ignored.
+    A person's decision is never replaced by a model's `unspecified`; each one kept is named.
     Returns (added, replaced).
     """
     ledger = load_screening() if ledger is None else ledger
@@ -437,6 +438,10 @@ def record_screening(rows, run: str, ledger: dict[str, dict] | None = None, writ
         if new.get("criterion") == "E9":
             new.setdefault("parked_class", "neural_regeneration")
         old = ledger.get(doi)
+        if (old is not None and old.get("resolved_by") == "human" and old["verdict"] != "unspecified"
+                and new["verdict"] == "unspecified" and new.get("resolved_by") != "human"):
+            print(f"  kept the person's decision on {doi} ({old['verdict']}); {run} returned unspecified")
+            continue
         if old is not None:
             hist = old.get("history", [])
             same = old.get("run") == run and old.get("verdict") == new.get("verdict") and old.get("criterion") == new.get("criterion")

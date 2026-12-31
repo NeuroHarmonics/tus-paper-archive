@@ -1,0 +1,189 @@
+{
+ "model_system": [
+  "rodent"
+ ],
+ "species": "rat (Sprague-Dawley)",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": [
+  3,
+  3
+ ],
+ "subject_unit": "animal",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": "not_reported",
+ "blinding": "not_reported",
+ "sham_type": [
+  "inactive_transducer"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "eeg_meg",
+  "histology_molecular"
+ ],
+ "readout_other": "EEG power spectral density by band; HE staining of brain and organs",
+ "readout_timing": "offline",
+ "anaesthesia": "anaesthetised",
+ "direction_of_effect": "excitatory",
+ "direction_notes": "EEG power increased in delta, theta, alpha and beta bands after stimulation (delta by more than 25 dB in the minimally invasive group, about 5.7 dB in the non-invasive group); sham groups showed no significant change.",
+ "adverse_events": "none_observed",
+ "safety_notes": "HE staining of brain and heart, liver, spleen, lung and kidney showed no significant pathological changes.",
+ "exposures": [
+  {
+   "label": "LIP-FUT laser-generated ultrasound to medial prefrontal cortex (minimally invasive and non-invasive)",
+   "target": {
+    "terms": [
+     "ventromedial_prefrontal_cortex"
+    ],
+    "label": "medial prefrontal cortex"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "LIP-FUT (MXene/PDMS fiber optoacoustic transmitter)"
+   },
+   "fundamental_frequency_khz": 5000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": 880,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "other_patterned",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 20,
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": 420,
+    "protocol_description": "9 ns laser pulses at 20 Hz repetition rate produce broadband optoacoustic transients; rats were stimulated for 7 min (8400 pulses) at the medial prefrontal cortex."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms",
+     "timing.duty_cycle_pct"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "unspecified_domain.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "first",
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  }
+ ],
+ "schema_version": "1.2",
+ "citekey": "2027ma",
+ "doi": "10.1039/d6na00086j",
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-12-30"
+  },
+  "source_quotes": {
+   "n_subjects": "To demonstrate the neural stimulation eficacy of LIP-FUT, twelve independent rats aged 4 to 8 weeks were divided into four groups of three: minimally invasive stimulation (MIS), minimally invasive simulated stimulation (MISS), non-invasive stimulation (NIS), and non-invasive simulated stimulation (NISS).",
+   "exposures[0].fundamental_frequency_khz": "First, piezoelectric transducers are typically bulky, structurally complex, and have a narrow bandwidth, whereas LIP-FUT adopts a <sup></sup>ber-integrated design with a small footprint, achieving a peak pressure of 0.88 MPa and a broad bandwidth of 14 MHz under 1064 nm laser excitation, with its main frequency concentrated at 5 MHz, which facilitates selective activation of diferent neuronal populations.",
+   "exposures[0].unspecified_domain.pressure_kpa": "The acoustic pressure reaches 0.88 MPa at an energy density of 20 mJ cm−<sup>2</sup>.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "After the target of the frontal lobe of rats was stimulated with a repetition rate of 20 Hz for 7 minutes, it was found that the electroencephalography spectrum was significantly enhanced in the four main frequency bands within 30 Hz, especially the power spectrum density of the Delta band increased by more than 25 dB.",
+   "exposures[0].timing.sonication_duration_s": "After the target of the frontal lobe of rats was stimulated with a repetition rate of 20 Hz for 7 minutes, it was found that the electroencephalography spectrum was significantly enhanced in the four main frequency bands within 30 Hz, especially the power spectrum density of the Delta band increased by more than 25 dB."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].fundamental_frequency_khz",
+    "reason": "Broadband (-6 dB bandwidth about 14 MHz); 'main frequencies concentrated within 5 MHz' and 'main frequency concentrated at 5 MHz' in the Discussion. Recorded as 5 MHz; not a narrowband fundamental."
+   },
+   {
+    "field": "exposures[0].unspecified_domain.pressure_kpa",
+    "reason": "Peak pressure of the transmitter measured by hydrophone 5 mm from the tip; medium and skull path not stated; laser energy density 20 mJ/cm2 in characterisation vs 36 mJ/cm2 stated for the stimulation."
+   },
+   {
+    "field": "exposures[0].timing.pulse_duration_ms",
+    "reason": "Pulse is a 9 ns laser pulse producing optoacoustic transient; acoustic pulse duration not stated."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "Twelve rats in four groups of three (MIS, MISS, NIS, NISS); only six received active stimulation. Section 2.4.1 also says twelve SD male rats; ages given as 4-5, 7-8 weeks and 4 to 8 weeks."
+   },
+   {
+    "field": "exposures[0].target",
+    "reason": "Target described as medial prefrontal cortex ('3.5 mm posterior to bregma and 1 mm to the right' in the methods; also called frontal lobe); mapped to ventromedial_prefrontal_cortex per synonym 'medial prefrontal'."
+   },
+   {
+    "field": "exposures[0].timing.waveform",
+    "reason": "Single-cycle-like optoacoustic transients at 20 Hz laser repetition; classed other_patterned per schema."
+   },
+   {
+    "field": "exposures[0].label",
+    "reason": "Two delivery routes (minimally invasive with scalp opened; non-invasive with scalp sutured) at the same target are one exposure."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "disagree",
+   "n_sessions_per_subject": "disagree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "disagree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "disagree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "n_subjects": "second",
+   "n_sessions_per_subject": "both_defensible",
+   "exposures[0].free_field.pressure_kpa": "first",
+   "exposures[0].unspecified_domain.pressure_kpa": "first"
+  }
+ }
+}

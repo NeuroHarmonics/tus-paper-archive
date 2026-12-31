@@ -1,0 +1,339 @@
+{
+ "schema_version": "1.2",
+ "citekey": "2026kimb",
+ "doi": "10.1038/s44172-026-00829-8",
+ "model_system": [
+  "rodent"
+ ],
+ "species": "mouse (C57BL/6J)",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": [
+  6,
+  1,
+  1,
+  5
+ ],
+ "subject_unit": "animal",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": true,
+ "blinding": "not_reported",
+ "sham_type": [
+  "undescribed"
+ ],
+ "auditory_control": [
+  "control_experiment"
+ ],
+ "readouts": [
+  "cerebral_haemodynamics",
+  "emg_mep",
+  "behaviour",
+  "histology_molecular"
+ ],
+ "readout_other": "functional ultrasound CBV; displacement imaging; EMG (tail/hindlimb); DeepLabCut hindpaw tracking; open field test; DCX immunofluorescence; H&E",
+ "readout_timing": "both",
+ "anaesthesia": "anaesthetised",
+ "direction_of_effect": "excitatory",
+ "direction_notes": "4 MHz FUS evoked dose-dependent ipsilateral CBV increases and hindlimb/toe/tail motor responses that lateralised with the sonicated thalamus; hippocampal FUS-N increased time in the open-field centre versus sham.",
+ "adverse_events": "none_observed",
+ "safety_notes": "H&E staining (n=1) after 3.39 MPa showed no damage; 1.72 C temperature rise reported for a 10-pulse train.",
+ "exposures": [
+  {
+   "label": "somatosensory cortex and thalamus (4 MHz DgFUS, motor response experiments)",
+   "target": {
+    "terms": [
+     "thalamus",
+     "somatosensory_cortex"
+    ],
+    "label": "somatosensory cortex and thalamus"
+   },
+   "device": {
+    "family": "sonic_concepts",
+    "manufacturer": "Sonic Concepts, Bothell, WA, USA",
+    "model": "H-215"
+   },
+   "fundamental_frequency_khz": 4000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "derating",
+    "reported_as": "single_value",
+    "pressure_kpa": [
+     1690,
+     2540,
+     3390
+    ],
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 80,
+    "pulse_repetition_frequency_hz": 1,
+    "duty_cycle_pct": 8,
+    "sonication_duration_s": 10,
+    "protocol_description": "Pulses of 80 ms (320k cycles at 4 MHz) at a PRF of 1 Hz for a sonication duration of 10 s per session (about 7 sessions per animal); pressure randomised between sessions, with 0 MPa sham."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 8.0,
+    "duty_cycle_mismatch": false
+   }
+  },
+  {
+   "label": "bilateral hippocampus (FUS-N, transcranial fUS-guided)",
+   "target": {
+    "terms": [
+     "hippocampus"
+    ],
+    "label": "bilateral hippocampus"
+   },
+   "device": {
+    "family": "not_reported",
+    "manufacturer": "not_reported",
+    "model": "not_reported"
+   },
+   "fundamental_frequency_khz": 1680,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": 1900,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 150,
+    "pulse_repetition_frequency_hz": 1,
+    "duty_cycle_pct": "not_reported",
+    "sonication_duration_s": 120,
+    "protocol_description": "FUS was applied for 2 mins (1.68 MHz, 1 Hz PRF, 1.9 MPa pressure, and 150 ms pulse duration) with a total of 120 FUS pulses delivered per each bilateral target; open field test three weeks later."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.duty_cycle_pct"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "disagree",
+      "tiebreak": "both_defensible",
+      "flagged": true
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 15.0
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-12-30"
+  },
+  "source_quotes": {
+   "n_subjects": "In the study, a total of 22 wild-type mice (n = 6: fUS imaging with FUS for motor response experiment, n = 1: H&E histological evaluation, n = 1: temperature measurement, and for behavioral and connectivity experiments; n = 5: FUS-N, n = 5: FUS-BBBO, n = 4: sham) were used.",
+   "exposures[0].device.manufacturer": "The single-element 4 MHz FUS transducer (H-215; Sonic Concepts, Bothell, WA, USA) was used to generate FUS.",
+   "exposures[0].device.model": "The single-element 4 MHz FUS transducer (H-215; Sonic Concepts, Bothell, WA, USA) was used to generate FUS.",
+   "exposures[0].fundamental_frequency_khz": "The single-element 4 MHz FUS transducer (H-215; Sonic Concepts, Bothell, WA, USA) was used to generate FUS.",
+   "exposures[0].in_situ.pressure_kpa": "Peak latencies were found to be 72.42 ± 3.74, 67.24 ± 6.97 and 65.38 ± 8.52 ms (mean ± std, n = 69 stimulations) at 1.69, 2.54, and 3.39 MPa, respectively (Fig. 2E), demonstrating a decreasing trend with increasing pressure which is in line with earlier in vivo study with a high frequency FUS (f<sub>c</sub> = 5 MHz) stimulation<sup>25</sup>.",
+   "exposures[0].timing.pulse_duration_ms": "We used continuous FUS pulses with a pulse duration of80 ms (320k cycles,f<sub>c</sub> = 4 MHz) and a sonication duration of10 s at a pulse repetition frequency (PRF) of1 Hz.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "We used continuous FUS pulses with a pulse duration of80 ms (320k cycles,f<sub>c</sub> = 4 MHz) and a sonication duration of10 s at a pulse repetition frequency (PRF) of1 Hz.",
+   "exposures[0].timing.sonication_duration_s": "We used continuous FUS pulses with a pulse duration of80 ms (320k cycles,f<sub>c</sub> = 4 MHz) and a sonication duration of10 s at a pulse repetition frequency (PRF) of1 Hz.",
+   "exposures[0].timing.duty_cycle_pct": "Note that, with the single continuous 80 ms FUS pulse, we did not observe comparable cumulative effects reported in our previous work with a significantly higher duty cycle (50% vs. 8% in this study) <sup>14</sup>, which facilitated FUS-evoked motor responses over successive stimulations.",
+   "exposures[1].fundamental_frequency_khz": "We sonicated bilateral hippocampus (ML: ± 2.5, AP: -2.5, DV: 2 mm) and FUS was applied for 2 mins (1.68 MHz, 1 Hz PRF, 1.9 MPa pressure, and 150 ms pulse duration) with a total of 120 FUS pulses delivered per each bilateral target.",
+   "exposures[1].unspecified_domain.pressure_kpa": "We sonicated bilateral hippocampus (ML: ± 2.5, AP: -2.5, DV: 2 mm) and FUS was applied for 2 mins (1.68 MHz, 1 Hz PRF, 1.9 MPa pressure, and 150 ms pulse duration) with a total of 120 FUS pulses delivered per each bilateral target.",
+   "exposures[1].timing.pulse_duration_ms": "We sonicated bilateral hippocampus (ML: ± 2.5, AP: -2.5, DV: 2 mm) and FUS was applied for 2 mins (1.68 MHz, 1 Hz PRF, 1.9 MPa pressure, and 150 ms pulse duration) with a total of 120 FUS pulses delivered per each bilateral target.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "We sonicated bilateral hippocampus (ML: ± 2.5, AP: -2.5, DV: 2 mm) and FUS was applied for 2 mins (1.68 MHz, 1 Hz PRF, 1.9 MPa pressure, and 150 ms pulse duration) with a total of 120 FUS pulses delivered per each bilateral target.",
+   "exposures[1].timing.sonication_duration_s": "We sonicated bilateral hippocampus (ML: ± 2.5, AP: -2.5, DV: 2 mm) and FUS was applied for 2 mins (1.68 MHz, 1 Hz PRF, 1.9 MPa pressure, and 150 ms pulse duration) with a total of 120 FUS pulses delivered per each bilateral target."
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "Total of 22 mice includes a blood-brain-barrier-opening group (n=5, out of scope) and sham (n=4). Listed are ultrasound-alone groups: motor/fUS (6), H&E (1), temperature (1), FUS-N hippocampus (5); figure legends give n=4 for some analyses."
+   },
+   {
+    "field": "exposures[0].in_situ.pressure_kpa",
+    "reason": "Paper states all pressures were derated for tissue attenuation at 4 MHz; recorded as derating-based in situ values; sham (0 MPa) not listed. The figure 6 table of derated pressure/intensity is not in the text."
+   },
+   {
+    "field": "exposures[0].timing.waveform",
+    "reason": "Authors call each 80 ms pulse \"continuous\" (CW within the pulse) repeated at 1 Hz for 10 s; recorded as pulsed. Duty cycle 8% as stated in a comparison sentence, not in the methods."
+   },
+   {
+    "field": "exposures[0].target",
+    "reason": "Target found by manually scanning over the cranial window until motor activation; figures show left and right thalamus and somatosensory cortex activation. Terms are best fit."
+   },
+   {
+    "field": "exposures[1].timing.duty_cycle_pct",
+    "reason": "Not stated; 150 ms pulses at 1 Hz not converted."
+   },
+   {
+    "field": "exposures[1].device",
+    "reason": "Transducer for the 1.68 MHz hippocampal FUS-N sonication is not named in the text."
+   },
+   {
+    "field": "exposures[1].unspecified_domain.pressure_kpa",
+    "reason": "1.9 MPa given without stating domain (transcranial simulation is in the supplement)."
+   },
+   {
+    "field": "sham_type",
+    "reason": "Sham described only as 0 MPa / sham group; a 0.5 mm forward off-target comparison was also made in the motor experiment. A blood-brain-barrier-opening arm (microbubbles) is outside scope and not recorded."
+   },
+   {
+    "field": "auditory_control",
+    "reason": "No auditory masking; auditory confounds addressed by lateralised responses, off-target and sham conditions and latency, recorded as control_experiment."
+   },
+   {
+    "field": "randomised",
+    "reason": "Inter-session randomisation of pressure amplitudes only; group allocation not described."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "agree",
+   "exposures[1].free_field.pressure_kpa": "agree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "disagree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "disagree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "agree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[1].timing.duty_cycle_pct": "agree",
+   "exposures[1].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "exposures[1].in_situ.pressure_kpa": "both_defensible",
+   "exposures[1].unspecified_domain.pressure_kpa": "both_defensible"
+  }
+ }
+}

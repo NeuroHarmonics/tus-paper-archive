@@ -1,0 +1,174 @@
+{
+ "schema_version": "1.2",
+ "citekey": "2015ozkan",
+ "doi": "10.1007/s13760-014-0377-9",
+ "model_system": [
+  "human_patient"
+ ],
+ "species": "human",
+ "conditions": [
+  "other"
+ ],
+ "condition_other": "ulnar neuropathy (entrapment) at the elbow",
+ "n_subjects": 15,
+ "subject_unit": "participant",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": true,
+ "blinding": "single",
+ "sham_type": [
+  "none"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "clinical_scale",
+  "behaviour",
+  "emg_mep"
+ ],
+ "readout_other": "VAS; patient satisfaction scale; hand grip strength; Semmes-Weinstein monofilament test; short-segment nerve conduction study",
+ "readout_timing": "offline",
+ "anaesthesia": null,
+ "direction_of_effect": "mixed_or_unclear",
+ "direction_notes": "Pain, grip strength, monofilament scores and across-elbow latency change improved after ultrasound; no significant difference from the low-level laser group and no sham group.",
+ "adverse_events": "none_observed",
+ "safety_notes": "No systemic or local side effects were reported in any group at the end of treatment.",
+ "exposures": [
+  {
+   "label": "Continuous 1 MHz ultrasound to the ulnar nerve entrapment site at the elbow",
+   "target": {
+    "terms": [
+     "ulnar_nerve"
+    ],
+    "label": "ulnar nerve entrapment site"
+   },
+   "device": {
+    "family": "other_manufacturer",
+    "manufacturer": "Enruf-Nonius",
+    "model": "Sonopuls"
+   },
+   "fundamental_frequency_khz": 1000,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": 1.5
+   },
+   "timing": {
+    "waveform": "continuous",
+    "pulse_duration_ms": null,
+    "pulse_repetition_frequency_hz": null,
+    "duty_cycle_pct": null,
+    "sonication_duration_s": 300,
+    "protocol_description": "US treatment for 5 min per session at 1 MHz and 1.5 W/cm2 in continuous mode, transducer area 5 cm2, elbow immersed in water; five times a week for 2 weeks."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-6",
+   "date": "2026-12-31"
+  },
+  "source_quotes": {
+   "n_subjects": "<table><tr><td></td><td>US group  $( n = 1 5 )$ </td><td>LLLT group p value  $( n = 1 7 )$ </td><td></td></tr>",
+   "exposures[0].fundamental_frequency_khz": "US treatment was applied for 5 min per session at a frequency of 1 MHz and an intensity of 1.5 W/cm<sup>2</sup> in continuous mode with a transducer area of 5 cm<sup>2</sup> (Sonopuls, Enruf-Nonius).",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "US treatment was applied for 5 min per session at a frequency of 1 MHz and an intensity of 1.5 W/cm<sup>2</sup> in continuous mode with a transducer area of 5 cm<sup>2</sup> (Sonopuls, Enruf-Nonius).",
+   "exposures[0].timing.sonication_duration_s": "US treatment was applied for 5 min per session at a frequency of 1 MHz and an intensity of 1.5 W/cm<sup>2</sup> in continuous mode with a transducer area of 5 cm<sup>2</sup> (Sonopuls, Enruf-Nonius).",
+   "exposures[0].device.manufacturer": "US treatment was applied for 5 min per session at a frequency of 1 MHz and an intensity of 1.5 W/cm<sup>2</sup> in continuous mode with a transducer area of 5 cm<sup>2</sup> (Sonopuls, Enruf-Nonius).",
+   "exposures[0].device.model": "US treatment was applied for 5 min per session at a frequency of 1 MHz and an intensity of 1.5 W/cm<sup>2</sup> in continuous mode with a transducer area of 5 cm<sup>2</sup> (Sonopuls, Enruf-Nonius)."
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "15 is the US group in Table 1 (the arm exposed to ultrasound). 34 patients participated and 32 completed; 32 were randomised to US (15) or laser (17)."
+   },
+   {
+    "field": "n_sessions_per_subject",
+    "reason": "Paper states five times a week for 2 weeks; no total is stated."
+   },
+   {
+    "field": "exposures[0].unspecified_domain.ispta_w_cm2",
+    "reason": "Intensity 1.5 W/cm2 is not labelled spatial/temporal; recorded as time-average because the mode is continuous. The Discussion prints 15 W/cm2, apparently a typo or OCR error."
+   },
+   {
+    "field": "direction_of_effect",
+    "reason": "Clinical treatment trial without a sham; nerve conduction latency improved in both the ultrasound and laser groups."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}
