@@ -69,6 +69,17 @@ def file_quality(name: str) -> tuple[int, int]:
     return (0 if STUB_RE.match(name.lower()) else 1, len(name))
 
 
+def screened_by(v: dict) -> str:
+    """Who ruled on this paper. The ledger records it from `resolved_by`; rows written before
+    that field existed came from the default screening model, which is the fallback."""
+    if v.get("screened_by"):
+        return v["screened_by"]
+    return {
+        "human": "human",
+        "scope_recheck": "paper-screener/opus (scope recheck, full text)",
+    }.get(v.get("resolved_by"), "paper-screener/haiku")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
@@ -134,7 +145,7 @@ def main() -> int:
                 "doi": doi, "title": rec.get("title"), "year": rec.get("year"),
                 "journal": rec.get("journal"), "files": sorted(files),
                 "verdict": v["verdict"], "reason": v.get("reason"),
-                "criterion": v.get("criterion"), "screened_by": "paper-screener/haiku",
+                "criterion": v.get("criterion"), "screened_by": screened_by(v),
                 "pdfs_parked_in": "library/_out_of_scope/",
             })
 
@@ -361,7 +372,7 @@ def main() -> int:
                 "record_class": v.get("record_class"),
                 "screening": {"verdict": v["verdict"], "criterion": v.get("criterion"),
                               "reason": v.get("reason"),
-                              "screened_by": "paper-screener/haiku",
+                              "screened_by": screened_by(v),
                               "bar_version": "INCLUSION.md 1.1"},
                 "erratum_of": [u["doi"] for u in rec.get("update_to", [])] or None,
                 **({"preprint": prior[doi.lower()]["preprint"]} if prior.get(doi.lower(), {}).get("preprint") else {}),
