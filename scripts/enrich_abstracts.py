@@ -16,6 +16,7 @@ import argparse
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import httpx
 
@@ -36,6 +37,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--limit", type=int, help="stop after this many batches")
+    ap.add_argument("--workers", type=int, default=8, help="parallel Europe PMC requests")
     args = ap.parse_args()
 
     blob = read_json(DATA / "sweep-candidates.json", {}) or {}
@@ -63,12 +65,13 @@ def main() -> int:
     if args.limit:
         batches = batches[: args.limit]
 
-    for n, batch in enumerate(batches, 1):
+    def lookup(batch: list[tuple[str, str]]) -> tuple[list | None, list[str]]:
+        """One Europe PMC request: its rows, or None when it failed twice, and what went wrong."""
         q = " OR ".join(f"EXT_ID:{p}" for _, p in batch)
         # A Europe PMC reply without hitCount is a failed request, not an empty result (seen
         # intermittently on batched queries). Never let the two look the same: retry once, then
         # count the batch as failed.
-        rows = None
+        notes = []
         for attempt in range(2):
             try:
                 r = client.get(EPMC, params={
@@ -77,30 +80,35 @@ def main() -> int:
                 })
                 j = r.json() if r.status_code == 200 else {}
                 if "hitCount" in j:
-                    rows = (j.get("resultList") or {}).get("result") or []
-                    break
-                print(f"  batch {n}: HTTP {r.status_code}, no hitCount; {'retrying' if attempt == 0 else 'giving up'}", file=sys.stderr)
+                    return (j.get("resultList") or {}).get("result") or [], notes
+                notes.append(f"HTTP {r.status_code}, no hitCount")
             except Exception as e:
-                print(f"  batch {n}: {type(e).__name__}; {'retrying' if attempt == 0 else 'giving up'}", file=sys.stderr)
+                notes.append(type(e).__name__)
             time.sleep(1.5)
-        if rows is None:
-            failed += len(batch)
-            continue
-        for w in rows:
-            doi = by_pmid.get(str(w.get("pmid") or ""))
-            if not doi or doi not in cands:
+        return None, notes
+
+    # Requests run in parallel; the candidates are only written to from this thread.
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        for n, (batch, (rows, notes)) in enumerate(zip(batches, pool.map(lookup, batches)), 1):
+            for note in notes:
+                print(f"  batch {n}: {note}{'; gave up' if rows is None else '; retried'}", file=sys.stderr)
+            if rows is None:
+                failed += len(batch)
                 continue
-            rec = cands[doi]
-            if (abst := strip_tags(w.get("abstractText"))):
-                rec["abstract"] = abst
-                filled += 1
-            # Fill the other gaps too; esummary is thin.
-            rec.setdefault("journal", (w.get("journalInfo") or {}).get("journal", {}).get("title"))
-            if w.get("isOpenAccess") == "Y":
-                rec["is_oa"] = True
-        if n % 20 == 0:
-            print(f"  {n}/{len(batches)} batches, {filled} abstracts filled")
-        time.sleep(0.15)
+            for w in rows:
+                doi = by_pmid.get(str(w.get("pmid") or ""))
+                if not doi or doi not in cands:
+                    continue
+                rec = cands[doi]
+                if (abst := strip_tags(w.get("abstractText"))):
+                    rec["abstract"] = abst
+                    filled += 1
+                # Fill the other gaps too; esummary is thin.
+                rec.setdefault("journal", (w.get("journalInfo") or {}).get("journal", {}).get("title"))
+                if w.get("isOpenAccess") == "Y":
+                    rec["is_oa"] = True
+            if n % 20 == 0:
+                print(f"  {n}/{len(batches)} batches, {filled} abstracts filled", flush=True)
 
     blob["candidates"] = cands
     write_json(DATA / "sweep-candidates.json", blob)

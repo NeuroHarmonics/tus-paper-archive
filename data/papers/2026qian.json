@@ -1,0 +1,188 @@
+{
+ "schema_version": "1.2",
+ "citekey": "2026qian",
+ "doi": "10.1109/tnsre.2026.3759200",
+ "model_system": [
+  "rodent"
+ ],
+ "species": "mouse (C57BL/6)",
+ "conditions": [
+  "healthy",
+  "epilepsy"
+ ],
+ "condition_other": null,
+ "n_subjects": 54,
+ "subject_unit": "animal",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": "not_reported",
+ "blinding": "not_reported",
+ "sham_type": [
+  "none"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "cellular_imaging"
+ ],
+ "readout_other": "two-photon GCaMP6s calcium imaging of layer 2/3 pyramidal neurons; functional connectivity network analysis",
+ "readout_timing": "online",
+ "anaesthesia": "anaesthetised",
+ "direction_of_effect": "bidirectional",
+ "direction_notes": "Ultrasound increased calcium spike frequency and amplitude in resting mice (more at higher PRF and DC) and suppressed them in the penicillin-induced hyperexcitable state (most at low PRF and DC).",
+ "adverse_events": "not_reported",
+ "safety_notes": null,
+ "exposures": [
+  {
+   "label": "Right S1 stimulation, resting and hyperexcitable states",
+   "target": {
+    "terms": [
+     "primary_somatosensory_cortex"
+    ],
+    "label": "right somatosensory cortex (S1)"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "TUNSS-1 system with annular PZT-4 transducer"
+   },
+   "fundamental_frequency_khz": 2100,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": 360,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": [
+     10,
+     100,
+     500,
+     1000,
+     2000
+    ],
+    "duty_cycle_pct": [
+     5,
+     10,
+     30,
+     50,
+     70
+    ],
+    "sonication_duration_s": 0.4,
+    "protocol_description": "PRF sweep at 30% DC and DC sweep at 500 Hz PRF; 400 ms stimulation once every 20 s, in resting (tribromoethanol) and penicillin-induced hyperexcitable states."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-6",
+   "date": "2026-12-30"
+  },
+  "source_quotes": {
+   "n_subjects": "Fifty-four C57BL/6 mice (27 males and 27 females, Vital River Laboratories, Beijing, 10–12 weeks old, weighing 28–32 g) were used in this study.",
+   "exposures[0].fundamental_frequency_khz": "Other parameters were constant: fundamental frequency 2.1 MHz, stimulation duration 400 ms, stimulation cycle 20 s, the sound pressure was 0.36 MPa, measured after ultrasound transmission through the glass coverslip.",
+   "exposures[0].timing.sonication_duration_s": "Other parameters were constant: fundamental frequency 2.1 MHz, stimulation duration 400 ms, stimulation cycle 20 s, the sound pressure was 0.36 MPa, measured after ultrasound transmission through the glass coverslip.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "Two groups of parameters were set in the experiment: Varying PRF: the DC was fixed at 30%, and the PRFs were 10 Hz, 100 Hz, 500 Hz, 1000 Hz and 2000 Hz, respectively. Varying DC: the PRF was fixed at 500 Hz, and the DCs were 5%, 10%, 30%, 50% and 70%, respectively.",
+   "exposures[0].timing.duty_cycle_pct": "Two groups of parameters were set in the experiment: Varying PRF: the DC was fixed at 30%, and the PRFs were 10 Hz, 100 Hz, 500 Hz, 1000 Hz and 2000 Hz, respectively. Varying DC: the PRF was fixed at 500 Hz, and the DCs were 5%, 10%, 30%, 50% and 70%, respectively.",
+   "exposures[0].device.model": "The ultrasound stimulation system consisted of a selfdeveloped multi-parameter intelligent adjustable ultrasonic nerve stimulation system (Model: TUNSS-1)",
+   "exposures[0].in_situ.pressure_kpa": "Other parameters were constant: fundamental frequency 2.1 MHz, stimulation duration 400 ms, stimulation cycle 20 s, the sound pressure was 0.36 MPa, measured after ultrasound transmission through the glass coverslip."
+  },
+  "flags": [
+   {
+    "field": "exposures[0].unspecified_domain.pressure_kpa",
+    "reason": "0.36 MPa measured after transmission through the glass cranial-window coverslip; neither free field nor in brain."
+   },
+   {
+    "field": "n_subjects",
+    "reason": "54 mice stated; figure legends give n = 6 per group."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "disagree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "disagree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "exposures[0].in_situ.pressure_kpa": "second",
+   "exposures[0].unspecified_domain.pressure_kpa": "second"
+  }
+ }
+}

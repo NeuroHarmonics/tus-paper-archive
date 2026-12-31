@@ -391,7 +391,13 @@ def main() -> int:
     records: dict[str, dict] = {}
     names = sorted(files)
     if args.limit:
-        names = names[: args.limit]
+        # Only the first N are reconsidered; every other record is carried forward
+        # untouched. Without this the index would be rewritten with N records and the
+        # rest silently dropped, since it is replaced wholesale below.
+        names, carried = names[: args.limit], names[args.limit:]
+        for n_ in carried:
+            if n_ in prev:
+                records[n_] = prev[n_]
 
     for i, name in enumerate(names, 1):
         if name in prev and prev[name].get("status") == "resolved" and not args.refresh:

@@ -1,0 +1,214 @@
+{
+ "schema_version": "1.2",
+ "citekey": "2024lid",
+ "doi": "10.1177/15333175231222695",
+ "model_system": [
+  "rodent"
+ ],
+ "species": "mouse (C57BL/6J)",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": [
+  10,
+  10,
+  10,
+  10
+ ],
+ "subject_unit": "animal",
+ "n_sessions_per_subject": [
+  1,
+  10
+ ],
+ "randomised": "not_reported",
+ "blinding": "not_reported",
+ "sham_type": [
+  "no_treatment_control",
+  "other"
+ ],
+ "auditory_control": [
+  "not_reported"
+ ],
+ "readouts": [
+  "behaviour",
+  "other"
+ ],
+ "readout_other": "accelerating rotarod; three-chamber social interaction; mating test; nest building; elevated plus maze; tail suspension; inhibitory avoidance; body weight",
+ "readout_timing": "offline",
+ "anaesthesia": "awake",
+ "direction_of_effect": "no_effect",
+ "direction_notes": "Neither acute nor 10-day LIPUS changed movement, mating or nesting, social interaction or anxiety-like behaviour relative to controls. Behavioural changes (tail suspension, inhibitory avoidance) in some groups were attributed by the authors to physical restraint rather than ultrasound.",
+ "adverse_events": "none_observed",
+ "safety_notes": "Safety assessed by behavioural testing and body weight; the authors report no effect attributable to LIPUS itself. Blood-brain barrier damage was not examined.",
+ "exposures": [
+  {
+   "label": "LIPUS to mouse head (acute and 10-day chronic), 25 mW/cm2 SATA",
+   "target": {
+    "terms": [
+     "whole_brain_or_unfocused"
+    ],
+    "label": "mouse head"
+   },
+   "device": {
+    "family": "other_manufacturer",
+    "manufacturer": "Hadaca Ltd.",
+    "model": "SonaCell"
+   },
+   "fundamental_frequency_khz": 1500,
+   "free_field": {
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": 0.025
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": "not_reported",
+    "pulse_repetition_frequency_hz": 1000,
+    "duty_cycle_pct": 20,
+    "sonication_duration_s": 1200,
+    "protocol_description": "LIPUS (1.5 MHz; pulse 1.0 kHz; SATA intensity 25 mW/cm2; duty cycle 20%) was applied to the mouse head for 20 minutes in the acute test, and for 20 minutes per day for 10 consecutive days in the chronic experiment."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.pressure_kpa",
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2",
+     "timing.pulse_duration_ms"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "unspecified_domain.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "pulse_duration_implied_ms": 0.2
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-6",
+   "date": "2026-12-31"
+  },
+  "source_quotes": {
+   "n_subjects": "Adult male and female wild-type mice (N = 10 per group) were subdivided into 3 groups in both acute and chronic studies, including: control group (Con), physical restraint group with 50-mL centrifuge tube for fixing mouse head (Restraint), and physical restraint combined with LIPUStreated group in the centrifuge tube (Restraint + LIPUS), respectively.",
+   "n_sessions_per_subject": "LIPUS was applied to mouse head in acute test for 20 minutes, and in chronic experiment for consecutive 10 days, respectively.",
+   "exposures[0].device.manufacturer": "Low-intensity pulsed ultrasound generator: SonaCell (Hadaca Ltd., Canada).",
+   "exposures[0].device.model": "Low-intensity pulsed ultrasound generator: SonaCell (Hadaca Ltd., Canada).",
+   "exposures[0].fundamental_frequency_khz": "LIPUS parameters-frequency: 1.5 MHz; pulse: 1.0 kHz; SATA intensity: 25 mW/cm<sup>2</sup>; and pulse duty cycle: 20%.",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "LIPUS parameters-frequency: 1.5 MHz; pulse: 1.0 kHz; SATA intensity: 25 mW/cm<sup>2</sup>; and pulse duty cycle: 20%.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "LIPUS parameters-frequency: 1.5 MHz; pulse: 1.0 kHz; SATA intensity: 25 mW/cm<sup>2</sup>; and pulse duty cycle: 20%.",
+   "exposures[0].timing.duty_cycle_pct": "LIPUS parameters-frequency: 1.5 MHz; pulse: 1.0 kHz; SATA intensity: 25 mW/cm<sup>2</sup>; and pulse duty cycle: 20%.",
+   "exposures[0].timing.sonication_duration_s": "LIPUS was applied to mouse head in acute test for 20 minutes, and in chronic experiment for consecutive 10 days, respectively."
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "Paper states only 'N = 10 per group'. Listed as the four ultrasound-exposed groups (acute and chronic, male and female; figure legends give N = 10 per sex); no total is stated."
+   },
+   {
+    "field": "n_sessions_per_subject",
+    "reason": "10 applies to the chronic experiment; the acute groups received a single 20-minute exposure."
+   },
+   {
+    "field": "exposures[0].unspecified_domain.ispta_w_cm2",
+    "reason": "Paper reports spatial average temporal average (SATA) intensity, not spatial peak (SPTA); the measurement domain is not stated."
+   },
+   {
+    "field": "exposures[0].timing.pulse_repetition_frequency_hz",
+    "reason": "Given as 'pulse: 1.0 kHz', read as PRF. The Study Limitations section instead says 1.5 kHz for the same protocol, which conflicts."
+   },
+   {
+    "field": "exposures[0].target.terms",
+    "reason": "Ultrasound applied to the head with no brain target or beam focus described; classed as whole brain or unfocused."
+   },
+   {
+    "field": "sham_type",
+    "reason": "'other' is a restraint-only group (head fixed in a 50-mL centrifuge tube without ultrasound); presence of a transducer in that group is not described."
+   },
+   {
+    "field": "anaesthesia",
+    "reason": "No anaesthetic is mentioned and mice were physically restrained during exposure; 'awake' is inferred from this."
+   }
+  ],
+  "human_edited": false,
+  "notes": "The Discussion mentions supplementary hydrophone penetration checks at 25, 50 and 100 mW/cm2; only 25 mW/cm2 was applied in the behavioural experiments.",
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "disagree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  },
+  "tiebreak": {
+   "n_sessions_per_subject": "second"
+  }
+ }
+}

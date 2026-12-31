@@ -1,0 +1,371 @@
+{
+ "schema_version": "1.2",
+ "citekey": "2026lib",
+ "doi": "10.1002/advs.79387",
+ "model_system": [
+  "rodent"
+ ],
+ "species": "mouse (C57BL/6J)",
+ "conditions": [
+  "stroke",
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": 104,
+ "subject_unit": "animal",
+ "n_sessions_per_subject": 4,
+ "randomised": true,
+ "blinding": "single",
+ "sham_type": [
+  "inactive_transducer",
+  "no_treatment_control",
+  "active_control_site"
+ ],
+ "auditory_control": [
+  "control_experiment"
+ ],
+ "readouts": [
+  "histology_molecular",
+  "behaviour"
+ ],
+ "readout_other": "c-Fos, CaMKIIa and PV immunostaining; open-field, wire hanging, mNSS, rotarod and pole tests; IL-1b/TNF-a qPCR; GAP-43/PSD-95 immunostaining",
+ "readout_timing": "offline",
+ "anaesthesia": "awake",
+ "direction_of_effect": "excitatory",
+ "direction_notes": "0.5 MPa wearable tFUS increased M1 c-Fos expression, preferentially in CaMKIIa-positive excitatory neurons, and repeated sessions improved motor scores after ischaemic but not haemorrhagic stroke.",
+ "adverse_events": "none_observed",
+ "safety_notes": "Iba1/GFAP staining and H&E showed no abnormalities after a single 15-min session; thermal simulation predicted a 0.038 C brain rise.",
+ "exposures": [
+  {
+   "label": "wearable 2 MHz tFUS to M1 (naive and post-stroke mice)",
+   "target": {
+    "terms": [
+     "primary_motor_cortex"
+    ],
+    "label": "primary motor cortex (M1)"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "custom-designed wearable single-element 2 MHz transducer"
+   },
+   "fundamental_frequency_khz": 2000,
+   "free_field": {
+    "pressure_kpa": [
+     500,
+     750,
+     1000
+    ],
+    "isppa_w_cm2": 8.33,
+    "ispta_w_cm2": 0.07
+   },
+   "in_situ": {
+    "method": "simulation",
+    "reported_as": "single_value",
+    "pressure_kpa": [
+     292,
+     438,
+     584
+    ],
+    "isppa_w_cm2": 2.84,
+    "ispta_w_cm2": 0.02
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 0.2,
+    "pulse_repetition_frequency_hz": 1500,
+    "duty_cycle_pct": 30,
+    "sonication_duration_s": 0.07,
+    "protocol_description": "Pulse trains of 0.07 s (pulses of 0.2 ms every 0.67 ms at 1.5 kHz PRF, 30% duty cycle) repeated every 2.5 s for a 15-min session; therapy sessions on days 1, 3, 5 and 7 after stroke."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "free_field.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "disagree",
+      "tiebreak": "both_defensible",
+      "flagged": true
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "in_situ.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.ispta_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "disagree",
+      "tiebreak": "both_defensible",
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 30.0,
+    "duty_cycle_mismatch": false
+   }
+  },
+  {
+   "label": "anterior skull (off-target, active control)",
+   "target": {
+    "terms": [
+     "other"
+    ],
+    "label": "anterior skull"
+   },
+   "device": {
+    "family": "custom_built",
+    "manufacturer": "not_reported",
+    "model": "custom-designed wearable single-element 2 MHz transducer"
+   },
+   "fundamental_frequency_khz": 2000,
+   "free_field": {
+    "pressure_kpa": 500,
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "not_reported",
+    "reported_as": "not_reported",
+    "pressure_kpa": "not_reported",
+    "isppa_w_cm2": "not_reported",
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "not_reported",
+    "pulse_duration_ms": 0.2,
+    "pulse_repetition_frequency_hz": 1500,
+    "duty_cycle_pct": 30,
+    "sonication_duration_s": 0.07,
+    "protocol_description": "Off-target tFUS applied to the anterior skull at 0.5 MPa for 15 min to assess auditory and somatosensory confounds."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.isppa_w_cm2",
+     "free_field.ispta_w_cm2",
+     "in_situ.pressure_kpa",
+     "in_situ.isppa_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": "second",
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 30.0,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-12-30"
+  },
+  "source_quotes": {
+   "exposures[0].fundamental_frequency_khz": "The piezoelectric ceramic had a center frequency of 2 MHz, an aperture of 14 mm, and a radius of curvature of 12 mm, which were selected to match the spatial scale of the mouse skull.",
+   "exposures[0].free_field.pressure_kpa": "We tested free-field PNPs of 0, 0.5, 0.75, and 1 MPa in freely moving mice.",
+   "exposures[0].in_situ.pressure_kpa": "The corresponding simulated intracranial PNPs were 0, 0.292, 0.438, and 0.584 MPa, respectively (Figure 2b). c-Fos immunostaining showed that 0.5 MPa induced a 6.2-fold increase in c-Fos<sup>+</sup> cells compared with 0 MPa (control), whereas 0.75 and 1 MPa had no significant effect (0 $\\mathrm { { \\cal { A } P a } { : } 0 . 5 9 \\% \\pm 0 . 3 8 \\% ; 0 . 5 ~ M P a { : } 3 . 6 3 \\% \\pm 1 . 3 7 \\% ; 0 . 7 5 }$ MPa: $2 . 6 5 \\% \\pm 1 . 8 2 \\% ; 1 \\mathrm { M P a } \\colon 0 . 6 9 \\% \\pm 0 . 5 8 \\% ; \\mathrm { F i g u r e ~ 2 c } )$ .",
+   "exposures[0].free_field.isppa_w_cm2": "<tr><td> $I _ { \\mathrm { s p p a } } [ \\mathrm { W } \\mathrm { c m } ^ { - 2 } ]$ </td><td>The intensity of the pulse at the spatial peak time averaged over the pulse duration.</td><td>8.33</td><td>2.84</td></tr>",
+   "exposures[0].in_situ.isppa_w_cm2": "<tr><td> $I _ { \\mathrm { s p p a } } [ \\mathrm { W } \\mathrm { c m } ^ { - 2 } ]$ </td><td>The intensity of the pulse at the spatial peak time averaged over the pulse duration.</td><td>8.33</td><td>2.84</td></tr>",
+   "exposures[0].free_field.ispta_w_cm2": "<tr><td> $I _ { \\mathrm { s p t a , P T R I } } \\left[ \\mathbf { W } \\mathrm { c m } ^ { - 2 } \\right]$ </td><td>The intensity of the ultrasonic stimulus at the spatial peak time averaged over the pulse train repetition interval.</td><td>0.07</td><td>0.02</td></tr>",
+   "exposures[0].in_situ.ispta_w_cm2": "<tr><td> $I _ { \\mathrm { s p t a , P T R I } } \\left[ \\mathbf { W } \\mathrm { c m } ^ { - 2 } \\right]$ </td><td>The intensity of the ultrasonic stimulus at the spatial peak time averaged over the pulse train repetition interval.</td><td>0.07</td><td>0.02</td></tr>",
+   "exposures[0].timing.pulse_duration_ms": "The ultrasound stimulation parameters were selected based on previous studies [27, 31, 32]: PNP = 0.5 MPa; pulse duration (PD) = 0.2 ms; pulse repetition interval (PRI) = 0.67 ms; PTD = 0.07 s; PTRI = 2.5 s; PRF = 1.5 kHz; and pulse DC = 30%.",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "The ultrasound stimulation parameters were selected based on previous studies [27, 31, 32]: PNP = 0.5 MPa; pulse duration (PD) = 0.2 ms; pulse repetition interval (PRI) = 0.67 ms; PTD = 0.07 s; PTRI = 2.5 s; PRF = 1.5 kHz; and pulse DC = 30%.",
+   "exposures[0].timing.duty_cycle_pct": "The ultrasound stimulation parameters were selected based on previous studies [27, 31, 32]: PNP = 0.5 MPa; pulse duration (PD) = 0.2 ms; pulse repetition interval (PRI) = 0.67 ms; PTD = 0.07 s; PTRI = 2.5 s; PRF = 1.5 kHz; and pulse DC = 30%.",
+   "exposures[0].timing.sonication_duration_s": "The ultrasound stimulation parameters were selected based on previous studies [27, 31, 32]: PNP = 0.5 MPa; pulse duration (PD) = 0.2 ms; pulse repetition interval (PRI) = 0.67 ms; PTD = 0.07 s; PTRI = 2.5 s; PRF = 1.5 kHz; and pulse DC = 30%.",
+   "exposures[0].device.model": "A single-element wearable tFUS system was developed for targeted neuromodulation in freely moving mice.",
+   "n_subjects": "The study included 104 male C57BL/6J mice (8–10 weeks old, weighing 24–28 g) obtained from Jihui and Yaokang (Shanghai, China).",
+   "exposures[1].timing.sonication_duration_s": "The ultrasound stimulation parameters were selected based on previous studies [27, 31, 32]: PNP = 0.5 MPa; pulse duration (PD) = 0.2 ms; pulse repetition interval (PRI) = 0.67 ms; PTD = 0.07 s; PTRI = 2.5 s; PRF = 1.5 kHz; and pulse DC = 30%.",
+   "n_sessions_per_subject": "Mice received wearable tFUS neuromodulation on days 1, 3, 5, and 7 after stroke induction.",
+   "exposures[1].fundamental_frequency_khz": "Therefore, a 2-MHz wearable tFUS transducer was selected to balance M1 targeting precision, transcranial transmission, and off-target exposure.",
+   "exposures[1].free_field.pressure_kpa": "To assess potential auditory and somatosensory confounds, we applied off-target tFUS to the anterior skull at 0.5 MPa for 15 min, following previous studies [27].",
+   "exposures[1].timing.pulse_duration_ms": "The ultrasound stimulation parameters were selected based on previous studies [27, 31, 32]: PNP = 0.5 MPa; pulse duration (PD) = 0.2 ms; pulse repetition interval (PRI) = 0.67 ms; PTD = 0.07 s; PTRI = 2.5 s; PRF = 1.5 kHz; and pulse DC = 30%.",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "The ultrasound stimulation parameters were selected based on previous studies [27, 31, 32]: PNP = 0.5 MPa; pulse duration (PD) = 0.2 ms; pulse repetition interval (PRI) = 0.67 ms; PTD = 0.07 s; PTRI = 2.5 s; PRF = 1.5 kHz; and pulse DC = 30%.",
+   "exposures[1].timing.duty_cycle_pct": "The ultrasound stimulation parameters were selected based on previous studies [27, 31, 32]: PNP = 0.5 MPa; pulse duration (PD) = 0.2 ms; pulse repetition interval (PRI) = 0.67 ms; PTD = 0.07 s; PTRI = 2.5 s; PRF = 1.5 kHz; and pulse DC = 30%."
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "104 is the total of all mice in the study, including controls, sham tFUS, baseplate and off-target groups."
+   },
+   {
+    "field": "exposures[0].free_field.pressure_kpa",
+    "reason": "Peak negative pressure; mapping at 0, 0.5, 0.75, 1 MPa (0 MPa control omitted from list); therapy used 0.5 MPa."
+   },
+   {
+    "field": "exposures[0].in_situ.pressure_kpa",
+    "reason": "Simulated intracranial peak negative pressure for each free-field level."
+   },
+   {
+    "field": "exposures[0].free_field.isppa_w_cm2",
+    "reason": "Table 2 intensities are for the 0.5 MPa condition only."
+   },
+   {
+    "field": "exposures[0].free_field.ispta_w_cm2",
+    "reason": "Table 2 lists Ispta averaged over the pulse train duration (2.50 / 0.85) and over the pulse train repetition interval (0.07 / 0.02); the latter recorded."
+   },
+   {
+    "field": "exposures[0].timing.sonication_duration_s",
+    "reason": "Pulse train duration 0.07 s every 2.5 s (nested burst structure) over a 15-min session; PRF 1.5 kHz within trains. Session length is in protocol_description."
+   },
+   {
+    "field": "blinding",
+    "reason": "Assessors blinded to sham tFUS vs tFUS but could identify untreated controls."
+   },
+   {
+    "field": "n_sessions_per_subject",
+    "reason": "Single 15-min session for c-Fos mapping; therapy on days 1, 3, 5 and 7 after stroke; no single count stated."
+   },
+   {
+    "field": "exposures[1]",
+    "reason": "Off-target control: anterior skull sonicated at 0.5 MPa for 15 min; other parameters not restated."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "disagree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "disagree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "disagree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree",
+   "exposures[1].fundamental_frequency_khz": "disagree",
+   "exposures[1].free_field.pressure_kpa": "disagree",
+   "exposures[1].free_field.isppa_w_cm2": "agree",
+   "exposures[1].free_field.ispta_w_cm2": "agree",
+   "exposures[1].in_situ.pressure_kpa": "agree",
+   "exposures[1].in_situ.isppa_w_cm2": "agree",
+   "exposures[1].in_situ.ispta_w_cm2": "agree",
+   "exposures[1].unspecified_domain.pressure_kpa": "disagree",
+   "exposures[1].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[1].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[1].timing.pulse_duration_ms": "disagree",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "disagree",
+   "exposures[1].timing.duty_cycle_pct": "disagree",
+   "exposures[1].timing.sonication_duration_s": "disagree"
+  },
+  "tiebreak": {
+   "n_sessions_per_subject": "second",
+   "exposures[0].free_field.ispta_w_cm2": "both_defensible",
+   "exposures[0].in_situ.ispta_w_cm2": "both_defensible",
+   "exposures[1].fundamental_frequency_khz": "second",
+   "exposures[1].free_field.pressure_kpa": "second",
+   "exposures[1].unspecified_domain.pressure_kpa": "second",
+   "exposures[1].timing.pulse_duration_ms": "second",
+   "exposures[1].timing.pulse_repetition_frequency_hz": "second",
+   "exposures[1].timing.duty_cycle_pct": "second",
+   "exposures[1].timing.sonication_duration_s": "second"
+  }
+ }
+}

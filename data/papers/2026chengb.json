@@ -1,0 +1,223 @@
+{
+ "schema_version": "1.2",
+ "citekey": "2026chengb",
+ "doi": "10.1038/s41467-026-80657-8",
+ "model_system": [
+  "human_healthy"
+ ],
+ "species": "human",
+ "conditions": [
+  "healthy"
+ ],
+ "condition_other": null,
+ "n_subjects": [
+  20,
+  58
+ ],
+ "subject_unit": "participant",
+ "n_sessions_per_subject": "not_reported",
+ "randomised": true,
+ "blinding": "double",
+ "sham_type": [
+  "inactive_transducer"
+ ],
+ "auditory_control": [
+  "matched_device_sound",
+  "post_hoc_check"
+ ],
+ "readouts": [
+  "fmri",
+  "behaviour",
+  "autonomic_physiology",
+  "clinical_scale"
+ ],
+ "readout_other": "resting-state fMRI amygdala connectivity (Experiment 1); VR threat escape/foraging task; ECG heart rate; momentary anxiety Likert rating; immediate mood scaler",
+ "readout_timing": "offline",
+ "anaesthesia": null,
+ "direction_of_effect": "mixed_or_unclear",
+ "direction_notes": "Experiment 1: reduced amygdala connectivity overall with increased coupling to left lateral prefrontal regions. Experiment 2: TUS reduced premature escape and anxiety and promoted foraging in divert trials versus sham.",
+ "adverse_events": "not_reported",
+ "safety_notes": "Simulated thermal rise below 2 C and MI about 0.45; safety assessed by simulation.",
+ "exposures": [
+  {
+   "label": "Left amygdala TUS (Experiments 1 and 2)",
+   "target": {
+    "terms": [
+     "amygdala"
+    ],
+    "label": "left amygdala (MNI x = -23, y = -5, z = -19)"
+   },
+   "device": {
+    "family": "neurofus",
+    "manufacturer": "Sonic Concepts (sold by Brainbox)",
+    "model": "NeuroFUS TPO-203 with H-104MR_4AA-4CH transducer"
+   },
+   "fundamental_frequency_khz": 500,
+   "free_field": {
+    "pressure_kpa": 660,
+    "isppa_w_cm2": 14.4,
+    "ispta_w_cm2": "not_reported"
+   },
+   "in_situ": {
+    "method": "simulation",
+    "reported_as": "mean_or_range_across_subjects",
+    "pressure_kpa": 300,
+    "isppa_w_cm2": 3.089,
+    "ispta_w_cm2": "not_reported"
+   },
+   "unspecified_domain": {
+    "pressure_kpa": null,
+    "isppa_w_cm2": null,
+    "ispta_w_cm2": null
+   },
+   "timing": {
+    "waveform": "pulsed",
+    "pulse_duration_ms": 5,
+    "pulse_repetition_frequency_hz": 10,
+    "duty_cycle_pct": 5,
+    "sonication_duration_s": 30,
+    "protocol_description": "5 ms pulses at a 100 ms pulse-repetition interval (10 Hz, 5% duty cycle) at a free-field ISPPA of 14.4 W/cm2 for 10 min, structured into ten alternating blocks of 30 s on and 30 s off."
+   },
+   "derived": {
+    "checks": [],
+    "not_reported": [
+     "free_field.ispta_w_cm2",
+     "in_situ.ispta_w_cm2"
+    ],
+    "field_status": {
+     "fundamental_frequency_khz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "free_field.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "free_field.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.pressure_kpa": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "in_situ.isppa_w_cm2": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "timing.pulse_duration_ms": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.pulse_repetition_frequency_hz": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.duty_cycle_pct": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": false
+     },
+     "timing.sonication_duration_s": {
+      "quote_verified": true,
+      "second_pass": "agree",
+      "tiebreak": null,
+      "flagged": true
+     },
+     "device.manufacturer": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     },
+     "device.model": {
+      "quote_verified": true,
+      "second_pass": null,
+      "tiebreak": null,
+      "flagged": false
+     }
+    },
+    "duty_cycle_computed_pct": 5.0,
+    "duty_cycle_mismatch": false
+   }
+  }
+ ],
+ "provenance": {
+  "extracted": {
+   "by": "paper-extractor",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-12-30"
+  },
+  "source_quotes": {
+   "n_subjects": "The remaining sample comprised 58 participants in the TUS group (age: 21.190 ± 0.273, 33 females) and 53 in the sham group (age: 21.453 ± 0.358, 33 females).",
+   "exposures[0].fundamental_frequency_khz": "The ultrasound stimulation was delivered using the NeuroFUS Transducer Power Output™ (TPO-203; S/N: 083) and the H-104MR\\_4AA-4CH transducer (S/N: 012, Sonic Concepts, Woodinville, WA, USA), which featured a four-element annular transducer with a diameter of 64 mm and a fundamental frequency of 500 kHz.",
+   "exposures[0].device.manufacturer": "The ultrasound stimulation was delivered using the NeuroFUS Transducer Power Output™ (TPO-203; S/N: 083) and the H-104MR\\_4AA-4CH transducer (S/N: 012, Sonic Concepts, Woodinville, WA, USA), which featured a four-element annular transducer with a diameter of 64 mm and a fundamental frequency of 500 kHz.",
+   "exposures[0].device.model": "The ultrasound stimulation was delivered using the NeuroFUS Transducer Power Output™ (TPO-203; S/N: 083) and the H-104MR\\_4AA-4CH transducer (S/N: 012, Sonic Concepts, Woodinville, WA, USA), which featured a four-element annular transducer with a diameter of 64 mm and a fundamental frequency of 500 kHz.",
+   "exposures[0].free_field.pressure_kpa": "Using a 500 kHz transducer and a Transducer Power Output (TPO) spatial‑peak pulse‑average intensity $\\left( I _ { \\mathrm { S P P A } } \\right)$ output of 14.4 W/cm², the simulated peak pressure at the focus was about 0.66 MPa;",
+   "exposures[0].free_field.isppa_w_cm2": "Stimulation was delivered at a free-field $I _ { \\mathrm { S P P A } }$ of 14.4 W/cm<sup>2</sup> for 10 min, structured into ten alternating blocks of 30 s on and 30 s off (see Fig. 1b).",
+   "exposures[0].in_situ.pressure_kpa": "The peak estimated intracranial pressure at the amygdala target was \\~0.3 MPa.",
+   "exposures[0].in_situ.isppa_w_cm2": "The estimated post‑skull in situ I<sub>SPPA</sub> $( 3 . 0 8 9 \\pm 0 . 1 8 2 \\mathrm { W } / \\mathrm { c m } ^ { 2 } )$ and mechanical index (MI, $0 . 4 5 1 \\pm 0 . 0 1 3 )",
+   "exposures[0].timing.pulse_duration_ms": "a pulse duration of5 ms within a pulse-repetition interval of 100 ms (10 Hz a pulse-repetition frequency; 5% duty cycle)",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "a pulse duration of5 ms within a pulse-repetition interval of 100 ms (10 Hz a pulse-repetition frequency; 5% duty cycle)",
+   "exposures[0].timing.duty_cycle_pct": "a pulse duration of5 ms within a pulse-repetition interval of 100 ms (10 Hz a pulse-repetition frequency; 5% duty cycle)",
+   "exposures[0].timing.sonication_duration_s": "Stimulation was delivered at a free-field $I _ { \\mathrm { S P P A } }$ of 14.4 W/cm<sup>2</sup> for 10 min, structured into ten alternating blocks of 30 s on and 30 s off (see Fig. 1b)."
+  },
+  "flags": [
+   {
+    "field": "n_subjects",
+    "reason": "Group sizes of two experiments given as list: 20 (Experiment 1, no sham) and 58 TUS participants (Experiment 2; 53 sham not exposed); 117 enrolled in Experiment 2 with six discontinued. Quote is for the Experiment 2 group; the 20 is in the Participants paragraph."
+   },
+   {
+    "field": "exposures[0].in_situ.isppa_w_cm2",
+    "reason": "Experiment 1 mean 3.089 W/cm2 (SD 0.182); Experiment 2 reported 3.182 (SD 0.072) from per-participant simulations; the pressure of about 0.3 MPa is for Experiment 1."
+   },
+   {
+    "field": "exposures[0].free_field.pressure_kpa",
+    "reason": "Simulated free-field peak pressure 'about 0.66 MPa' converted to 660 kPa; a simulation, not a measurement."
+   },
+   {
+    "field": "exposures[0].timing.sonication_duration_s",
+    "reason": "30 s is the length of each on block; 10 min total in ten 30 s on / 30 s off blocks."
+   },
+   {
+    "field": "auditory_control",
+    "reason": "Sham played matched transducer and TPO sound; 15-min wait; verbal judgements after the experiment could not distinguish active from sham."
+   }
+  ],
+  "human_edited": false,
+  "notes": null,
+  "second_pass": {
+   "n_subjects": "agree",
+   "n_sessions_per_subject": "agree",
+   "exposures[0].fundamental_frequency_khz": "agree",
+   "exposures[0].free_field.pressure_kpa": "agree",
+   "exposures[0].free_field.isppa_w_cm2": "agree",
+   "exposures[0].free_field.ispta_w_cm2": "agree",
+   "exposures[0].in_situ.pressure_kpa": "agree",
+   "exposures[0].in_situ.isppa_w_cm2": "agree",
+   "exposures[0].in_situ.ispta_w_cm2": "agree",
+   "exposures[0].unspecified_domain.pressure_kpa": "agree",
+   "exposures[0].unspecified_domain.isppa_w_cm2": "agree",
+   "exposures[0].unspecified_domain.ispta_w_cm2": "agree",
+   "exposures[0].timing.pulse_duration_ms": "agree",
+   "exposures[0].timing.pulse_repetition_frequency_hz": "agree",
+   "exposures[0].timing.duty_cycle_pct": "agree",
+   "exposures[0].timing.sonication_duration_s": "agree"
+  }
+ }
+}

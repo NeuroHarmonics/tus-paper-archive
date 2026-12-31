@@ -29,8 +29,10 @@ import glob
 import json
 import random
 import re
+import threading
 import time
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import httpx
@@ -42,6 +44,25 @@ from fetch_paper_abstracts import clean, from_pubmed
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 BATCH = 20
 FULLTEXT_CHARS = 12000
+
+
+_pubmed_lock = threading.Lock()
+
+
+def pubmed(doi: str, c: httpx.Client) -> tuple[str | None, str | None]:
+    """from_pubmed, one lookup at a time: PubMed refuses more than three requests a second,
+    and a refusal is retried so that it does not read as "no abstract"."""
+    for attempt in range(4):
+        with _pubmed_lock:
+            try:
+                return from_pubmed(doi, c)
+            except httpx.HTTPStatusError as e:
+                if e.response.status_code != 429 or attempt == 3:
+                    raise
+            finally:
+                time.sleep(0.7)   # a lookup is two requests
+        time.sleep(2 ** attempt)
+    raise AssertionError("unreachable")
 
 
 def methods_first(xml: str) -> str:
@@ -82,7 +103,7 @@ def fetch(c: httpx.Client, doi: str) -> dict:
         out["errors"].append(f"europepmc {type(e).__name__}")
     if not out["abstract"]:
         try:
-            a, _ = from_pubmed(doi, c)
+            a, _ = pubmed(doi, c)
             if a:
                 out["abstract"], out["source"] = a, "pubmed"
         except (httpx.HTTPError, ET.ParseError, ValueError) as e:
@@ -123,6 +144,7 @@ def main() -> int:
                     help="also TUS-like candidates never screened because they had no abstract")
     ap.add_argument("--no-unspecified", action="store_true",
                     help="leave out the unspecified verdicts and the title-review list")
+    ap.add_argument("--workers", type=int, default=4, help="parallel lookups")
     args = ap.parse_args()
     if args.audit and not args.audit_from:
         ap.error("--audit needs --audit-from")
@@ -132,7 +154,9 @@ def main() -> int:
     title_only = re.findall(r"https://doi\.org/(\S+?)\)",
                             (DATA / "title-review.md").read_text() if (DATA / "title-review.md").exists() else "")
     dois = [] if args.no_unspecified else list(dict.fromkeys(
-        [d for d, r in led.items() if r.get("verdict") == "unspecified"] + [d.lower() for d in title_only]))
+        [d for d, r in led.items() if r.get("verdict") == "unspecified"]
+        # title-review.md can be older than the ledger, so skip what has been decided since.
+        + [d.lower() for d in title_only if (led.get(d.lower()) or {}).get("verdict", "unspecified") == "unspecified"]))
     if args.unscreened:
         decided = already_decided()
         dois += [d for d, c in sweep.items() if d not in decided and d not in dois
@@ -142,9 +166,10 @@ def main() -> int:
     blocks, n_abs, n_ft, failed = [], 0, 0, []
     with httpx.Client(timeout=40, follow_redirects=True,
                       headers={"User-Agent": f"tus-paper-archive/1.0 (mailto:{MAILTO})"}) as c:
-        for i, d in enumerate(dois, 1):
+        # Lookups run in parallel; map() keeps the order, so the batches are the same as in series.
+        pool = ThreadPoolExecutor(max_workers=args.workers)
+        for i, (d, f) in enumerate(zip(dois, pool.map(lambda d: fetch(c, d), dois)), 1):
             cand = sweep.get(d) or {}
-            f = fetch(c, d)
             n_abs += bool(f["abstract"])
             n_ft += bool(f["fulltext"])
             if f["errors"] and not f["abstract"]:
@@ -158,8 +183,8 @@ def main() -> int:
                 + (f"open-access full text, methods first (Europe PMC): {f['fulltext']}\n"
                    if f["fulltext"] else ""))
             if i % 25 == 0:
-                print(f"  {i}/{len(dois)}")
-            time.sleep(0.2)
+                print(f"  {i}/{len(dois)}", flush=True)
+        pool.shutdown()
     n = write_batches(args.out, blocks, 1)
     print(f"{len(dois)} undecided: {n_abs} with an abstract, {n_ft} with full text; "
           f"{n} batches, cand_1..cand_{n}")
